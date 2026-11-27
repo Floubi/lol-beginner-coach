@@ -1,0 +1,225 @@
+import json
+import os
+
+import champselect
+import liveclient
+
+DRAGON_FIRST_SPAWN = 300.0
+DRAGON_RESPAWN = 300.0
+BARON_FIRST_SPAWN = 1200.0
+BARON_RESPAWN = 360.0
+
+# Data Dragon records no recipe link for the support quest upgrades
+# (세계 지도집 -> 룬 나침반 -> 세계의 결실 -> 완성형), so owning a later stage cannot be
+# detected by walking `from`. Treat the whole chain as one build step.
+SUPPORT_QUEST_ITEMS = {3865, 3866, 3867, 3869, 3870, 3871, 3876, 3877}
+
+
+def load_builds(build_dir):
+    builds = {}
+    for name in os.listdir(build_dir):
+        if not name.endswith(".json"):
+            continue
+        with open(os.path.join(build_dir, name), encoding="utf-8") as f:
+            data = json.load(f)
+        builds[name[: -len(".json")]] = data
+    return builds
+
+
+def load_threats(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def build_for(builds, champion_id):
+    return builds.get(champion_id) or builds["_default"]
+
+
+def threat_line(dd, threats, champion_id, build):
+    name = dd.champion_name(champion_id) if champion_id else "모르는 챔피언"
+    tips = (build or {}).get("enemy_tips") or {}
+    text = tips.get(champion_id) or threats.get(champion_id) or threats["_default"]
+    return "  %s — %s" % (name, text)
+
+
+def owns(dd, owned_ids, item_id):
+    item_id = int(item_id)
+    if item_id in SUPPORT_QUEST_ITEMS:
+        return bool(SUPPORT_QUEST_ITEMS & set(owned_ids))
+    for owned in owned_ids:
+        if _contains(dd, owned, item_id, 0):
+            return True
+    return False
+
+
+def _contains(dd, owned_id, item_id, depth):
+    if owned_id == item_id:
+        return True
+    if depth > 4:
+        return False
+    return any(_contains(dd, part, item_id, depth + 1) for part in dd.item_components(owned_id))
+
+
+def next_purchase(dd, build, owned_ids):
+    for entry in build.get("items") or []:
+        if not owns(dd, owned_ids, entry["id"]):
+            return entry
+    return None
+
+
+def mmss(seconds):
+    seconds = max(0, int(seconds))
+    return "%d:%02d" % (seconds // 60, seconds % 60)
+
+
+def remaining_ko(seconds):
+    seconds = max(0, int(seconds))
+    if seconds < 60:
+        return "%d초 남음" % seconds
+    if seconds % 60 == 0:
+        return "%d분 남음" % (seconds // 60)
+    return "%d분 %d초 남음" % (seconds // 60, seconds % 60)
+
+
+def rune_lines(dd, runes):
+    if not runes:
+        return ["  룬 정보 없음"]
+    lines = [
+        "  주 특성: %s — %s"
+        % (dd.rune_name(runes["primary_tree"]), dd.rune_name(runes["keystone"]))
+    ]
+    picks = [dd.rune_name(r) for r in runes.get("primary_picks") or []]
+    if picks:
+        lines.append("    " + " / ".join(picks))
+    second = [dd.rune_name(r) for r in runes.get("secondary_picks") or []]
+    lines.append(
+        "  보조 특성: %s — %s" % (dd.rune_name(runes["secondary_tree"]), " / ".join(second))
+    )
+    shards = runes.get("shards") or []
+    if shards:
+        lines.append("  능력치: " + " / ".join(shards))
+    return lines
+
+
+def item_order_lines(dd, build):
+    lines = []
+    for i, entry in enumerate(build.get("items") or [], 1):
+        line = "  %d. %s %dG" % (i, dd.item_name(entry["id"]), dd.item_cost(entry["id"]))
+        if entry.get("note"):
+            line += " — " + entry["note"]
+        lines.append(line)
+    return lines or ["  추천 아이템 없음"]
+
+
+def champ_select_panel(dd, builds, threats, session):
+    my_key = champselect.my_champion_key(session)
+    my_id = dd.champion_id_from_key(my_key) if my_key else None
+    lines = ["[챔피언 선택]"]
+    if not my_id:
+        lines.append("아직 안 고름")
+        lines.append("챔피언 고르면 룬이랑 아이템 순서 뜸")
+        return lines
+    build = build_for(builds, my_id)
+    lines.append("내 챔피언: %s (%s)" % (dd.champion_name(my_id), build.get("role", "역할 미정")))
+    if my_id not in builds:
+        lines.append("저장된 빌드 없음 — 기본 조언만 보여 줌")
+    lines.append("룬")
+    lines += rune_lines(dd, build.get("runes"))
+    lines.append("아이템 순서")
+    lines += item_order_lines(dd, build)
+    enemy_keys = champselect.enemy_champion_keys(session)
+    lines.append("상대")
+    if not enemy_keys:
+        lines.append("  상대 픽 아직 안 보임")
+    for key in enemy_keys:
+        lines.append(threat_line(dd, threats, dd.champion_id_from_key(key), build))
+    return lines
+
+
+def objective_lines(data):
+    now = liveclient.game_time(data)
+    event_list = liveclient.events(data)
+    if now is None or event_list is None:
+        return ["  드래곤: 미확인", "  바론: 미확인"]
+    return [
+        _objective_line("드래곤", _last_event_time(event_list, "DragonKill"),
+                        DRAGON_FIRST_SPAWN, DRAGON_RESPAWN, now),
+        _objective_line("바론", _last_event_time(event_list, "BaronKill"),
+                        BARON_FIRST_SPAWN, BARON_RESPAWN, now),
+    ]
+
+
+def _last_event_time(event_list, event_name):
+    times = [
+        e["EventTime"]
+        for e in event_list
+        if e.get("EventName") == event_name and e.get("EventTime") is not None
+    ]
+    return max(times) if times else None
+
+
+def _objective_line(name, last_kill, first_spawn, respawn, now):
+    spawn = first_spawn if last_kill is None else last_kill + respawn
+    if now >= spawn:
+        return "  %s: 지금 나와 있음" % name
+    return "  %s: %s에 나옴 (%s)" % (name, mmss(spawn), remaining_ko(spawn - now))
+
+
+def ingame_panel(dd, builds, threats, data):
+    player = liveclient.me(data)
+    now = liveclient.game_time(data)
+    lines = ["[게임 중] %s" % (mmss(now) if now is not None else "시간 미확인")]
+    if player is None:
+        lines.append("내 캐릭터를 못 찾음 — 관전 중이면 안 뜸")
+        return lines
+    my_id = dd.champion_id_from_player(player)
+    build = build_for(builds, my_id) if my_id else builds["_default"]
+    if my_id not in builds:
+        lines.append("%s 빌드가 없어서 기본 조언만 보여 줌" % dd.champion_name(my_id))
+    gold = liveclient.current_gold(data)
+    owned = liveclient.owned_item_ids(player)
+
+    lines.append("다음에 살 것")
+    entry = next_purchase(dd, build, owned)
+    if entry is None:
+        lines.append("  추천 아이템 다 샀음. 남는 돈은 제어 와드랑 물약에 쓸 것")
+    else:
+        cost = dd.item_cost(entry["id"])
+        short = cost - gold
+        progress = "살 수 있음" if short <= 0 else "%dG 더 모아야 함" % short
+        lines.append(
+            "  %s %dG — 지금 %dG, %s" % (dd.item_name(entry["id"]), cost, gold, progress)
+        )
+        if entry.get("note"):
+            lines.append("  (%s)" % entry["note"])
+
+    lines.append("상대")
+    enemy_list = liveclient.enemies(data, player.get("team"))
+    if not enemy_list:
+        lines.append("  상대 정보 없음")
+    for enemy in enemy_list:
+        lines.append(threat_line(dd, threats, dd.champion_id_from_player(enemy), build))
+
+    lines.append("오브젝트")
+    lines += objective_lines(data)
+    return lines
+
+
+def offline_panel():
+    return [
+        "[대기]",
+        "롤 클라이언트를 찾을 수 없음",
+        "롤을 켜고 챔피언 선택이나 게임에 들어가면 자동으로 뜸",
+    ]
+
+
+def resolve_panel(dd, builds, threats, live, cs):
+    data = live.fetch()
+    if data:
+        return "ingame", ingame_panel(dd, builds, threats, data)
+    phase = cs.phase()
+    if phase == "ChampSelect":
+        session = cs.session()
+        if session:
+            return "champselect", champ_select_panel(dd, builds, threats, session)
+    return "offline", offline_panel()

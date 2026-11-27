@@ -1,0 +1,209 @@
+{
+  "activePlayer": {
+    "abilities": {
+      "Passive": {"displayName": "용기", "rawDescription": ""},
+      "Q": {"abilityLevel": 5, "displayName": "결단", "rawDescription": ""},
+      "W": {"abilityLevel": 1, "displayName": "용기", "rawDescription": ""},
+      "E": {"abilityLevel": 5, "displayName": "심판", "rawDescription": ""},
+      "R": {"abilityLevel": 2, "displayName": "데마시아의 정의", "rawDescription": ""}
+    },
+    "championStats": {
+      "abilityPower": 0.0,
+      "armor": 92.0,
+      "attackDamage": 148.0,
+      "currentHealth": 1420.0,
+      "magicResist": 52.0,
+      "maxHealth": 1810.0,
+      "moveSpeed": 385.0
+    },
+    "currentGold": 1500.0,
+    "fullRunes": {
+      "generalRunes": [
+        {"displayName": "승전보", "id": 9111, "rawDescription": ""},
+        {"displayName": "전설: 가속", "id": 9105, "rawDescription": ""},
+        {"displayName": "최후의 저항", "id": 8299, "rawDescription": ""},
+        {"displayName": "뼈 방패", "id": 8473, "rawDescription": ""},
+        {"displayName": "과잉성장", "id": 8451, "rawDescription": ""}
+      ],
+      "keystone": {"displayName": "정복자", "id": 8010, "rawDescription": ""},
+      "primaryRuneTree": {"displayName": "정밀", "id": 8000, "rawDescription": ""},
+      "secondaryRuneTree": {"displayName": "결의", "id": 8400, "rawDescription": ""},
+      "statRunes": [{"id": 5005, "rawDescription": ""}]
+    },
+    "level": 11,
+    "summonerName": "초보가렌#KR1",
+    "riotId": "초보가렌#KR1",
+    "teamRelativeColors": true
+  },
+  "allPlayers": [
+    {
+      "championName": "가렌",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {"canUse": false, "consumable": false, "count": 1, "displayName": "도란의 방패", "itemID": 1054, "price": 450, "slot": 0},
+        {"canUse": false, "consumable": false, "count": 1, "displayName": "쇠사슬 조끼", "itemID": 1031, "price": 800, "slot": 1},
+        {"canUse": true, "consumable": true, "count": 2, "displayName": "체력 물약", "itemID": 2003, "price": 50, "slot": 2},
+        {"canUse": true, "consumable": false, "count": 1, "displayName": "투명 와드", "itemID": 3340, "price": 0, "slot": 6}
+      ],
+      "level": 11,
+      "position": "TOP",
+      "rawChampionName": "game_character_displayname_Garen",
+      "respawnTimer": 0.0,
+      "riotId": "초보가렌#KR1",
+      "riotIdGameName": "초보가렌",
+      "riotIdTagLine": "KR1",
+      "scores": {"assists": 2, "creepScore": 98, "deaths": 3, "kills": 4, "wardScore": 6.0},
+      "skinID": 0,
+      "summonerName": "초보가렌#KR1",
+      "summonerSpells": {
+        "summonerSpellOne": {"displayName": "점화", "rawDescription": ""},
+        "summonerSpellTwo": {"displayName": "점멸", "rawDescription": ""}
+      },
+      "team": "ORDER"
+    },
+    {
+      "championName": "리 신",
+      "isBot": false,
+      "isDead": false,
+      "items": [],
+      "level": 10,
+      "position": "JUNGLE",
+      "rawChampionName": "game_character_displayname_LeeSin",
+      "respawnTimer": 0.0,
+      "riotId": "아군정글#KR1",
+      "riotIdGameName": "아군정글",
+      "riotIdTagLine": "KR1",
+      "scores": {"assists": 6, "creepScore": 84, "deaths": 4, "kills": 3, "wardScore": 14.0},
+      "skinID": 0,
+      "summonerName": "아군정글#KR1",
+      "summonerSpells": {
+        "summonerSpellOne": {"displayName": "강타", "rawDescription": ""},
+        "summonerSpellTwo": {"displayName": "점멸", "rawDescription": ""}
+      },
+      "team": "ORDER"
+    },
+    {
+      "championName": "다리우스",
+      "isBot": false,
+      "isDead": false,
+      "items": [],
+      "level": 12,
+      "position": "TOP",
+      "rawChampionName": "game_character_displayname_Darius",
+      "respawnTimer": 0.0,
+      "riotId": "상대탑#KR1",
+      "riotIdGameName": "상대탑",
+      "riotIdTagLine": "KR1",
+      "scores": {"assists": 1, "creepScore": 112, "deaths": 2, "kills": 6, "wardScore": 4.0},
+      "skinID": 0,
+      "summonerName": "상대탑#KR1",
+      "summonerSpells": {
+        "summonerSpellOne": {"displayName": "점화", "rawDescription": ""},
+        "summonerSpellTwo": {"displayName": "점멸", "rawDescription": ""}
+      },
+      "team": "CHAOS"
+    },
+    {
+      "championName": "아리",
+      "isBot": false,
+      "isDead": true,
+      "items": [],
+      "level": 11,
+      "position": "MIDDLE",
+      "rawChampionName": "game_character_displayname_Ahri",
+      "respawnTimer": 18.4,
+      "riotId": "상대미드#KR1",
+      "riotIdGameName": "상대미드",
+      "riotIdTagLine": "KR1",
+      "scores": {"assists": 5, "creepScore": 120, "deaths": 4, "kills": 5, "wardScore": 8.0},
+      "skinID": 0,
+      "summonerName": "상대미드#KR1",
+      "summonerSpells": {
+        "summonerSpellOne": {"displayName": "순간이동", "rawDescription": ""},
+        "summonerSpellTwo": {"displayName": "점멸", "rawDescription": ""}
+      },
+      "team": "CHAOS"
+    },
+    {
+      "championName": "케이틀린",
+      "isBot": false,
+      "isDead": false,
+      "items": [],
+      "level": 11,
+      "position": "BOTTOM",
+      "rawChampionName": "game_character_displayname_Caitlyn",
+      "respawnTimer": 0.0,
+      "riotId": "상대원딜#KR1",
+      "riotIdGameName": "상대원딜",
+      "riotIdTagLine": "KR1",
+      "scores": {"assists": 3, "creepScore": 135, "deaths": 1, "kills": 7, "wardScore": 7.0},
+      "skinID": 0,
+      "summonerName": "상대원딜#KR1",
+      "summonerSpells": {
+        "summonerSpellOne": {"displayName": "회복", "rawDescription": ""},
+        "summonerSpellTwo": {"displayName": "점멸", "rawDescription": ""}
+      },
+      "team": "CHAOS"
+    },
+    {
+      "championName": "쓰레쉬",
+      "isBot": false,
+      "isDead": false,
+      "items": [],
+      "level": 10,
+      "position": "UTILITY",
+      "rawChampionName": "",
+      "respawnTimer": 0.0,
+      "riotId": "상대서폿#KR1",
+      "riotIdGameName": "상대서폿",
+      "riotIdTagLine": "KR1",
+      "scores": {"assists": 11, "creepScore": 22, "deaths": 3, "kills": 1, "wardScore": 31.0},
+      "skinID": 0,
+      "summonerName": "상대서폿#KR1",
+      "summonerSpells": {
+        "summonerSpellOne": {"displayName": "탈진", "rawDescription": ""},
+        "summonerSpellTwo": {"displayName": "점멸", "rawDescription": ""}
+      },
+      "team": "CHAOS"
+    },
+    {
+      "championName": "질리언",
+      "isBot": false,
+      "isDead": false,
+      "items": [],
+      "level": 11,
+      "position": "MIDDLE",
+      "rawChampionName": "game_character_displayname_Zilean",
+      "respawnTimer": 0.0,
+      "riotId": "상대부캐#KR1",
+      "riotIdGameName": "상대부캐",
+      "riotIdTagLine": "KR1",
+      "scores": {"assists": 4, "creepScore": 60, "deaths": 2, "kills": 2, "wardScore": 9.0},
+      "skinID": 0,
+      "summonerName": "상대부캐#KR1",
+      "summonerSpells": {
+        "summonerSpellOne": {"displayName": "점화", "rawDescription": ""},
+        "summonerSpellTwo": {"displayName": "점멸", "rawDescription": ""}
+      },
+      "team": "CHAOS"
+    }
+  ],
+  "events": {
+    "Event": [
+      {"EventID": 0, "EventName": "GameStart", "EventTime": 0.028},
+      {"EventID": 1, "EventName": "MinionsSpawning", "EventTime": 65.0},
+      {"EventID": 2, "EventName": "FirstBlood", "EventTime": 184.2, "Recipient": "상대탑#KR1"},
+      {"EventID": 3, "EventName": "DragonKill", "DragonType": "Fire", "EventTime": 372.4, "KillerName": "아군정글#KR1", "Assisters": ["초보가렌#KR1"], "Stolen": "False"},
+      {"EventID": 4, "EventName": "TurretKilled", "EventTime": 610.3, "TurretKilled": "Turret_T2_L_03_A", "KillerName": "상대탑#KR1", "Assisters": []},
+      {"EventID": 5, "EventName": "DragonKill", "DragonType": "Ocean", "EventTime": 741.0, "KillerName": "상대원딜#KR1", "Assisters": [], "Stolen": "False"}
+    ]
+  },
+  "gameData": {
+    "gameMode": "CLASSIC",
+    "gameTime": 920.5,
+    "mapName": "Map11",
+    "mapNumber": 11,
+    "mapTerrain": "Default"
+  }
+}

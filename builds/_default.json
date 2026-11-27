@@ -1,0 +1,19 @@
+{
+  "champion_id": "_default",
+  "champion_name": "기본",
+  "role": "빌드 없음",
+  "runes": {
+    "primary_tree": 8000,
+    "keystone": 8010,
+    "primary_picks": [9111, 9104, 8014],
+    "secondary_tree": 8400,
+    "secondary_picks": [8473, 8451],
+    "shards": ["적응형 능력치", "적응형 능력치", "체력 성장"]
+  },
+  "items": [
+    {"id": 1001, "note": "신발부터 사는 게 제일 안 아까움"},
+    {"id": 2055, "note": "제어 와드. 시야가 있으면 덜 죽음"},
+    {"id": 3026, "note": "뭘 살지 모르겠으면 안 죽는 아이템부터"}
+  ],
+  "enemy_tips": {}
+}

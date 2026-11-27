@@ -1,0 +1,72 @@
+import json
+
+import requests
+import urllib3
+
+ALL_GAME_DATA = "https://127.0.0.1:2999/liveclientdata/allgamedata"
+
+# The live client signs this endpoint with Riot's own self-signed certificate, which is
+# in no trust store, so verification can only ever fail. The socket is bound to
+# 127.0.0.1, so there is no remote peer that could be impersonated.
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+
+class LiveClient:
+    def __init__(self, mock_path=None):
+        self.mock_path = mock_path
+        self.session = requests.Session()
+
+    def fetch(self):
+        if self.mock_path:
+            with open(self.mock_path, encoding="utf-8") as f:
+                return json.load(f)
+        try:
+            r = self.session.get(ALL_GAME_DATA, verify=False, timeout=2)
+        except requests.RequestException:
+            return None
+        if r.status_code != 200:
+            return None
+        try:
+            return r.json()
+        except ValueError:
+            return None
+
+
+def active_player_name(data):
+    active = data.get("activePlayer") or {}
+    return active.get("riotId") or active.get("summonerName")
+
+
+def me(data):
+    name = active_player_name(data)
+    for player in data.get("allPlayers") or []:
+        if name and name in (player.get("riotId"), player.get("summonerName")):
+            return player
+    return None
+
+
+def enemies(data, my_team):
+    out = []
+    for player in data.get("allPlayers") or []:
+        if player.get("team") and player["team"] != my_team:
+            out.append(player)
+    return out
+
+
+def owned_item_ids(player):
+    return [int(item["itemID"]) for item in (player.get("items") or []) if item.get("itemID")]
+
+
+def current_gold(data):
+    return int((data.get("activePlayer") or {}).get("currentGold") or 0)
+
+
+def game_time(data):
+    return (data.get("gameData") or {}).get("gameTime")
+
+
+def events(data):
+    blob = data.get("events")
+    if not isinstance(blob, dict) or "Event" not in blob:
+        return None
+    return blob["Event"]
