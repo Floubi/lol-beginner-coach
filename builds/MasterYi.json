@@ -3,48 +3,46 @@
   "champion_name": "마스터 이",
   "role": "정글",
   "runes": {
-    "primary_tree": 8100,
-    "keystone": 9923,
+    "primary_tree": 8000,
+    "keystone": 8008,
     "primary_picks": [
-      8143,
-      8140,
-      8135
-    ],
-    "secondary_tree": 8000,
-    "secondary_picks": [
+      9111,
       9104,
-      9111
+      8014
+    ],
+    "secondary_tree": 8300,
+    "secondary_picks": [
+      8316,
+      8321
     ],
     "shards": [
       "공격 속도",
       "적응형 능력치",
-      "체력 증가"
+      "체력"
     ]
   },
   "items": [
     {
-      "id": 1102,
-      "note": "정글 시작 아이템. 정글 몬스터 잡는 걸 도와주고 강타가 세짐"
+      "id": 1103,
+      "note": "정글 시작 아이템. 동료가 정글 몬스터 잡는 걸 도와주고, 다 키우면 보호막을 줌"
     },
     {
       "id": 6672,
       "note": "평타 세 번마다 추가 피해. 상대 체력이 적을수록 더 아픔"
     },
     {
-      "id": 3006,
-      "note": "공격 속도 신발"
-    },
-    {
-      "id": 6676,
-      "note": "체력이 아주 적은 상대를 바로 처형함. 잡으면 골드도 더 줌"
-    },
-    {
-      "id": 3153,
-      "note": "체력 많은 상대를 빨리 녹임"
-    },
-    {
       "id": 3124,
-      "note": "마스터 이 1코어. 평타가 점점 빨라짐"
+      "note": "평타를 칠수록 공격 속도가 쌓임. 다 쌓이면 세 번째 평타가 두 번 들어감"
+    },
+    {
+      "id": 3008,
+      "note": "때릴 때 체력이 조금 참. 잡거나 어시스트할수록 더 많이 참"
+    },
+    {
+      "id": 6673,
+      "note": "체력이 30% 밑으로 떨어지면 3초 동안 보호막이 생김. 한 번에 크게 맞는 상대가 있을 때",
+      "warning": "픽률 5.33%인데 승률 57.08%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
+      "warning_kind": "unexplained"
     }
   ],
   "enemy_tips": {
@@ -57,50 +55,115 @@
     11
   ],
   "patch": "16.23",
-  "bracket": "EMERALD+DIAMOND",
+  "patch_official": "26.23",
+  "bracket": "에메랄드+",
+  "region": "KR",
   "sample": {
-    "games": 144,
-    "winrate": 42.4,
+    "display_source": "lol.ps",
+    "lolps_games": 13024,
+    "lolps_winrate": 48.96,
+    "lolps_build_games": 629,
+    "ours_games": 144,
+    "ours_winrate": 42.36,
+    "ours_timeline_games": 144,
     "role": "JUNGLE",
-    "role_share": {
-      "JUNGLE": {
-        "games": 144,
-        "share": 83.7
-      },
-      "TOP": {
-        "games": 15,
-        "share": 8.7
-      },
-      "MIDDLE": {
-        "games": 9,
-        "share": 5.2
-      },
-      "UTILITY": {
-        "games": 3,
-        "share": 1.7
-      },
-      "BOTTOM": {
-        "games": 1,
-        "share": 0.6
-      }
+    "role_share_ours": {
+      "JUNGLE": 144,
+      "MIDDLE": 9,
+      "UTILITY": 3,
+      "TOP": 15,
+      "BOTTOM": 1
     },
-    "timeline_games": 144,
-    "rune_page_games": 73,
-    "min_games": 50,
+    "role_share_lolps": [
+      {
+        "role": "JUNGLE",
+        "role_ko": "정글",
+        "share": 81.89
+      },
+      {
+        "role": "TOP",
+        "role_ko": "탑",
+        "share": 12.64
+      },
+      {
+        "role": "MIDDLE",
+        "role_ko": "미드",
+        "share": 2.3
+      },
+      {
+        "role": "BOTTOM",
+        "role_ko": "원딜",
+        "share": 1.77
+      },
+      {
+        "role": "UTILITY",
+        "role_ko": "서폿",
+        "share": 1.39
+      }
+    ],
     "min_option_games": 20,
-    "enough": true
+    "enough": true,
+    "games": 13024,
+    "winrate": 48.96,
+    "timeline_games": 144,
+    "rune_page_games": 629
+  },
+  "display_rule": {
+    "decided": "2026-11-28, 사용자",
+    "rule": "화면에 띄우는 값은 lol.ps 승률 1위로 고른다",
+    "why": "lol.ps 표본이 약 324만 경기(우리 4만)라 승률이 실제로 통하는 것을 가리킨다. 픽률은 사람들이 습관적으로 하는 것이다.",
+    "mechanism": "lol.ps buildTypeId 1 = 모든 슬롯 승률 내림차순(831/831 슬롯 실측). buildTypeId 0 = 픽률 내림차순(863/863). 그 1순위를 띄운다.",
+    "kept": "픽률 쪽·우리 자료·후보 분포는 다 남겼다. 띄우는 값만 바뀐다.",
+    "fallbacks": [
+      "소환사 주문: lol.ps에 조합별 승률 없음 → 빌드 전체 승률 차이 8.14%p가 구분됨(p=0.0002) → 승률 쪽(buildTypeId 1) 값을 씀",
+      "신발: lol.ps에 신발별 승률 없음 → 빌드 전체 승률 차이 8.14%p가 구분됨(p=0.0002) → 승률 쪽(buildTypeId 1) 값을 씀",
+      "4코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)",
+      "5코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)"
+    ]
   },
   "distribution": {
     "keystone": {
-      "patch": "16.23",
-      "shown": "칼날비",
+      "shown": "치명적 속도",
+      "shown_from": "lol.ps buildTypeId 1 (승률 정렬)",
       "winrate_leader": "치명적 속도",
+      "pickrate_leader": "칼날비",
+      "significance": {
+        "diff_pp": 8.14,
+        "z": 3.74,
+        "p_value": 0.0002,
+        "distinguishable": true
+      },
       "needs_explaining": [
-        "픽률 1위는 칼날비(50.7%, 승률 38.4%)인데 승률 1위는 치명적 속도(49.3%, 승률 46.5%)임",
-        "가장 많이 쓰는 칼날비의 승률이 38.4%로 50% 미만임",
-        "1위 칼날비(50.7%)와 2위 치명적 속도(49.3%) 차이가 작아 하나로 정할 근거가 약함"
+        "픽률 1위는 칼날비(27.5%, 승률 45.91%, 3,178판)인데 승률 1위는 치명적 속도(5.44%, 승률 54.05%, 629판)임. 승률 쪽을 띄움",
+        "우리 자료(경기 4,000건)의 픽률 1위는 칼날비(50.69%, 승률 38.4%, 73판)로 다름"
       ],
-      "options": [
+      "lolps_options": [
+        {
+          "key": [
+            8000,
+            8008
+          ],
+          "name": "치명적 속도",
+          "games": 629,
+          "share": 5.44,
+          "winrate": 54.05,
+          "winrate_ci95": 3.89,
+          "rank_by": "winrate"
+        },
+        {
+          "key": [
+            8100,
+            9923
+          ],
+          "name": "칼날비",
+          "games": 3178,
+          "share": 27.5,
+          "winrate": 45.91,
+          "winrate_ci95": 1.73,
+          "rank_by": "pickrate"
+        }
+      ],
+      "ours_options": [
         {
           "key": [
             8100,
@@ -108,7 +171,7 @@
           ],
           "name": "칼날비",
           "games": 73,
-          "share": 50.7,
+          "share": 50.69,
           "winrate": 38.4,
           "winrate_lower": 28.1,
           "cleared": true
@@ -120,7 +183,7 @@
           ],
           "name": "치명적 속도",
           "games": 71,
-          "share": 49.3,
+          "share": 49.31,
           "winrate": 46.5,
           "winrate_lower": 35.4,
           "cleared": true
@@ -128,14 +191,14 @@
       ]
     },
     "spells": {
-      "patch": "16.23",
       "shown": "점멸 + 강타",
-      "winrate_leader": "점멸 + 강타",
+      "shown_from": "lol.ps buildTypeId 1 (슬롯 자체 승률 없음)",
+      "winrate_leader": null,
+      "pickrate_leader": "점멸 + 강타",
       "needs_explaining": [
-        "가장 많이 쓰는 점멸 + 강타의 승률이 42.2%로 50% 미만임",
-        "점멸 + 강타가 93.8%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+        "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 8.14%p가 구분됨(p=0.0002) → 승률 쪽(buildTypeId 1) 값을 씀"
       ],
-      "options": [
+      "ours_options": [
         {
           "key": [
             4,
@@ -143,10 +206,7 @@
           ],
           "name": "점멸 + 강타",
           "games": 135,
-          "share": 93.8,
-          "winrate": 42.2,
-          "winrate_lower": 34.2,
-          "cleared": true
+          "winrate": 42.2
         },
         {
           "key": [
@@ -155,257 +215,451 @@
           ],
           "name": "유체화 + 강타",
           "games": 8,
-          "share": 5.6,
-          "winrate": 37.5,
-          "winrate_lower": 13.7,
-          "cleared": false
+          "winrate": 37.5
+        },
+        {
+          "key": [
+            3,
+            11
+          ],
+          "name": "탈진 + 강타",
+          "games": 1,
+          "winrate": 100.0
         }
       ]
     },
     "starter": {
-      "patch": "16.23",
-      "shown": "새끼 바람돌이",
-      "winrate_leader": "새끼 바람돌이",
+      "shown": "새끼 이끼쿵쿵이",
+      "shown_from": "lol.ps buildTypeId 1",
+      "winrate_leader": "새끼 이끼쿵쿵이",
+      "pickrate_leader": "새끼 바람돌이",
+      "significance": {
+        "diff_pp": 1.19,
+        "z": 0.83,
+        "p_value": 0.4068,
+        "distinguishable": false
+      },
       "needs_explaining": [
-        "가장 많이 쓰는 새끼 바람돌이의 승률이 42.9%로 50% 미만임",
-        "새끼 바람돌이가 68.1%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+        "픽률 쪽 시작은 새끼 바람돌이(승률 49.67%, 5,386판), 승률 쪽은 새끼 이끼쿵쿵이(승률 50.86%, 1,569판)임. lol.ps는 시작 아이템도 슬롯별로 고를 승률을 안 준다. 빌드 전체 승률 차이 8.14%p가 구분됨(p=0.0002) → 승률 쪽(buildTypeId 1) 값을 씀"
       ],
-      "options": [
+      "lolps_options": [
         {
-          "key": 1102,
-          "name": "새끼 바람돌이",
-          "games": 98,
-          "share": 68.1,
-          "winrate": 42.9,
-          "winrate_lower": 33.5,
-          "cleared": true,
-          "avg_order": 0.0
-        },
-        {
-          "key": 1103,
           "name": "새끼 이끼쿵쿵이",
-          "games": 25,
-          "share": 17.4,
-          "winrate": 52.0,
-          "winrate_lower": 33.5,
-          "cleared": true,
+          "ids": [
+            1103
+          ],
+          "games": 1569,
+          "winrate": 50.86,
+          "rank_by": "winrate"
+        },
+        {
+          "name": "새끼 바람돌이",
+          "ids": [
+            1102
+          ],
+          "games": 5386,
+          "winrate": 49.67,
+          "rank_by": "pickrate"
+        }
+      ],
+      "ours_options": [
+        {
+          "id": 1102,
+          "name": "새끼 바람돌이",
+          "class": "starter",
+          "games": 98,
+          "pick_rate": 68.1,
+          "win_rate": 42.9,
           "avg_order": 0.0
         },
         {
-          "key": 1101,
+          "id": 1103,
+          "name": "새끼 이끼쿵쿵이",
+          "class": "starter",
+          "games": 25,
+          "pick_rate": 17.4,
+          "win_rate": 52.0,
+          "avg_order": 0.0
+        },
+        {
+          "id": 1101,
           "name": "새끼 화염발톱",
+          "class": "starter",
           "games": 21,
-          "share": 14.6,
-          "winrate": 28.6,
-          "winrate_lower": 13.8,
-          "cleared": true,
+          "pick_rate": 14.6,
+          "win_rate": 28.6,
           "avg_order": 0.0
         }
       ]
     },
     "boots": {
-      "patch": "16.23",
-      "shown": "광전사의 군화",
-      "winrate_leader": "헤르메스의 발걸음",
+      "shown": "탐욕의 군화",
+      "shown_from": "lol.ps buildTypeId 1 (슬롯 자체 승률 없음)",
+      "winrate_leader": null,
+      "pickrate_leader": "광전사의 군화",
       "needs_explaining": [
-        "픽률 1위는 광전사의 군화(44.4%, 승률 39.1%)인데 승률 1위는 헤르메스의 발걸음(16.0%, 승률 65.2%)임",
-        "가장 많이 쓰는 광전사의 군화의 승률이 39.1%로 50% 미만임"
+        "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 8.14%p가 구분됨(p=0.0002) → 승률 쪽(buildTypeId 1) 값을 씀",
+        "픽률 쪽 신발은 광전사의 군화, 승률 쪽은 탐욕의 군화임. 띄우는 것은 탐욕의 군화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님",
+        "우리 픽률 1위는 광전사의 군화(64판, 승률 39.1%)로 다름"
       ],
-      "options": [
+      "ours_options": [
         {
-          "key": 3006,
+          "id": 3006,
           "name": "광전사의 군화",
+          "class": "boots",
           "games": 64,
-          "share": 44.4,
-          "winrate": 39.1,
-          "winrate_lower": 28.1,
-          "cleared": true,
+          "pick_rate": 44.4,
+          "win_rate": 39.1,
           "avg_order": 2.09
         },
         {
-          "key": 3047,
+          "id": 3047,
           "name": "판금 장화",
+          "class": "boots",
           "games": 32,
-          "share": 22.2,
-          "winrate": 37.5,
-          "winrate_lower": 22.9,
-          "cleared": true,
+          "pick_rate": 22.2,
+          "win_rate": 37.5,
           "avg_order": 2.72
         },
         {
-          "key": 3111,
+          "id": 3111,
           "name": "헤르메스의 발걸음",
+          "class": "boots",
           "games": 23,
-          "share": 16.0,
-          "winrate": 65.2,
-          "winrate_lower": 44.9,
-          "cleared": true,
+          "pick_rate": 16.0,
+          "win_rate": 65.2,
           "avg_order": 3.3
-        },
-        {
-          "key": 3008,
-          "name": "탐욕의 군화",
-          "games": 8,
-          "share": 5.6,
-          "winrate": 62.5,
-          "winrate_lower": 30.6,
-          "cleared": false,
-          "avg_order": 3.0
         }
       ]
     },
-    "legendary": {
-      "patch": "16.23",
-      "shown": "크라켄 학살자",
-      "winrate_leader": "도미닉 경의 인사",
-      "needs_explaining": [
-        "픽률 1위는 크라켄 학살자(84.0%, 승률 44.6%)인데 승률 1위는 도미닉 경의 인사(25.0%, 승률 61.1%)임",
-        "가장 많이 쓰는 크라켄 학살자의 승률이 44.6%로 50% 미만임",
-        "크라켄 학살자가 84.0%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
-      ],
-      "options": [
-        {
-          "key": 6672,
-          "name": "크라켄 학살자",
-          "games": 121,
-          "share": 84.0,
-          "winrate": 44.6,
-          "winrate_lower": 36.1,
-          "cleared": true,
-          "avg_order": 1.18
-        },
-        {
-          "key": 3124,
-          "name": "구인수의 격노검",
-          "games": 69,
-          "share": 47.9,
-          "winrate": 44.9,
-          "winrate_lower": 33.8,
-          "cleared": true,
-          "avg_order": 2.91
-        },
-        {
-          "key": 6676,
-          "name": "징수의 총",
-          "games": 48,
-          "share": 33.3,
-          "winrate": 52.1,
-          "winrate_lower": 38.3,
-          "cleared": true,
-          "avg_order": 2.4
-        },
-        {
-          "key": 3153,
-          "name": "몰락한 왕의 검",
-          "games": 47,
-          "share": 32.6,
-          "winrate": 36.2,
-          "winrate_lower": 24.0,
-          "cleared": true,
-          "avg_order": 2.68
-        },
-        {
-          "key": 3036,
-          "name": "도미닉 경의 인사",
-          "games": 36,
-          "share": 25.0,
-          "winrate": 61.1,
-          "winrate_lower": 44.9,
-          "cleared": true,
-          "avg_order": 3.83
-        },
-        {
-          "key": 3073,
-          "name": "실험적 마공학판",
-          "games": 30,
-          "share": 20.8,
-          "winrate": 40.0,
-          "winrate_lower": 24.6,
-          "cleared": true,
-          "avg_order": 3.77
-        },
-        {
-          "key": 6333,
-          "name": "죽음의 무도",
-          "games": 25,
-          "share": 17.4,
-          "winrate": 48.0,
-          "winrate_lower": 30.0,
-          "cleared": true,
-          "avg_order": 4.64
-        },
-        {
-          "key": 3091,
-          "name": "마법사의 최후",
-          "games": 20,
-          "share": 13.9,
-          "winrate": 35.0,
-          "winrate_lower": 18.1,
-          "cleared": true,
-          "avg_order": 4.45
-        },
-        {
-          "key": 3026,
-          "name": "수호 천사",
-          "games": 16,
-          "share": 11.1,
-          "winrate": 62.5,
-          "winrate_lower": 38.6,
-          "cleared": false,
-          "avg_order": 6.0
-        },
-        {
-          "key": 3031,
-          "name": "무한의 대검",
-          "games": 16,
-          "share": 11.1,
-          "winrate": 68.8,
-          "winrate_lower": 44.4,
-          "cleared": false,
-          "avg_order": 3.94
-        },
-        {
-          "key": 6673,
-          "name": "불멸의 철갑궁",
-          "games": 15,
-          "share": 10.4,
-          "winrate": 66.7,
-          "winrate_lower": 41.7,
-          "cleared": false,
-          "avg_order": 4.67
-        },
-        {
-          "key": 3302,
-          "name": "경계",
-          "games": 7,
-          "share": 4.9,
-          "winrate": 28.6,
-          "winrate_lower": 8.2,
-          "cleared": false,
-          "avg_order": 5.57
-        },
-        {
-          "key": 6697,
-          "name": "오만",
-          "games": 7,
-          "share": 4.9,
-          "winrate": 42.9,
-          "winrate_lower": 15.8,
-          "cleared": false,
-          "avg_order": 1.0
-        },
-        {
-          "key": 3139,
-          "name": "헤르메스의 시미터",
-          "games": 5,
-          "share": 3.5,
-          "winrate": 40.0,
-          "winrate_lower": 11.8,
-          "cleared": false,
-          "avg_order": 6.0
+    "core": [
+      {
+        "slot": 1,
+        "shown": "크라켄 학살자",
+        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+        "winrate_leader": "크라켄 학살자",
+        "pickrate_leader": "크라켄 학살자",
+        "needs_explaining": [],
+        "lolps_options": [
+          {
+            "key": 6672,
+            "name": "크라켄 학살자",
+            "winrate": 49.58,
+            "share": 78.44,
+            "games": 10206,
+            "winrate_ci95": 0.97,
+            "rank": 1,
+            "flags": []
+          },
+          {
+            "key": 3153,
+            "name": "몰락한 왕의 검",
+            "winrate": 46.63,
+            "share": 11.3,
+            "games": 1471,
+            "winrate_ci95": 2.55,
+            "rank": 2,
+            "flags": []
+          }
+        ],
+        "warning": null,
+        "warning_detail": null
+      },
+      {
+        "slot": 2,
+        "shown": "구인수의 격노검",
+        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+        "winrate_leader": "구인수의 격노검",
+        "pickrate_leader": "구인수의 격노검",
+        "needs_explaining": [],
+        "lolps_options": [
+          {
+            "key": 3124,
+            "name": "구인수의 격노검",
+            "winrate": 52.32,
+            "share": 48.1,
+            "games": 5682,
+            "winrate_ci95": 1.3,
+            "rank": 1,
+            "flags": []
+          },
+          {
+            "key": 6676,
+            "name": "징수의 총",
+            "winrate": 48.75,
+            "share": 30.18,
+            "games": 3565,
+            "winrate_ci95": 1.64,
+            "rank": 2,
+            "flags": []
+          },
+          {
+            "key": 3153,
+            "name": "몰락한 왕의 검",
+            "winrate": 47.57,
+            "share": 6.09,
+            "games": 719,
+            "winrate_ci95": 3.65,
+            "rank": 3,
+            "flags": []
+          }
+        ],
+        "warning": null,
+        "warning_detail": null
+      },
+      {
+        "slot": 3,
+        "shown": "불멸의 철갑궁",
+        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+        "winrate_leader": "불멸의 철갑궁",
+        "pickrate_leader": "도미닉 경의 인사",
+        "needs_explaining": [
+          "픽률 1위는 도미닉 경의 인사(21.31%, 승률 52.58%, 1,919판)인데 승률 1위는 불멸의 철갑궁(5.33%, 승률 57.08%, 480판)임. 승률 쪽을 띄움",
+          "두 승률 차이 4.5%p는 구분되지 않음(p=0.0771)",
+          "불멸의 철갑궁: 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+        ],
+        "lolps_options": [
+          {
+            "key": 6673,
+            "name": "불멸의 철갑궁",
+            "winrate": 57.08,
+            "share": 5.33,
+            "games": 480,
+            "winrate_ci95": 4.43,
+            "rank": 1,
+            "flags": [
+              "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+            ],
+            "warning": "픽률 5.33%인데 승률 57.08%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
+            "warning_detail": {
+              "kind": "unexplained",
+              "text": "픽률 5.33%인데 승률 57.08%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
+              "why": "깃발은 수치(픽률 낮음 + 승률 높음)만 보고 달린 것이다. 원인은 특정 상대·특정 구도·이미 이기던 판 등 여러 가지일 수 있고, 이 자료로는 가려낼 수 없다. 추측을 적지 않았다.",
+              "source": null,
+              "source_quote": null,
+              "source_url": null,
+              "flags": [
+                "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+              ],
+              "numbers": {
+                "item": "불멸의 철갑궁",
+                "pick_rate": 5.33,
+                "win_rate": 57.08,
+                "games": 480,
+                "win_rate_ci95": 4.43,
+                "champion_win_rate": 48.96
+              },
+              "item_description": "공격력 55 치명타 확률 25% 생명선 체력이 30% 밑으로 떨어질 만큼 피해를 입으면 3초 동안 보호막 을 얻습니다."
+            }
+          },
+          {
+            "key": 3073,
+            "name": "실험적 마공학판",
+            "winrate": 56.94,
+            "share": 20.66,
+            "games": 1860,
+            "winrate_ci95": 2.25,
+            "rank": 2,
+            "flags": []
+          },
+          {
+            "key": 6333,
+            "name": "죽음의 무도",
+            "winrate": 55.75,
+            "share": 10.04,
+            "games": 904,
+            "winrate_ci95": 3.24,
+            "rank": 3,
+            "flags": []
+          }
+        ],
+        "warning": "픽률 5.33%인데 승률 57.08%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
+        "warning_detail": {
+          "kind": "unexplained",
+          "text": "픽률 5.33%인데 승률 57.08%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
+          "why": "깃발은 수치(픽률 낮음 + 승률 높음)만 보고 달린 것이다. 원인은 특정 상대·특정 구도·이미 이기던 판 등 여러 가지일 수 있고, 이 자료로는 가려낼 수 없다. 추측을 적지 않았다.",
+          "source": null,
+          "source_quote": null,
+          "source_url": null,
+          "flags": [
+            "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+          ],
+          "numbers": {
+            "item": "불멸의 철갑궁",
+            "pick_rate": 5.33,
+            "win_rate": 57.08,
+            "games": 480,
+            "win_rate_ci95": 4.43,
+            "champion_win_rate": 48.96
+          },
+          "item_description": "공격력 55 치명타 확률 25% 생명선 체력이 30% 밑으로 떨어질 만큼 피해를 입으면 3초 동안 보호막 을 얻습니다."
         }
-      ]
-    }
+      },
+      {
+        "slot": 4,
+        "shown": null,
+        "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
+        "winrate_leader": null,
+        "pickrate_leader": null,
+        "needs_explaining": [
+          "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 수호 천사 / 죽음의 무도 / 무한의 대검"
+        ],
+        "lolps_options": [
+          {
+            "key": 3026,
+            "name": "수호 천사",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 1,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          },
+          {
+            "key": 6333,
+            "name": "죽음의 무도",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 2,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          },
+          {
+            "key": 3031,
+            "name": "무한의 대검",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 3,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 5,
+        "shown": null,
+        "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
+        "winrate_leader": null,
+        "pickrate_leader": null,
+        "needs_explaining": [
+          "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 죽음의 무도 / 무한의 대검 / 수호 천사"
+        ],
+        "lolps_options": [
+          {
+            "key": 6333,
+            "name": "죽음의 무도",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 1,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          },
+          {
+            "key": 3031,
+            "name": "무한의 대검",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 2,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          },
+          {
+            "key": 3026,
+            "name": "수호 천사",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 3,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          }
+        ]
+      }
+    ],
+    "legendary_ours": [
+      {
+        "id": 6672,
+        "name": "크라켄 학살자",
+        "class": "legendary",
+        "games": 121,
+        "pick_rate": 84.0,
+        "win_rate": 44.6,
+        "avg_order": 1.18
+      },
+      {
+        "id": 3124,
+        "name": "구인수의 격노검",
+        "class": "legendary",
+        "games": 69,
+        "pick_rate": 47.9,
+        "win_rate": 44.9,
+        "avg_order": 2.91
+      },
+      {
+        "id": 6676,
+        "name": "징수의 총",
+        "class": "legendary",
+        "games": 48,
+        "pick_rate": 33.3,
+        "win_rate": 52.1,
+        "avg_order": 2.4
+      },
+      {
+        "id": 3153,
+        "name": "몰락한 왕의 검",
+        "class": "legendary",
+        "games": 47,
+        "pick_rate": 32.6,
+        "win_rate": 36.2,
+        "avg_order": 2.68
+      },
+      {
+        "id": 3036,
+        "name": "도미닉 경의 인사",
+        "class": "legendary",
+        "games": 36,
+        "pick_rate": 25.0,
+        "win_rate": 61.1,
+        "avg_order": 3.83
+      },
+      {
+        "id": 3073,
+        "name": "실험적 마공학판",
+        "class": "legendary",
+        "games": 30,
+        "pick_rate": 20.8,
+        "win_rate": 40.0,
+        "avg_order": 3.77
+      },
+      {
+        "id": 6333,
+        "name": "죽음의 무도",
+        "class": "legendary",
+        "games": 25,
+        "pick_rate": 17.4,
+        "win_rate": 48.0,
+        "avg_order": 4.64
+      },
+      {
+        "id": 3091,
+        "name": "마법사의 최후",
+        "class": "legendary",
+        "games": 20,
+        "pick_rate": 13.9,
+        "win_rate": 35.0,
+        "avg_order": 4.45
+      }
+    ]
   },
   "rune_page_alternatives": {
     "patch": "16.23",
@@ -546,31 +800,54 @@
   },
   "needs_explaining": {
     "keystone": [
-      "픽률 1위는 칼날비(50.7%, 승률 38.4%)인데 승률 1위는 치명적 속도(49.3%, 승률 46.5%)임",
-      "가장 많이 쓰는 칼날비의 승률이 38.4%로 50% 미만임",
-      "1위 칼날비(50.7%)와 2위 치명적 속도(49.3%) 차이가 작아 하나로 정할 근거가 약함"
+      "픽률 1위는 칼날비(27.5%, 승률 45.91%, 3,178판)인데 승률 1위는 치명적 속도(5.44%, 승률 54.05%, 629판)임. 승률 쪽을 띄움",
+      "우리 자료(경기 4,000건)의 픽률 1위는 칼날비(50.69%, 승률 38.4%, 73판)로 다름"
     ],
     "spells": [
-      "가장 많이 쓰는 점멸 + 강타의 승률이 42.2%로 50% 미만임",
-      "점멸 + 강타가 93.8%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 8.14%p가 구분됨(p=0.0002) → 승률 쪽(buildTypeId 1) 값을 씀"
     ],
     "starter": [
-      "가장 많이 쓰는 새끼 바람돌이의 승률이 42.9%로 50% 미만임",
-      "새끼 바람돌이가 68.1%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      "픽률 쪽 시작은 새끼 바람돌이(승률 49.67%, 5,386판), 승률 쪽은 새끼 이끼쿵쿵이(승률 50.86%, 1,569판)임. lol.ps는 시작 아이템도 슬롯별로 고를 승률을 안 준다. 빌드 전체 승률 차이 8.14%p가 구분됨(p=0.0002) → 승률 쪽(buildTypeId 1) 값을 씀"
     ],
     "boots": [
-      "픽률 1위는 광전사의 군화(44.4%, 승률 39.1%)인데 승률 1위는 헤르메스의 발걸음(16.0%, 승률 65.2%)임",
-      "가장 많이 쓰는 광전사의 군화의 승률이 39.1%로 50% 미만임"
+      "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 8.14%p가 구분됨(p=0.0002) → 승률 쪽(buildTypeId 1) 값을 씀",
+      "픽률 쪽 신발은 광전사의 군화, 승률 쪽은 탐욕의 군화임. 띄우는 것은 탐욕의 군화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님",
+      "우리 픽률 1위는 광전사의 군화(64판, 승률 39.1%)로 다름"
     ],
-    "legendary": [
-      "픽률 1위는 크라켄 학살자(84.0%, 승률 44.6%)인데 승률 1위는 도미닉 경의 인사(25.0%, 승률 61.1%)임",
-      "가장 많이 쓰는 크라켄 학살자의 승률이 44.6%로 50% 미만임",
-      "크라켄 학살자가 84.0%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    "core": [
+      "픽률 1위는 도미닉 경의 인사(21.31%, 승률 52.58%, 1,919판)인데 승률 1위는 불멸의 철갑궁(5.33%, 승률 57.08%, 480판)임. 승률 쪽을 띄움",
+      "두 승률 차이 4.5%p는 구분되지 않음(p=0.0771)",
+      "불멸의 철갑궁: 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
+      "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 수호 천사 / 죽음의 무도 / 무한의 대검",
+      "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 죽음의 무도 / 무한의 대검 / 수호 천사"
     ]
+  },
+  "notes_missing": [],
+  "warnings": {
+    "불멸의 철갑궁": {
+      "kind": "unexplained",
+      "text": "픽률 5.33%인데 승률 57.08%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
+      "why": "깃발은 수치(픽률 낮음 + 승률 높음)만 보고 달린 것이다. 원인은 특정 상대·특정 구도·이미 이기던 판 등 여러 가지일 수 있고, 이 자료로는 가려낼 수 없다. 추측을 적지 않았다.",
+      "source": null,
+      "source_quote": null,
+      "source_url": null,
+      "flags": [
+        "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+      ],
+      "numbers": {
+        "item": "불멸의 철갑궁",
+        "pick_rate": 5.33,
+        "win_rate": 57.08,
+        "games": 480,
+        "win_rate_ci95": 4.43,
+        "champion_win_rate": 48.96
+      },
+      "item_description": "공격력 55 치명타 확률 25% 생명선 체력이 30% 밑으로 떨어질 만큼 피해를 입으면 3초 동안 보호막 을 얻습니다."
+    }
   },
   "tips_deferred_to_champion_threats": [
     "Leona",
     "Rammus"
   ],
-  "generated": "2026-11-27"
+  "generated": "2026-11-28"
 }

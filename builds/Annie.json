@@ -6,17 +6,17 @@
     "primary_tree": 8100,
     "keystone": 8112,
     "primary_picks": [
-      8126,
-      8140,
-      8105
+      8139,
+      8137,
+      8106
     ],
     "secondary_tree": 8200,
     "secondary_picks": [
-      8233,
-      8224
+      8226,
+      8237
     ],
     "shards": [
-      "적응형 능력치",
+      "공격 속도",
       "적응형 능력치",
       "체력 증가"
     ]
@@ -39,8 +39,10 @@
       "note": "쓰면 앞으로 튀어 나감. 스킬 맞히러 들어갈 때 씀"
     },
     {
-      "id": 4645,
-      "note": "체력 적은 상대에게 피해가 크게 들어감. 마무리용"
+      "id": 3041,
+      "note": "잡거나 어시스트하면 주문력이 쌓임. 죽으면 쌓은 게 깎임",
+      "warning": "이기고 있을 때 쌓이고 죽으면 깎이는 아이템. 지고 있으면 사지 말 것 (lol.ps 표본 260판뿐이라 승률이 흔들릴 수 있음)",
+      "warning_kind": "mechanism-cited"
     }
   ],
   "enemy_tips": {
@@ -54,40 +56,112 @@
     14
   ],
   "patch": "16.23",
-  "bracket": "EMERALD+DIAMOND",
+  "patch_official": "26.23",
+  "bracket": "에메랄드+",
+  "region": "KR",
   "sample": {
-    "games": 79,
-    "winrate": 57.0,
+    "display_source": "lol.ps",
+    "lolps_games": 7657,
+    "lolps_winrate": 53.27,
+    "lolps_build_games": 338,
+    "ours_games": 79,
+    "ours_winrate": 56.96,
+    "ours_timeline_games": 79,
     "role": "MIDDLE",
-    "role_share": {
-      "MIDDLE": {
-        "games": 79,
-        "share": 80.6
-      },
-      "UTILITY": {
-        "games": 17,
-        "share": 17.3
-      },
-      "TOP": {
-        "games": 2,
-        "share": 2.0
-      }
+    "role_share_ours": {
+      "MIDDLE": 79,
+      "TOP": 2,
+      "UTILITY": 17
     },
-    "timeline_games": 79,
-    "rune_page_games": 63,
-    "min_games": 50,
+    "role_share_lolps": [
+      {
+        "role": "MIDDLE",
+        "role_ko": "미드",
+        "share": 84.69
+      },
+      {
+        "role": "UTILITY",
+        "role_ko": "서폿",
+        "share": 10.39
+      },
+      {
+        "role": "TOP",
+        "role_ko": "탑",
+        "share": 4.59
+      },
+      {
+        "role": "BOTTOM",
+        "role_ko": "원딜",
+        "share": 0.33
+      },
+      {
+        "role": "JUNGLE",
+        "role_ko": "정글",
+        "share": 0.0
+      }
+    ],
     "min_option_games": 20,
-    "enough": true
+    "enough": true,
+    "games": 7657,
+    "winrate": 53.27,
+    "timeline_games": 79,
+    "rune_page_games": 338
+  },
+  "display_rule": {
+    "decided": "2026-11-28, 사용자",
+    "rule": "화면에 띄우는 값은 lol.ps 승률 1위로 고른다",
+    "why": "lol.ps 표본이 약 324만 경기(우리 4만)라 승률이 실제로 통하는 것을 가리킨다. 픽률은 사람들이 습관적으로 하는 것이다.",
+    "mechanism": "lol.ps buildTypeId 1 = 모든 슬롯 승률 내림차순(831/831 슬롯 실측). buildTypeId 0 = 픽률 내림차순(863/863). 그 1순위를 띄운다.",
+    "kept": "픽률 쪽·우리 자료·후보 분포는 다 남겼다. 띄우는 값만 바뀐다.",
+    "fallbacks": [
+      "소환사 주문: lol.ps에 조합별 승률 없음 → 빌드 전체 승률 차이 2.93%p가 lol.ps 표본에서도 구분되지 않음(p=0.3039) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+      "신발: lol.ps에 신발별 승률 없음 → 빌드 전체 승률 차이 2.93%p가 lol.ps 표본에서도 구분되지 않음(p=0.3039) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+      "4코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)",
+      "5코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)"
+    ]
   },
   "distribution": {
     "keystone": {
-      "patch": "16.23",
       "shown": "감전",
+      "shown_from": "lol.ps buildTypeId 1 (승률 정렬)",
       "winrate_leader": "감전",
+      "pickrate_leader": "감전",
+      "significance": {
+        "diff_pp": 2.93,
+        "z": 1.03,
+        "p_value": 0.3039,
+        "distinguishable": false
+      },
       "needs_explaining": [
-        "감전가 79.7%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+        "lol.ps 빌드 2개의 핵심 룬이 같아(감전) 승률로 고를 여지가 없음. 그대로 둠"
       ],
-      "options": [
+      "lolps_options": [
+        {
+          "key": [
+            8100,
+            8112
+          ],
+          "name": "감전",
+          "games": 338,
+          "share": 5.79,
+          "winrate": 55.92,
+          "winrate_ci95": 5.29,
+          "rank_by": "winrate"
+        },
+        {
+          "key": [
+            8100,
+            8112
+          ],
+          "name": "감전",
+          "games": 3295,
+          "share": 56.45,
+          "winrate": 52.99,
+          "winrate_ci95": 1.7,
+          "rank_by": "pickrate"
+        }
+      ],
+      "ours_options": [
         {
           "key": [
             8100,
@@ -95,7 +169,7 @@
           ],
           "name": "감전",
           "games": 63,
-          "share": 79.7,
+          "share": 79.75,
           "winrate": 57.1,
           "winrate_lower": 44.9,
           "cleared": true
@@ -107,21 +181,34 @@
           ],
           "name": "죽음불꽃 손길",
           "games": 14,
-          "share": 17.7,
+          "share": 17.72,
           "winrate": 50.0,
           "winrate_lower": 26.8,
+          "cleared": false
+        },
+        {
+          "key": [
+            8200,
+            8229
+          ],
+          "name": "신비로운 유성",
+          "games": 2,
+          "share": 2.53,
+          "winrate": 100.0,
+          "winrate_lower": 34.2,
           "cleared": false
         }
       ]
     },
     "spells": {
-      "patch": "16.23",
       "shown": "점멸 + 점화",
-      "winrate_leader": "점멸 + 점화",
+      "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
+      "winrate_leader": null,
+      "pickrate_leader": "점멸 + 점화",
       "needs_explaining": [
-        "점멸 + 점화가 65.8%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+        "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 2.93%p가 lol.ps 표본에서도 구분되지 않음(p=0.3039) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
       ],
-      "options": [
+      "ours_options": [
         {
           "key": [
             4,
@@ -129,10 +216,7 @@
           ],
           "name": "점멸 + 점화",
           "games": 52,
-          "share": 65.8,
-          "winrate": 63.5,
-          "winrate_lower": 49.9,
-          "cleared": true
+          "winrate": 63.5
         },
         {
           "key": [
@@ -141,193 +225,425 @@
           ],
           "name": "점멸 + 순간이동",
           "games": 25,
-          "share": 31.6,
-          "winrate": 40.0,
-          "winrate_lower": 23.4,
-          "cleared": true
+          "winrate": 40.0
+        },
+        {
+          "key": [
+            4,
+            6
+          ],
+          "name": "점멸 + 유체화",
+          "games": 2,
+          "winrate": 100.0
         }
       ]
     },
     "starter": {
-      "patch": "16.23",
       "shown": "도란의 반지",
+      "shown_from": "lol.ps buildTypeId 0",
       "winrate_leader": "도란의 반지",
-      "needs_explaining": [
-        "도란의 반지가 100.0%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
-      ],
-      "options": [
+      "pickrate_leader": "도란의 반지 + 체력 물약 + 체력 물약",
+      "significance": {
+        "diff_pp": 0.0,
+        "z": 0.0,
+        "p_value": 1.0,
+        "distinguishable": false
+      },
+      "needs_explaining": [],
+      "lolps_options": [
         {
-          "key": 1056,
+          "name": "도란의 반지 + 체력 물약 + 체력 물약",
+          "ids": [
+            1056,
+            2003,
+            2003
+          ],
+          "games": 7563,
+          "winrate": 53.3,
+          "rank_by": "winrate"
+        },
+        {
+          "name": "도란의 반지 + 체력 물약 + 체력 물약",
+          "ids": [
+            1056,
+            2003,
+            2003
+          ],
+          "games": 7563,
+          "winrate": 53.3,
+          "rank_by": "pickrate"
+        }
+      ],
+      "ours_options": [
+        {
+          "id": 1056,
           "name": "도란의 반지",
+          "class": "starter",
           "games": 79,
-          "share": 100.0,
-          "winrate": 57.0,
-          "winrate_lower": 46.0,
-          "cleared": true,
+          "pick_rate": 100.0,
+          "win_rate": 57.0,
           "avg_order": 0.0
         }
       ]
     },
     "boots": {
-      "patch": "16.23",
       "shown": "마법사의 신발",
-      "winrate_leader": "마법사의 신발",
+      "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
+      "winrate_leader": null,
+      "pickrate_leader": "마법사의 신발",
       "needs_explaining": [
-        "마법사의 신발가 67.1%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+        "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 2.93%p가 lol.ps 표본에서도 구분되지 않음(p=0.3039) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
       ],
-      "options": [
+      "ours_options": [
         {
-          "key": 3020,
+          "id": 3020,
           "name": "마법사의 신발",
+          "class": "boots",
           "games": 53,
-          "share": 67.1,
-          "winrate": 60.4,
-          "winrate_lower": 46.9,
-          "cleared": true,
+          "pick_rate": 67.1,
+          "win_rate": 60.4,
           "avg_order": 1.89
         },
         {
-          "key": 3158,
+          "id": 3158,
           "name": "명석함의 아이오니아 장화",
+          "class": "boots",
           "games": 12,
-          "share": 15.2,
-          "winrate": 66.7,
-          "winrate_lower": 39.1,
-          "cleared": false,
+          "pick_rate": 15.2,
+          "win_rate": 66.7,
           "avg_order": 1.5
         },
         {
-          "key": 3111,
+          "id": 3111,
           "name": "헤르메스의 발걸음",
+          "class": "boots",
           "games": 8,
-          "share": 10.1,
-          "winrate": 37.5,
-          "winrate_lower": 13.7,
-          "cleared": false,
+          "pick_rate": 10.1,
+          "win_rate": 37.5,
           "avg_order": 2.0
-        },
-        {
-          "key": 3009,
-          "name": "신속의 장화",
-          "games": 4,
-          "share": 5.1,
-          "winrate": 25.0,
-          "winrate_lower": 4.6,
-          "cleared": false,
-          "avg_order": 1.25
         }
       ]
     },
-    "legendary": {
-      "patch": "16.23",
-      "shown": "악의",
-      "winrate_leader": "악의",
-      "needs_explaining": [
-        "악의가 93.7%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
-      ],
-      "options": [
-        {
-          "key": 3118,
-          "name": "악의",
-          "games": 74,
-          "share": 93.7,
-          "winrate": 59.5,
-          "winrate_lower": 48.1,
-          "cleared": true,
-          "avg_order": 1.34
-        },
-        {
-          "key": 3152,
-          "name": "마법공학 로켓 벨트",
-          "games": 44,
-          "share": 55.7,
-          "winrate": 54.5,
-          "winrate_lower": 40.1,
-          "cleared": true,
-          "avg_order": 3.07
-        },
-        {
-          "key": 4645,
-          "name": "그림자불꽃",
-          "games": 29,
-          "share": 36.7,
-          "winrate": 62.1,
-          "winrate_lower": 44.0,
-          "cleared": true,
-          "avg_order": 3.69
-        },
-        {
-          "key": 4646,
-          "name": "폭풍 쇄도",
-          "games": 19,
-          "share": 24.1,
-          "winrate": 68.4,
-          "winrate_lower": 46.0,
-          "cleared": false,
-          "avg_order": 3.21
-        },
-        {
-          "key": 3157,
-          "name": "존야의 모래시계",
-          "games": 14,
-          "share": 17.7,
-          "winrate": 64.3,
-          "winrate_lower": 38.8,
-          "cleared": false,
-          "avg_order": 4.07
-        },
-        {
-          "key": 3089,
-          "name": "라바돈의 죽음모자",
-          "games": 6,
-          "share": 7.6,
-          "winrate": 50.0,
-          "winrate_lower": 18.8,
-          "cleared": false,
-          "avg_order": 4.67
-        },
-        {
-          "key": 3116,
-          "name": "라일라이의 수정홀",
-          "games": 5,
-          "share": 6.3,
-          "winrate": 100.0,
-          "winrate_lower": 56.6,
-          "cleared": false,
-          "avg_order": 3.8
-        },
-        {
-          "key": 6653,
-          "name": "리안드리의 고통",
-          "games": 4,
-          "share": 5.1,
-          "winrate": 75.0,
-          "winrate_lower": 30.1,
-          "cleared": false,
-          "avg_order": 3.25
-        },
-        {
-          "key": 3135,
-          "name": "공허의 지팡이",
-          "games": 3,
-          "share": 3.8,
-          "winrate": 100.0,
-          "winrate_lower": 43.8,
-          "cleared": false,
-          "avg_order": 4.67
-        },
-        {
-          "key": 2503,
-          "name": "어둠불꽃 횃불",
-          "games": 3,
-          "share": 3.8,
-          "winrate": 33.3,
-          "winrate_lower": 6.1,
-          "cleared": false,
-          "avg_order": 1.33
+    "core": [
+      {
+        "slot": 1,
+        "shown": "악의",
+        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+        "winrate_leader": "악의",
+        "pickrate_leader": "악의",
+        "needs_explaining": [],
+        "lolps_options": [
+          {
+            "key": 3118,
+            "name": "악의",
+            "winrate": 53.71,
+            "share": 88.34,
+            "games": 6729,
+            "winrate_ci95": 1.19,
+            "rank": 1,
+            "flags": []
+          }
+        ],
+        "warning": null,
+        "warning_detail": null
+      },
+      {
+        "slot": 2,
+        "shown": "마법공학 로켓 벨트",
+        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+        "winrate_leader": "마법공학 로켓 벨트",
+        "pickrate_leader": "마법공학 로켓 벨트",
+        "needs_explaining": [],
+        "lolps_options": [
+          {
+            "key": 3152,
+            "name": "마법공학 로켓 벨트",
+            "winrate": 56.65,
+            "share": 41.77,
+            "games": 2720,
+            "winrate_ci95": 1.86,
+            "rank": 1,
+            "flags": []
+          },
+          {
+            "key": 4645,
+            "name": "그림자불꽃",
+            "winrate": 55.7,
+            "share": 18.2,
+            "games": 1185,
+            "winrate_ci95": 2.83,
+            "rank": 2,
+            "flags": []
+          },
+          {
+            "key": 4646,
+            "name": "폭풍 쇄도",
+            "winrate": 55.28,
+            "share": 23.25,
+            "games": 1514,
+            "winrate_ci95": 2.5,
+            "rank": 3,
+            "flags": []
+          }
+        ],
+        "warning": null,
+        "warning_detail": null
+      },
+      {
+        "slot": 3,
+        "shown": "메자이의 영혼약탈자",
+        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+        "winrate_leader": "메자이의 영혼약탈자",
+        "pickrate_leader": "그림자불꽃",
+        "needs_explaining": [
+          "픽률 1위는 그림자불꽃(36.38%, 승률 58.32%, 1,550판)인데 승률 1위는 메자이의 영혼약탈자(6.1%, 승률 82.31%, 260판)임. 승률 쪽을 띄움",
+          "메자이의 영혼약탈자: 표본 300판 미만 / 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+        ],
+        "lolps_options": [
+          {
+            "key": 3041,
+            "name": "메자이의 영혼약탈자",
+            "winrate": 82.31,
+            "share": 6.1,
+            "games": 260,
+            "winrate_ci95": 4.64,
+            "rank": 1,
+            "flags": [
+              "표본 300판 미만",
+              "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+            ],
+            "warning": "이기고 있을 때 쌓이고 죽으면 깎이는 아이템. 지고 있으면 사지 말 것 (lol.ps 표본 260판뿐이라 승률이 흔들릴 수 있음)",
+            "warning_detail": {
+              "kind": "mechanism-cited",
+              "text": "이기고 있을 때 쌓이고 죽으면 깎이는 아이템. 지고 있으면 사지 말 것 (lol.ps 표본 260판뿐이라 승률이 흔들릴 수 있음)",
+              "why": "픽률 6.1%인데 승률 82.31%인 이유를 아이템 자체 효과로 설명할 수 있음. 죽으면 중첩이 깎이니 이미 앞서 있던 판에 몰려 있을 수 있음",
+              "source": "Riot Data Dragon 16.23.1 아이템 설명 (ko_KR)",
+              "source_quote": "사망 시 영광 10중첩을 잃습니다",
+              "source_url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/ko_KR/item.json",
+              "flags": [
+                "표본 300판 미만",
+                "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+              ],
+              "numbers": {
+                "item": "메자이의 영혼약탈자",
+                "pick_rate": 6.1,
+                "win_rate": 82.31,
+                "games": 260,
+                "win_rate_ci95": 4.64,
+                "champion_win_rate": 53.27
+              },
+              "item_description": "주문력 20 체력 100 영광 처치 관여 시 영광 을 최대 25 중첩까지 얻습니다. 사망 시 영광 10중첩을 잃습니다. 영광 하나당 5의 주문력 을 얻으며, 영광 이 10중첩 이상이면 이동 속도가 10% 를 증가합니다."
+            }
+          },
+          {
+            "key": 3152,
+            "name": "마법공학 로켓 벨트",
+            "winrate": 60.78,
+            "share": 7.18,
+            "games": 306,
+            "winrate_ci95": 5.47,
+            "rank": 2,
+            "flags": []
+          },
+          {
+            "key": 4646,
+            "name": "폭풍 쇄도",
+            "winrate": 59.31,
+            "share": 10.84,
+            "games": 462,
+            "winrate_ci95": 4.48,
+            "rank": 3,
+            "flags": []
+          }
+        ],
+        "warning": "이기고 있을 때 쌓이고 죽으면 깎이는 아이템. 지고 있으면 사지 말 것 (lol.ps 표본 260판뿐이라 승률이 흔들릴 수 있음)",
+        "warning_detail": {
+          "kind": "mechanism-cited",
+          "text": "이기고 있을 때 쌓이고 죽으면 깎이는 아이템. 지고 있으면 사지 말 것 (lol.ps 표본 260판뿐이라 승률이 흔들릴 수 있음)",
+          "why": "픽률 6.1%인데 승률 82.31%인 이유를 아이템 자체 효과로 설명할 수 있음. 죽으면 중첩이 깎이니 이미 앞서 있던 판에 몰려 있을 수 있음",
+          "source": "Riot Data Dragon 16.23.1 아이템 설명 (ko_KR)",
+          "source_quote": "사망 시 영광 10중첩을 잃습니다",
+          "source_url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/ko_KR/item.json",
+          "flags": [
+            "표본 300판 미만",
+            "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+          ],
+          "numbers": {
+            "item": "메자이의 영혼약탈자",
+            "pick_rate": 6.1,
+            "win_rate": 82.31,
+            "games": 260,
+            "win_rate_ci95": 4.64,
+            "champion_win_rate": 53.27
+          },
+          "item_description": "주문력 20 체력 100 영광 처치 관여 시 영광 을 최대 25 중첩까지 얻습니다. 사망 시 영광 10중첩을 잃습니다. 영광 하나당 5의 주문력 을 얻으며, 영광 이 10중첩 이상이면 이동 속도가 10% 를 증가합니다."
         }
-      ]
-    }
+      },
+      {
+        "slot": 4,
+        "shown": null,
+        "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
+        "winrate_leader": null,
+        "pickrate_leader": null,
+        "needs_explaining": [
+          "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 메자이의 영혼약탈자 / 그림자불꽃 / 존야의 모래시계"
+        ],
+        "lolps_options": [
+          {
+            "key": 3041,
+            "name": "메자이의 영혼약탈자",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 1,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          },
+          {
+            "key": 4645,
+            "name": "그림자불꽃",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 2,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          },
+          {
+            "key": 3157,
+            "name": "존야의 모래시계",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 3,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 5,
+        "shown": null,
+        "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
+        "winrate_leader": null,
+        "pickrate_leader": null,
+        "needs_explaining": [
+          "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 메자이의 영혼약탈자 / 그림자불꽃 / 라바돈의 죽음모자"
+        ],
+        "lolps_options": [
+          {
+            "key": 3041,
+            "name": "메자이의 영혼약탈자",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 1,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          },
+          {
+            "key": 4645,
+            "name": "그림자불꽃",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 2,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          },
+          {
+            "key": 3089,
+            "name": "라바돈의 죽음모자",
+            "winrate": null,
+            "share": null,
+            "games": null,
+            "rank": 3,
+            "flags": [
+              "lol.ps 수치 없음"
+            ]
+          }
+        ]
+      }
+    ],
+    "legendary_ours": [
+      {
+        "id": 3118,
+        "name": "악의",
+        "class": "legendary",
+        "games": 74,
+        "pick_rate": 93.7,
+        "win_rate": 59.5,
+        "avg_order": 1.34
+      },
+      {
+        "id": 3152,
+        "name": "마법공학 로켓 벨트",
+        "class": "legendary",
+        "games": 44,
+        "pick_rate": 55.7,
+        "win_rate": 54.5,
+        "avg_order": 3.07
+      },
+      {
+        "id": 4645,
+        "name": "그림자불꽃",
+        "class": "legendary",
+        "games": 29,
+        "pick_rate": 36.7,
+        "win_rate": 62.1,
+        "avg_order": 3.69
+      },
+      {
+        "id": 4646,
+        "name": "폭풍 쇄도",
+        "class": "legendary",
+        "games": 19,
+        "pick_rate": 24.1,
+        "win_rate": 68.4,
+        "avg_order": 3.21
+      },
+      {
+        "id": 3157,
+        "name": "존야의 모래시계",
+        "class": "legendary",
+        "games": 14,
+        "pick_rate": 17.7,
+        "win_rate": 64.3,
+        "avg_order": 4.07
+      },
+      {
+        "id": 3089,
+        "name": "라바돈의 죽음모자",
+        "class": "legendary",
+        "games": 6,
+        "pick_rate": 7.6,
+        "win_rate": 50.0,
+        "avg_order": 4.67
+      },
+      {
+        "id": 3116,
+        "name": "라일라이의 수정홀",
+        "class": "legendary",
+        "games": 5,
+        "pick_rate": 6.3,
+        "win_rate": 100.0,
+        "avg_order": 3.8
+      },
+      {
+        "id": 6653,
+        "name": "리안드리의 고통",
+        "class": "legendary",
+        "games": 4,
+        "pick_rate": 5.1,
+        "win_rate": 75.0,
+        "avg_order": 3.25
+      }
+    ]
   },
   "rune_page_alternatives": {
     "patch": "16.23",
@@ -468,23 +784,48 @@
   },
   "needs_explaining": {
     "keystone": [
-      "감전가 79.7%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      "lol.ps 빌드 2개의 핵심 룬이 같아(감전) 승률로 고를 여지가 없음. 그대로 둠"
     ],
     "spells": [
-      "점멸 + 점화가 65.8%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 2.93%p가 lol.ps 표본에서도 구분되지 않음(p=0.3039) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
     ],
-    "starter": [
-      "도란의 반지가 100.0%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
-    ],
+    "starter": [],
     "boots": [
-      "마법사의 신발가 67.1%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 2.93%p가 lol.ps 표본에서도 구분되지 않음(p=0.3039) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
     ],
-    "legendary": [
-      "악의가 93.7%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    "core": [
+      "픽률 1위는 그림자불꽃(36.38%, 승률 58.32%, 1,550판)인데 승률 1위는 메자이의 영혼약탈자(6.1%, 승률 82.31%, 260판)임. 승률 쪽을 띄움",
+      "메자이의 영혼약탈자: 표본 300판 미만 / 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
+      "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 메자이의 영혼약탈자 / 그림자불꽃 / 존야의 모래시계",
+      "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 메자이의 영혼약탈자 / 그림자불꽃 / 라바돈의 죽음모자"
     ]
+  },
+  "notes_missing": [],
+  "warnings": {
+    "메자이의 영혼약탈자": {
+      "kind": "mechanism-cited",
+      "text": "이기고 있을 때 쌓이고 죽으면 깎이는 아이템. 지고 있으면 사지 말 것 (lol.ps 표본 260판뿐이라 승률이 흔들릴 수 있음)",
+      "why": "픽률 6.1%인데 승률 82.31%인 이유를 아이템 자체 효과로 설명할 수 있음. 죽으면 중첩이 깎이니 이미 앞서 있던 판에 몰려 있을 수 있음",
+      "source": "Riot Data Dragon 16.23.1 아이템 설명 (ko_KR)",
+      "source_quote": "사망 시 영광 10중첩을 잃습니다",
+      "source_url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/ko_KR/item.json",
+      "flags": [
+        "표본 300판 미만",
+        "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+      ],
+      "numbers": {
+        "item": "메자이의 영혼약탈자",
+        "pick_rate": 6.1,
+        "win_rate": 82.31,
+        "games": 260,
+        "win_rate_ci95": 4.64,
+        "champion_win_rate": 53.27
+      },
+      "item_description": "주문력 20 체력 100 영광 처치 관여 시 영광 을 최대 25 중첩까지 얻습니다. 사망 시 영광 10중첩을 잃습니다. 영광 하나당 5의 주문력 을 얻으며, 영광 이 10중첩 이상이면 이동 속도가 10% 를 증가합니다."
+    }
   },
   "tips_deferred_to_champion_threats": [
     "Zed"
   ],
-  "generated": "2026-11-27"
+  "generated": "2026-11-28"
 }
