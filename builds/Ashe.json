@@ -5,24 +5,510 @@
   "runes": {
     "primary_tree": 8000,
     "keystone": 8008,
-    "primary_picks": [9111, 9104, 8014],
+    "primary_picks": [
+      8009,
+      9104,
+      8017
+    ],
     "secondary_tree": 8300,
-    "secondary_picks": [8345, 8347],
-    "shards": ["공격 속도", "적응형 능력치", "체력 성장"]
+    "secondary_picks": [
+      8321,
+      8410
+    ],
+    "shards": [
+      "공격 속도",
+      "적응형 능력치",
+      "체력"
+    ]
   },
   "items": [
-    {"id": 1055, "note": "시작 아이템. 평타 때릴 때 체력이 조금 참"},
-    {"id": 3006, "note": "공격 속도 신발. 애쉬는 평타가 돈"},
-    {"id": 6672, "note": "평타 세 번마다 추가 피해. 애쉬 1코어"},
-    {"id": 3094, "note": "사거리가 늘어서 더 안전하게 때릴 수 있음"},
-    {"id": 3031, "note": "치명타 피해가 크게 오름"},
-    {"id": 3026, "note": "뒤에서 물려도 한 번 살아남음"}
+    {
+      "id": 1086,
+      "note": "시작 아이템. 평타가 조금 빨라지고 때릴 때 체력이 조금 참"
+    },
+    {
+      "id": 3006,
+      "note": "공격 속도 신발. 애쉬는 평타가 돈"
+    },
+    {
+      "id": 6672,
+      "note": "평타 세 번마다 추가 피해. 애쉬 1코어"
+    },
+    {
+      "id": 2523,
+      "note": "멀리서 때릴수록 더 아프게 들어감. 상대를 잡으면 사거리도 늘어남"
+    },
+    {
+      "id": 3046,
+      "note": "공격 속도랑 치명타를 같이 올려 줌. 미니언에 안 막히고 지나감"
+    },
+    {
+      "id": 3031,
+      "note": "치명타 피해가 크게 오름"
+    }
   ],
   "enemy_tips": {
     "Blitzcrank": "손이 날아오면 바로 죽음. 미니언 뒤나 벽 뒤에 서 있고, 손 모양이 보이면 옆으로 피할 것",
-    "Thresh": "갈고리 맞으면 당겨짐. 램프 등불(방패) 쪽으로 상대가 날아오니 거리 유지",
-    "Draven": "도끼 떨어지는 자리로 뛰어옴. 도끼 떨어질 자리를 밟고 서 있으면 상대가 못 받음",
     "Caitlyn": "사거리가 더 길어서 그냥 맞음. 레벨 9까지는 미니언만 먹고 덫(W) 밟지 말 것",
     "Samira": "붙으면 못 이김. 절대 혼자 있지 말고 R 돌면 멀리 떨어질 것"
-  }
+  },
+  "summoner_spells": [
+    4,
+    21
+  ],
+  "patch": "16.23",
+  "bracket": "EMERALD+DIAMOND",
+  "sample": {
+    "games": 212,
+    "winrate": 50.9,
+    "role": "BOTTOM",
+    "role_share": {
+      "BOTTOM": {
+        "games": 212,
+        "share": 93.4
+      },
+      "UTILITY": {
+        "games": 11,
+        "share": 4.8
+      },
+      "TOP": {
+        "games": 2,
+        "share": 0.9
+      },
+      "MIDDLE": {
+        "games": 2,
+        "share": 0.9
+      }
+    },
+    "timeline_games": 212,
+    "rune_page_games": 210,
+    "min_games": 50,
+    "min_option_games": 20,
+    "enough": true
+  },
+  "distribution": {
+    "keystone": {
+      "patch": "16.23",
+      "shown": "치명적 속도",
+      "winrate_leader": "치명적 속도",
+      "needs_explaining": [
+        "치명적 속도가 99.1%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": [
+            8000,
+            8008
+          ],
+          "name": "치명적 속도",
+          "games": 210,
+          "share": 99.1,
+          "winrate": 51.0,
+          "winrate_lower": 44.2,
+          "cleared": true
+        }
+      ]
+    },
+    "spells": {
+      "patch": "16.23",
+      "shown": "점멸 + 방어막",
+      "winrate_leader": "탈진 + 점멸",
+      "needs_explaining": [
+        "픽률 1위는 점멸 + 방어막(63.2%, 승률 51.5%)인데 승률 1위는 탈진 + 점멸(13.7%, 승률 62.1%)임",
+        "점멸 + 방어막가 63.2%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": [
+            4,
+            21
+          ],
+          "name": "점멸 + 방어막",
+          "games": 134,
+          "share": 63.2,
+          "winrate": 51.5,
+          "winrate_lower": 43.1,
+          "cleared": true
+        },
+        {
+          "key": [
+            4,
+            6
+          ],
+          "name": "점멸 + 유체화",
+          "games": 32,
+          "share": 15.1,
+          "winrate": 50.0,
+          "winrate_lower": 33.6,
+          "cleared": true
+        },
+        {
+          "key": [
+            3,
+            4
+          ],
+          "name": "탈진 + 점멸",
+          "games": 29,
+          "share": 13.7,
+          "winrate": 62.1,
+          "winrate_lower": 44.0,
+          "cleared": true
+        },
+        {
+          "key": [
+            1,
+            4
+          ],
+          "name": "정화 + 점멸",
+          "games": 16,
+          "share": 7.5,
+          "winrate": 25.0,
+          "winrate_lower": 10.2,
+          "cleared": false
+        }
+      ]
+    },
+    "starter": {
+      "patch": "16.23",
+      "shown": "도란의 활",
+      "winrate_leader": "도란의 활",
+      "needs_explaining": [
+        "도란의 활가 93.9%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": 1086,
+          "name": "도란의 활",
+          "games": 199,
+          "share": 93.9,
+          "winrate": 51.8,
+          "winrate_lower": 44.8,
+          "cleared": true,
+          "avg_order": 0.0
+        },
+        {
+          "key": 1083,
+          "name": "수확의 낫",
+          "games": 49,
+          "share": 23.1,
+          "winrate": 51.0,
+          "winrate_lower": 37.5,
+          "cleared": true,
+          "avg_order": 1.12
+        },
+        {
+          "key": 1055,
+          "name": "도란의 검",
+          "games": 12,
+          "share": 5.7,
+          "winrate": 33.3,
+          "winrate_lower": 13.8,
+          "cleared": false,
+          "avg_order": 0.0
+        }
+      ]
+    },
+    "boots": {
+      "patch": "16.23",
+      "shown": "광전사의 군화",
+      "winrate_leader": "광전사의 군화",
+      "needs_explaining": [
+        "광전사의 군화가 83.5%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": 3006,
+          "name": "광전사의 군화",
+          "games": 177,
+          "share": 83.5,
+          "winrate": 53.1,
+          "winrate_lower": 45.8,
+          "cleared": true,
+          "avg_order": 1.68
+        },
+        {
+          "key": 3008,
+          "name": "탐욕의 군화",
+          "games": 17,
+          "share": 8.0,
+          "winrate": 35.3,
+          "winrate_lower": 17.3,
+          "cleared": false,
+          "avg_order": 2.12
+        },
+        {
+          "key": 3009,
+          "name": "신속의 장화",
+          "games": 12,
+          "share": 5.7,
+          "winrate": 58.3,
+          "winrate_lower": 32.0,
+          "cleared": false,
+          "avg_order": 2.33
+        }
+      ]
+    },
+    "legendary": {
+      "patch": "16.23",
+      "shown": "유령 무희",
+      "winrate_leader": "무한의 대검",
+      "needs_explaining": [
+        "픽률 1위는 유령 무희(79.2%, 승률 54.8%)인데 승률 1위는 무한의 대검(44.8%, 승률 61.1%)임",
+        "유령 무희가 79.2%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": 3046,
+          "name": "유령 무희",
+          "games": 168,
+          "share": 79.2,
+          "winrate": 54.8,
+          "winrate_lower": 47.2,
+          "cleared": true,
+          "avg_order": 3.19
+        },
+        {
+          "key": 2523,
+          "name": "마법광학 장치 C44",
+          "games": 145,
+          "share": 68.4,
+          "winrate": 53.1,
+          "winrate_lower": 45.0,
+          "cleared": true,
+          "avg_order": 1.86
+        },
+        {
+          "key": 3031,
+          "name": "무한의 대검",
+          "games": 95,
+          "share": 44.8,
+          "winrate": 61.1,
+          "winrate_lower": 51.0,
+          "cleared": true,
+          "avg_order": 4.29
+        },
+        {
+          "key": 6672,
+          "name": "크라켄 학살자",
+          "games": 56,
+          "share": 26.4,
+          "winrate": 46.4,
+          "winrate_lower": 34.0,
+          "cleared": true,
+          "avg_order": 1.73
+        },
+        {
+          "key": 3033,
+          "name": "필멸자의 운명",
+          "games": 28,
+          "share": 13.2,
+          "winrate": 53.6,
+          "winrate_lower": 35.8,
+          "cleared": true,
+          "avg_order": 4.71
+        },
+        {
+          "key": 3036,
+          "name": "도미닉 경의 인사",
+          "games": 28,
+          "share": 13.2,
+          "winrate": 57.1,
+          "winrate_lower": 39.1,
+          "cleared": true,
+          "avg_order": 4.89
+        },
+        {
+          "key": 3085,
+          "name": "루난의 허리케인",
+          "games": 21,
+          "share": 9.9,
+          "winrate": 47.6,
+          "winrate_lower": 28.3,
+          "cleared": false,
+          "avg_order": 3.71
+        },
+        {
+          "key": 3032,
+          "name": "윤 탈 야생화살",
+          "games": 18,
+          "share": 8.5,
+          "winrate": 44.4,
+          "winrate_lower": 24.6,
+          "cleared": false,
+          "avg_order": 2.17
+        },
+        {
+          "key": 3026,
+          "name": "수호 천사",
+          "games": 13,
+          "share": 6.1,
+          "winrate": 61.5,
+          "winrate_lower": 35.5,
+          "cleared": false,
+          "avg_order": 6.08
+        }
+      ]
+    }
+  },
+  "rune_page_alternatives": {
+    "patch": "16.23",
+    "primary_picks": [
+      {
+        "key": [
+          8009,
+          9104,
+          8017
+        ],
+        "names": [
+          "침착",
+          "전설: 민첩함",
+          "체력차 극복"
+        ],
+        "games": 161,
+        "share": 76.7
+      },
+      {
+        "key": [
+          8009,
+          9103,
+          8017
+        ],
+        "names": [
+          "침착",
+          "전설: 핏빛 길",
+          "체력차 극복"
+        ],
+        "games": 44,
+        "share": 21.0
+      },
+      {
+        "key": [
+          9111,
+          9104,
+          8017
+        ],
+        "names": [
+          "승전보",
+          "전설: 민첩함",
+          "체력차 극복"
+        ],
+        "games": 3,
+        "share": 1.4
+      },
+      {
+        "key": [
+          9111,
+          9103,
+          8017
+        ],
+        "names": [
+          "승전보",
+          "전설: 핏빛 길",
+          "체력차 극복"
+        ],
+        "games": 1,
+        "share": 0.5
+      }
+    ],
+    "secondary": [
+      {
+        "tree": "영감",
+        "names": [
+          "환급",
+          "쾌속 접근"
+        ],
+        "games": 72,
+        "share": 34.3
+      },
+      {
+        "tree": "영감",
+        "names": [
+          "쾌속 접근",
+          "비스킷 배달"
+        ],
+        "games": 67,
+        "share": 31.9
+      },
+      {
+        "tree": "영감",
+        "names": [
+          "비스킷 배달",
+          "쾌속 접근"
+        ],
+        "games": 42,
+        "share": 20.0
+      },
+      {
+        "tree": "영감",
+        "names": [
+          "쾌속 접근",
+          "환급"
+        ],
+        "games": 7,
+        "share": 3.3
+      }
+    ],
+    "shards": [
+      {
+        "names": [
+          "공격 속도",
+          "적응형 능력치",
+          "체력"
+        ],
+        "games": 199,
+        "share": 94.8
+      },
+      {
+        "names": [
+          "공격 속도",
+          "적응형 능력치",
+          "체력 증가"
+        ],
+        "games": 9,
+        "share": 4.3
+      },
+      {
+        "names": [
+          "공격 속도",
+          "이동 속도",
+          "체력 증가"
+        ],
+        "games": 1,
+        "share": 0.5
+      },
+      {
+        "names": [
+          "공격 속도",
+          "이동 속도",
+          "체력"
+        ],
+        "games": 1,
+        "share": 0.5
+      }
+    ]
+  },
+  "needs_explaining": {
+    "keystone": [
+      "치명적 속도가 99.1%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ],
+    "spells": [
+      "픽률 1위는 점멸 + 방어막(63.2%, 승률 51.5%)인데 승률 1위는 탈진 + 점멸(13.7%, 승률 62.1%)임",
+      "점멸 + 방어막가 63.2%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ],
+    "starter": [
+      "도란의 활가 93.9%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ],
+    "boots": [
+      "광전사의 군화가 83.5%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ],
+    "legendary": [
+      "픽률 1위는 유령 무희(79.2%, 승률 54.8%)인데 승률 1위는 무한의 대검(44.8%, 승률 61.1%)임",
+      "유령 무희가 79.2%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ]
+  },
+  "tips_deferred_to_champion_threats": [
+    "Draven",
+    "Thresh"
+  ],
+  "generated": "2026-11-27"
 }

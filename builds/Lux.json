@@ -1,28 +1,474 @@
 {
   "champion_id": "Lux",
   "champion_name": "럭스",
-  "role": "미드",
+  "role": "서폿",
   "runes": {
     "primary_tree": 8200,
     "keystone": 8229,
-    "primary_picks": [8226, 8233, 8237],
-    "secondary_tree": 8300,
-    "secondary_picks": [8345, 8347],
-    "shards": ["주문 가속", "적응형 능력치", "체력 성장"]
+    "primary_picks": [
+      8226,
+      8210,
+      8237
+    ],
+    "secondary_tree": 8100,
+    "secondary_picks": [
+      8126,
+      8106
+    ],
+    "shards": [
+      "적응형 능력치",
+      "적응형 능력치",
+      "체력 증가"
+    ]
   },
   "items": [
-    {"id": 1056, "note": "시작 아이템. 마나가 계속 참"},
-    {"id": 3020, "note": "마법 피해가 더 잘 박힘"},
-    {"id": 6655, "note": "스킬 맞히면 주변까지 피해. 럭스 1코어"},
-    {"id": 4628, "note": "멀리 있는 상대에게 더 아프게 들어감. 럭스 사거리랑 잘 맞음"},
-    {"id": 3089, "note": "마법 피해를 제일 많이 올려 줌"},
-    {"id": 3135, "note": "상대가 마법 방어를 올렸으면 이것부터"}
+    {
+      "id": 3865,
+      "note": "서폿 시작 아이템. 게임 시작할 때 공짜로 받고, 쓰다 보면 저절로 다음 단계로 바뀜",
+      "from_purchase_data": false
+    },
+    {
+      "id": 6655,
+      "note": "스킬 맞히면 주변까지 피해. 럭스 1코어"
+    },
+    {
+      "id": 3020,
+      "note": "마법 피해가 더 잘 박힘"
+    },
+    {
+      "id": 4646,
+      "note": "짧은 시간에 많이 때리면 2초 뒤에 한 번 더 터짐"
+    },
+    {
+      "id": 3157,
+      "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
+    },
+    {
+      "id": 4645,
+      "note": "체력 적은 상대에게 피해가 크게 들어감. 마무리용"
+    }
   ],
   "enemy_tips": {
-    "Zed": "그림자 자리로 순간이동함. R 표식 걸리면 바로 점멸이나 E로 거리 벌릴 것",
     "Yasuo": "Q도 E도 벽(풍막)에 막힘. 벽 켜면 스킬 아끼고 기다릴 것",
     "Katarina": "단검 떨어진 자리를 피하고 R 돌 때 E로 밀어내거나 멀리 빠질 것",
     "Talon": "벽 넘어서 갑자기 붙음. 옆 벽 쪽에 붙어 서 있지 말 것",
     "Ahri": "E 유혹 한 방 맞으면 연계로 다 들어옴. 미니언 뒤에 서 있기"
-  }
+  },
+  "summoner_spells": [
+    4,
+    7
+  ],
+  "patch": "16.23",
+  "bracket": "EMERALD+DIAMOND",
+  "sample": {
+    "games": 234,
+    "winrate": 48.3,
+    "role": "UTILITY",
+    "role_share": {
+      "UTILITY": {
+        "games": 234,
+        "share": 73.1
+      },
+      "MIDDLE": {
+        "games": 79,
+        "share": 24.7
+      },
+      "BOTTOM": {
+        "games": 7,
+        "share": 2.2
+      }
+    },
+    "timeline_games": 234,
+    "rune_page_games": 217,
+    "min_games": 50,
+    "min_option_games": 20,
+    "enough": true
+  },
+  "distribution": {
+    "keystone": {
+      "patch": "16.23",
+      "shown": "신비로운 유성",
+      "winrate_leader": "신비로운 유성",
+      "needs_explaining": [
+        "가장 많이 쓰는 신비로운 유성의 승률이 48.4%로 50% 미만임",
+        "신비로운 유성가 92.7%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": [
+            8200,
+            8229
+          ],
+          "name": "신비로운 유성",
+          "games": 217,
+          "share": 92.7,
+          "winrate": 48.4,
+          "winrate_lower": 41.8,
+          "cleared": true
+        },
+        {
+          "key": [
+            8100,
+            8128
+          ],
+          "name": "어둠의 수확",
+          "games": 7,
+          "share": 3.0,
+          "winrate": 57.1,
+          "winrate_lower": 25.0,
+          "cleared": false
+        }
+      ]
+    },
+    "spells": {
+      "patch": "16.23",
+      "shown": "점멸 + 회복",
+      "winrate_leader": "점멸 + 회복",
+      "needs_explaining": [
+        "점멸 + 회복가 76.9%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": [
+            4,
+            7
+          ],
+          "name": "점멸 + 회복",
+          "games": 180,
+          "share": 76.9,
+          "winrate": 50.0,
+          "winrate_lower": 42.8,
+          "cleared": true
+        },
+        {
+          "key": [
+            4,
+            14
+          ],
+          "name": "점멸 + 점화",
+          "games": 28,
+          "share": 12.0,
+          "winrate": 35.7,
+          "winrate_lower": 20.7,
+          "cleared": true
+        },
+        {
+          "key": [
+            3,
+            4
+          ],
+          "name": "탈진 + 점멸",
+          "games": 24,
+          "share": 10.3,
+          "winrate": 54.2,
+          "winrate_lower": 35.1,
+          "cleared": true
+        }
+      ]
+    },
+    "starter": {
+      "patch": "16.23",
+      "shown": null,
+      "winrate_leader": null,
+      "needs_explaining": [
+        "서폿은 시작 아이템(세계 지도집 계열)을 게임 시작할 때 공짜로 받고, 그 구매 기록에는 참가자 번호가 안 붙어서 누가 받았는지 알 수 없음. 그래서 구매 통계로는 시작 아이템이 비어 있고, 빌드 1번 칸은 통계가 아니라 고정으로 넣은 것임"
+      ],
+      "options": []
+    },
+    "boots": {
+      "patch": "16.23",
+      "shown": "마법사의 신발",
+      "winrate_leader": "명석함의 아이오니아 장화",
+      "needs_explaining": [
+        "픽률 1위는 마법사의 신발(72.6%, 승률 47.1%)인데 승률 1위는 명석함의 아이오니아 장화(18.4%, 승률 55.8%)임",
+        "가장 많이 쓰는 마법사의 신발의 승률이 47.1%로 50% 미만임",
+        "마법사의 신발가 72.6%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": 3020,
+          "name": "마법사의 신발",
+          "games": 170,
+          "share": 72.6,
+          "winrate": 47.1,
+          "winrate_lower": 39.7,
+          "cleared": true,
+          "avg_order": 0.82
+        },
+        {
+          "key": 3158,
+          "name": "명석함의 아이오니아 장화",
+          "games": 43,
+          "share": 18.4,
+          "winrate": 55.8,
+          "winrate_lower": 41.1,
+          "cleared": true,
+          "avg_order": 0.6
+        },
+        {
+          "key": 3009,
+          "name": "신속의 장화",
+          "games": 8,
+          "share": 3.4,
+          "winrate": 50.0,
+          "winrate_lower": 21.5,
+          "cleared": false,
+          "avg_order": 0.75
+        }
+      ]
+    },
+    "legendary": {
+      "patch": "16.23",
+      "shown": "루덴의 메아리",
+      "winrate_leader": "루덴의 메아리",
+      "needs_explaining": [
+        "가장 많이 쓰는 루덴의 메아리의 승률이 47.7%로 50% 미만임",
+        "루덴의 메아리가 84.2%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": 6655,
+          "name": "루덴의 메아리",
+          "games": 197,
+          "share": 84.2,
+          "winrate": 47.7,
+          "winrate_lower": 40.9,
+          "cleared": true,
+          "avg_order": 0.2
+        },
+        {
+          "key": 4646,
+          "name": "폭풍 쇄도",
+          "games": 72,
+          "share": 30.8,
+          "winrate": 44.4,
+          "winrate_lower": 33.5,
+          "cleared": true,
+          "avg_order": 2.0
+        },
+        {
+          "key": 4645,
+          "name": "그림자불꽃",
+          "games": 40,
+          "share": 17.1,
+          "winrate": 52.5,
+          "winrate_lower": 37.5,
+          "cleared": true,
+          "avg_order": 2.27
+        },
+        {
+          "key": 3157,
+          "name": "존야의 모래시계",
+          "games": 34,
+          "share": 14.5,
+          "winrate": 55.9,
+          "winrate_lower": 39.5,
+          "cleared": true,
+          "avg_order": 2.15
+        },
+        {
+          "key": 3118,
+          "name": "악의",
+          "games": 18,
+          "share": 7.7,
+          "winrate": 55.6,
+          "winrate_lower": 33.7,
+          "cleared": false,
+          "avg_order": 0.83
+        },
+        {
+          "key": 2065,
+          "name": "슈렐리아의 군가",
+          "games": 17,
+          "share": 7.3,
+          "winrate": 41.2,
+          "winrate_lower": 21.6,
+          "cleared": false,
+          "avg_order": 1.0
+        },
+        {
+          "key": 3165,
+          "name": "모렐로노미콘",
+          "games": 10,
+          "share": 4.3,
+          "winrate": 40.0,
+          "winrate_lower": 16.8,
+          "cleared": false,
+          "avg_order": 3.0
+        },
+        {
+          "key": 4005,
+          "name": "제국의 명령",
+          "games": 7,
+          "share": 3.0,
+          "winrate": 71.4,
+          "winrate_lower": 35.9,
+          "cleared": false,
+          "avg_order": 1.57
+        }
+      ]
+    }
+  },
+  "rune_page_alternatives": {
+    "patch": "16.23",
+    "primary_picks": [
+      {
+        "key": [
+          8226,
+          8210,
+          8237
+        ],
+        "names": [
+          "마나순환 팔찌",
+          "깨달음",
+          "주문 작열"
+        ],
+        "games": 195,
+        "share": 89.9
+      },
+      {
+        "key": [
+          8226,
+          8233,
+          8237
+        ],
+        "names": [
+          "마나순환 팔찌",
+          "절대 집중",
+          "주문 작열"
+        ],
+        "games": 8,
+        "share": 3.7
+      },
+      {
+        "key": [
+          8226,
+          8234,
+          8237
+        ],
+        "names": [
+          "마나순환 팔찌",
+          "기민함",
+          "주문 작열"
+        ],
+        "games": 6,
+        "share": 2.8
+      },
+      {
+        "key": [
+          8224,
+          8210,
+          8237
+        ],
+        "names": [
+          "액시옴 비전 마법사",
+          "깨달음",
+          "주문 작열"
+        ],
+        "games": 2,
+        "share": 0.9
+      }
+    ],
+    "secondary": [
+      {
+        "tree": "지배",
+        "names": [
+          "비열한 한 방",
+          "궁극의 사냥꾼"
+        ],
+        "games": 91,
+        "share": 41.9
+      },
+      {
+        "tree": "영감",
+        "names": [
+          "비스킷 배달",
+          "우주적 통찰력"
+        ],
+        "games": 44,
+        "share": 20.3
+      },
+      {
+        "tree": "지배",
+        "names": [
+          "궁극의 사냥꾼",
+          "비열한 한 방"
+        ],
+        "games": 41,
+        "share": 18.9
+      },
+      {
+        "tree": "정밀",
+        "names": [
+          "침착",
+          "최후의 일격"
+        ],
+        "games": 9,
+        "share": 4.1
+      }
+    ],
+    "shards": [
+      {
+        "names": [
+          "적응형 능력치",
+          "적응형 능력치",
+          "체력 증가"
+        ],
+        "games": 161,
+        "share": 74.2
+      },
+      {
+        "names": [
+          "적응형 능력치",
+          "적응형 능력치",
+          "체력"
+        ],
+        "games": 40,
+        "share": 18.4
+      },
+      {
+        "names": [
+          "적응형 능력치",
+          "이동 속도",
+          "체력"
+        ],
+        "games": 5,
+        "share": 2.3
+      },
+      {
+        "names": [
+          "공격 속도",
+          "적응형 능력치",
+          "체력 증가"
+        ],
+        "games": 4,
+        "share": 1.8
+      }
+    ]
+  },
+  "needs_explaining": {
+    "keystone": [
+      "가장 많이 쓰는 신비로운 유성의 승률이 48.4%로 50% 미만임",
+      "신비로운 유성가 92.7%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ],
+    "spells": [
+      "점멸 + 회복가 76.9%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ],
+    "starter": [
+      "서폿은 시작 아이템(세계 지도집 계열)을 게임 시작할 때 공짜로 받고, 그 구매 기록에는 참가자 번호가 안 붙어서 누가 받았는지 알 수 없음. 그래서 구매 통계로는 시작 아이템이 비어 있고, 빌드 1번 칸은 통계가 아니라 고정으로 넣은 것임"
+    ],
+    "boots": [
+      "픽률 1위는 마법사의 신발(72.6%, 승률 47.1%)인데 승률 1위는 명석함의 아이오니아 장화(18.4%, 승률 55.8%)임",
+      "가장 많이 쓰는 마법사의 신발의 승률이 47.1%로 50% 미만임",
+      "마법사의 신발가 72.6%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ],
+    "legendary": [
+      "가장 많이 쓰는 루덴의 메아리의 승률이 47.7%로 50% 미만임",
+      "루덴의 메아리가 84.2%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ]
+  },
+  "tips_deferred_to_champion_threats": [
+    "Zed"
+  ],
+  "generated": "2026-11-27"
 }

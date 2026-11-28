@@ -3,26 +3,574 @@
   "champion_name": "마스터 이",
   "role": "정글",
   "runes": {
-    "primary_tree": 8000,
-    "keystone": 8008,
-    "primary_picks": [9111, 9104, 8014],
-    "secondary_tree": 8100,
-    "secondary_picks": [8143, 8106],
-    "shards": ["공격 속도", "적응형 능력치", "체력 성장"]
+    "primary_tree": 8100,
+    "keystone": 9923,
+    "primary_picks": [
+      8143,
+      8140,
+      8135
+    ],
+    "secondary_tree": 8000,
+    "secondary_picks": [
+      9104,
+      9111
+    ],
+    "shards": [
+      "공격 속도",
+      "적응형 능력치",
+      "체력 증가"
+    ]
   },
   "items": [
-    {"id": 3124, "note": "마스터 이 1코어. 평타가 점점 빨라짐"},
-    {"id": 3006, "note": "공격 속도 신발"},
-    {"id": 3153, "note": "체력 많은 상대를 빨리 녹임"},
-    {"id": 3031, "note": "치명타가 크게 터짐"},
-    {"id": 3091, "note": "마법사 상대로 버팀. 상대 딜러가 마법이면 이걸 먼저"},
-    {"id": 3026, "note": "묶이면 바로 죽으니 보험용"}
+    {
+      "id": 1102,
+      "note": "정글 시작 아이템. 정글 몬스터 잡는 걸 도와주고 강타가 세짐"
+    },
+    {
+      "id": 6672,
+      "note": "평타 세 번마다 추가 피해. 상대 체력이 적을수록 더 아픔"
+    },
+    {
+      "id": 3006,
+      "note": "공격 속도 신발"
+    },
+    {
+      "id": 6676,
+      "note": "체력이 아주 적은 상대를 바로 처형함. 잡으면 골드도 더 줌"
+    },
+    {
+      "id": 3153,
+      "note": "체력 많은 상대를 빨리 녹임"
+    },
+    {
+      "id": 3124,
+      "note": "마스터 이 1코어. 평타가 점점 빨라짐"
+    }
   ],
   "enemy_tips": {
-    "Leona": "스킬이 전부 묶는 거라 Q로 들어가면 그냥 죽음. 상대 묶기 다 쓴 다음에 들어갈 것",
     "Malphite": "R에 맞으면 띄워짐. 뭉쳐 있는 쪽으로 Q 쓰지 말 것",
     "Jax": "E(쇠창살) 켜면 평타가 안 들어가고 기절함. E 끝나고 붙기",
-    "Rammus": "가시 박기 켜면 때릴 때마다 내가 아픔. 아예 때리지 말 것",
     "Amumu": "R 맞으면 묶여서 R(명상)도 못 씀. 거리 유지"
-  }
+  },
+  "summoner_spells": [
+    4,
+    11
+  ],
+  "patch": "16.23",
+  "bracket": "EMERALD+DIAMOND",
+  "sample": {
+    "games": 144,
+    "winrate": 42.4,
+    "role": "JUNGLE",
+    "role_share": {
+      "JUNGLE": {
+        "games": 144,
+        "share": 83.7
+      },
+      "TOP": {
+        "games": 15,
+        "share": 8.7
+      },
+      "MIDDLE": {
+        "games": 9,
+        "share": 5.2
+      },
+      "UTILITY": {
+        "games": 3,
+        "share": 1.7
+      },
+      "BOTTOM": {
+        "games": 1,
+        "share": 0.6
+      }
+    },
+    "timeline_games": 144,
+    "rune_page_games": 73,
+    "min_games": 50,
+    "min_option_games": 20,
+    "enough": true
+  },
+  "distribution": {
+    "keystone": {
+      "patch": "16.23",
+      "shown": "칼날비",
+      "winrate_leader": "치명적 속도",
+      "needs_explaining": [
+        "픽률 1위는 칼날비(50.7%, 승률 38.4%)인데 승률 1위는 치명적 속도(49.3%, 승률 46.5%)임",
+        "가장 많이 쓰는 칼날비의 승률이 38.4%로 50% 미만임",
+        "1위 칼날비(50.7%)와 2위 치명적 속도(49.3%) 차이가 작아 하나로 정할 근거가 약함"
+      ],
+      "options": [
+        {
+          "key": [
+            8100,
+            9923
+          ],
+          "name": "칼날비",
+          "games": 73,
+          "share": 50.7,
+          "winrate": 38.4,
+          "winrate_lower": 28.1,
+          "cleared": true
+        },
+        {
+          "key": [
+            8000,
+            8008
+          ],
+          "name": "치명적 속도",
+          "games": 71,
+          "share": 49.3,
+          "winrate": 46.5,
+          "winrate_lower": 35.4,
+          "cleared": true
+        }
+      ]
+    },
+    "spells": {
+      "patch": "16.23",
+      "shown": "점멸 + 강타",
+      "winrate_leader": "점멸 + 강타",
+      "needs_explaining": [
+        "가장 많이 쓰는 점멸 + 강타의 승률이 42.2%로 50% 미만임",
+        "점멸 + 강타가 93.8%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": [
+            4,
+            11
+          ],
+          "name": "점멸 + 강타",
+          "games": 135,
+          "share": 93.8,
+          "winrate": 42.2,
+          "winrate_lower": 34.2,
+          "cleared": true
+        },
+        {
+          "key": [
+            6,
+            11
+          ],
+          "name": "유체화 + 강타",
+          "games": 8,
+          "share": 5.6,
+          "winrate": 37.5,
+          "winrate_lower": 13.7,
+          "cleared": false
+        }
+      ]
+    },
+    "starter": {
+      "patch": "16.23",
+      "shown": "새끼 바람돌이",
+      "winrate_leader": "새끼 바람돌이",
+      "needs_explaining": [
+        "가장 많이 쓰는 새끼 바람돌이의 승률이 42.9%로 50% 미만임",
+        "새끼 바람돌이가 68.1%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": 1102,
+          "name": "새끼 바람돌이",
+          "games": 98,
+          "share": 68.1,
+          "winrate": 42.9,
+          "winrate_lower": 33.5,
+          "cleared": true,
+          "avg_order": 0.0
+        },
+        {
+          "key": 1103,
+          "name": "새끼 이끼쿵쿵이",
+          "games": 25,
+          "share": 17.4,
+          "winrate": 52.0,
+          "winrate_lower": 33.5,
+          "cleared": true,
+          "avg_order": 0.0
+        },
+        {
+          "key": 1101,
+          "name": "새끼 화염발톱",
+          "games": 21,
+          "share": 14.6,
+          "winrate": 28.6,
+          "winrate_lower": 13.8,
+          "cleared": true,
+          "avg_order": 0.0
+        }
+      ]
+    },
+    "boots": {
+      "patch": "16.23",
+      "shown": "광전사의 군화",
+      "winrate_leader": "헤르메스의 발걸음",
+      "needs_explaining": [
+        "픽률 1위는 광전사의 군화(44.4%, 승률 39.1%)인데 승률 1위는 헤르메스의 발걸음(16.0%, 승률 65.2%)임",
+        "가장 많이 쓰는 광전사의 군화의 승률이 39.1%로 50% 미만임"
+      ],
+      "options": [
+        {
+          "key": 3006,
+          "name": "광전사의 군화",
+          "games": 64,
+          "share": 44.4,
+          "winrate": 39.1,
+          "winrate_lower": 28.1,
+          "cleared": true,
+          "avg_order": 2.09
+        },
+        {
+          "key": 3047,
+          "name": "판금 장화",
+          "games": 32,
+          "share": 22.2,
+          "winrate": 37.5,
+          "winrate_lower": 22.9,
+          "cleared": true,
+          "avg_order": 2.72
+        },
+        {
+          "key": 3111,
+          "name": "헤르메스의 발걸음",
+          "games": 23,
+          "share": 16.0,
+          "winrate": 65.2,
+          "winrate_lower": 44.9,
+          "cleared": true,
+          "avg_order": 3.3
+        },
+        {
+          "key": 3008,
+          "name": "탐욕의 군화",
+          "games": 8,
+          "share": 5.6,
+          "winrate": 62.5,
+          "winrate_lower": 30.6,
+          "cleared": false,
+          "avg_order": 3.0
+        }
+      ]
+    },
+    "legendary": {
+      "patch": "16.23",
+      "shown": "크라켄 학살자",
+      "winrate_leader": "도미닉 경의 인사",
+      "needs_explaining": [
+        "픽률 1위는 크라켄 학살자(84.0%, 승률 44.6%)인데 승률 1위는 도미닉 경의 인사(25.0%, 승률 61.1%)임",
+        "가장 많이 쓰는 크라켄 학살자의 승률이 44.6%로 50% 미만임",
+        "크라켄 학살자가 84.0%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+      ],
+      "options": [
+        {
+          "key": 6672,
+          "name": "크라켄 학살자",
+          "games": 121,
+          "share": 84.0,
+          "winrate": 44.6,
+          "winrate_lower": 36.1,
+          "cleared": true,
+          "avg_order": 1.18
+        },
+        {
+          "key": 3124,
+          "name": "구인수의 격노검",
+          "games": 69,
+          "share": 47.9,
+          "winrate": 44.9,
+          "winrate_lower": 33.8,
+          "cleared": true,
+          "avg_order": 2.91
+        },
+        {
+          "key": 6676,
+          "name": "징수의 총",
+          "games": 48,
+          "share": 33.3,
+          "winrate": 52.1,
+          "winrate_lower": 38.3,
+          "cleared": true,
+          "avg_order": 2.4
+        },
+        {
+          "key": 3153,
+          "name": "몰락한 왕의 검",
+          "games": 47,
+          "share": 32.6,
+          "winrate": 36.2,
+          "winrate_lower": 24.0,
+          "cleared": true,
+          "avg_order": 2.68
+        },
+        {
+          "key": 3036,
+          "name": "도미닉 경의 인사",
+          "games": 36,
+          "share": 25.0,
+          "winrate": 61.1,
+          "winrate_lower": 44.9,
+          "cleared": true,
+          "avg_order": 3.83
+        },
+        {
+          "key": 3073,
+          "name": "실험적 마공학판",
+          "games": 30,
+          "share": 20.8,
+          "winrate": 40.0,
+          "winrate_lower": 24.6,
+          "cleared": true,
+          "avg_order": 3.77
+        },
+        {
+          "key": 6333,
+          "name": "죽음의 무도",
+          "games": 25,
+          "share": 17.4,
+          "winrate": 48.0,
+          "winrate_lower": 30.0,
+          "cleared": true,
+          "avg_order": 4.64
+        },
+        {
+          "key": 3091,
+          "name": "마법사의 최후",
+          "games": 20,
+          "share": 13.9,
+          "winrate": 35.0,
+          "winrate_lower": 18.1,
+          "cleared": true,
+          "avg_order": 4.45
+        },
+        {
+          "key": 3026,
+          "name": "수호 천사",
+          "games": 16,
+          "share": 11.1,
+          "winrate": 62.5,
+          "winrate_lower": 38.6,
+          "cleared": false,
+          "avg_order": 6.0
+        },
+        {
+          "key": 3031,
+          "name": "무한의 대검",
+          "games": 16,
+          "share": 11.1,
+          "winrate": 68.8,
+          "winrate_lower": 44.4,
+          "cleared": false,
+          "avg_order": 3.94
+        },
+        {
+          "key": 6673,
+          "name": "불멸의 철갑궁",
+          "games": 15,
+          "share": 10.4,
+          "winrate": 66.7,
+          "winrate_lower": 41.7,
+          "cleared": false,
+          "avg_order": 4.67
+        },
+        {
+          "key": 3302,
+          "name": "경계",
+          "games": 7,
+          "share": 4.9,
+          "winrate": 28.6,
+          "winrate_lower": 8.2,
+          "cleared": false,
+          "avg_order": 5.57
+        },
+        {
+          "key": 6697,
+          "name": "오만",
+          "games": 7,
+          "share": 4.9,
+          "winrate": 42.9,
+          "winrate_lower": 15.8,
+          "cleared": false,
+          "avg_order": 1.0
+        },
+        {
+          "key": 3139,
+          "name": "헤르메스의 시미터",
+          "games": 5,
+          "share": 3.5,
+          "winrate": 40.0,
+          "winrate_lower": 11.8,
+          "cleared": false,
+          "avg_order": 6.0
+        }
+      ]
+    }
+  },
+  "rune_page_alternatives": {
+    "patch": "16.23",
+    "primary_picks": [
+      {
+        "key": [
+          8143,
+          8140,
+          8135
+        ],
+        "names": [
+          "돌발 일격",
+          "섬뜩한 기념품",
+          "보물 사냥꾼"
+        ],
+        "games": 45,
+        "share": 61.6
+      },
+      {
+        "key": [
+          8143,
+          8137,
+          8135
+        ],
+        "names": [
+          "돌발 일격",
+          "육감",
+          "보물 사냥꾼"
+        ],
+        "games": 23,
+        "share": 31.5
+      },
+      {
+        "key": [
+          8143,
+          8140,
+          8105
+        ],
+        "names": [
+          "돌발 일격",
+          "섬뜩한 기념품",
+          "끈질긴 사냥꾼"
+        ],
+        "games": 3,
+        "share": 4.1
+      },
+      {
+        "key": [
+          8143,
+          8141,
+          8135
+        ],
+        "names": [
+          "돌발 일격",
+          "깊은 와드",
+          "보물 사냥꾼"
+        ],
+        "games": 1,
+        "share": 1.4
+      }
+    ],
+    "secondary": [
+      {
+        "tree": "정밀",
+        "names": [
+          "전설: 민첩함",
+          "승전보"
+        ],
+        "games": 53,
+        "share": 72.6
+      },
+      {
+        "tree": "정밀",
+        "names": [
+          "승전보",
+          "전설: 민첩함"
+        ],
+        "games": 11,
+        "share": 15.1
+      },
+      {
+        "tree": "정밀",
+        "names": [
+          "전설: 민첩함",
+          "최후의 저항"
+        ],
+        "games": 4,
+        "share": 5.5
+      },
+      {
+        "tree": "영감",
+        "names": [
+          "마법공학 점멸기",
+          "삼중 물약"
+        ],
+        "games": 1,
+        "share": 1.4
+      }
+    ],
+    "shards": [
+      {
+        "names": [
+          "공격 속도",
+          "적응형 능력치",
+          "체력 증가"
+        ],
+        "games": 59,
+        "share": 80.8
+      },
+      {
+        "names": [
+          "공격 속도",
+          "적응형 능력치",
+          "체력"
+        ],
+        "games": 6,
+        "share": 8.2
+      },
+      {
+        "names": [
+          "공격 속도",
+          "적응형 능력치",
+          "강인함 및 둔화 저항"
+        ],
+        "games": 5,
+        "share": 6.8
+      },
+      {
+        "names": [
+          "공격 속도",
+          "이동 속도",
+          "체력 증가"
+        ],
+        "games": 1,
+        "share": 1.4
+      }
+    ]
+  },
+  "needs_explaining": {
+    "keystone": [
+      "픽률 1위는 칼날비(50.7%, 승률 38.4%)인데 승률 1위는 치명적 속도(49.3%, 승률 46.5%)임",
+      "가장 많이 쓰는 칼날비의 승률이 38.4%로 50% 미만임",
+      "1위 칼날비(50.7%)와 2위 치명적 속도(49.3%) 차이가 작아 하나로 정할 근거가 약함"
+    ],
+    "spells": [
+      "가장 많이 쓰는 점멸 + 강타의 승률이 42.2%로 50% 미만임",
+      "점멸 + 강타가 93.8%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ],
+    "starter": [
+      "가장 많이 쓰는 새끼 바람돌이의 승률이 42.9%로 50% 미만임",
+      "새끼 바람돌이가 68.1%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ],
+    "boots": [
+      "픽률 1위는 광전사의 군화(44.4%, 승률 39.1%)인데 승률 1위는 헤르메스의 발걸음(16.0%, 승률 65.2%)임",
+      "가장 많이 쓰는 광전사의 군화의 승률이 39.1%로 50% 미만임"
+    ],
+    "legendary": [
+      "픽률 1위는 크라켄 학살자(84.0%, 승률 44.6%)인데 승률 1위는 도미닉 경의 인사(25.0%, 승률 61.1%)임",
+      "가장 많이 쓰는 크라켄 학살자의 승률이 44.6%로 50% 미만임",
+      "크라켄 학살자가 84.0%로 거의 고정임. 챔피언 설계상 맞는 선택인지, 다른 패치 변경에 맞춰 굳은 것인지는 이 자료만으로 알 수 없음"
+    ]
+  },
+  "tips_deferred_to_champion_threats": [
+    "Leona",
+    "Rammus"
+  ],
+  "generated": "2026-11-27"
 }
