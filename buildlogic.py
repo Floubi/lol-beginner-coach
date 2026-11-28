@@ -4,6 +4,11 @@ import os
 import champselect
 import liveclient
 
+try:
+    import hudfuse
+except ImportError:          # 화면 읽기 조각이 없어도 오버레이는 그대로 돈다
+    hudfuse = None
+
 DRAGON_FIRST_SPAWN = 300.0
 DRAGON_RESPAWN = 300.0
 BARON_FIRST_SPAWN = 1200.0
@@ -165,7 +170,7 @@ def _objective_line(name, last_kill, first_spawn, respawn, now):
     return "  %s: %s에 나옴 (%s)" % (name, mmss(spawn), remaining_ko(spawn - now))
 
 
-def ingame_panel(dd, builds, threats, data):
+def ingame_panel(dd, builds, threats, data, snap=None):
     player = liveclient.me(data)
     now = liveclient.game_time(data)
     lines = ["[게임 중] %s" % (mmss(now) if now is not None else "시간 미확인")]
@@ -202,6 +207,12 @@ def ingame_panel(dd, builds, threats, data):
 
     lines.append("오브젝트")
     lines += objective_lines(data)
+    # 화면 읽기는 **덧붙이기만** 한다. 없으면 빈 목록이라 패널이 그대로 뜬다.
+    if hudfuse is not None and snap:
+        try:
+            lines += hudfuse.screen_lines(snap, now)
+        except Exception:
+            pass
     return lines
 
 
@@ -213,10 +224,17 @@ def offline_panel():
     ]
 
 
-def resolve_panel(dd, builds, threats, live, cs):
+def resolve_panel(dd, builds, threats, live, cs, feed=None):
     data = live.fetch()
+    # 화면 읽기가 터져도 패널은 떠야 한다. 초보가 빈 창이나 오류 창을 보면 안 된다.
+    snap = None
+    if feed is not None:
+        try:
+            snap = feed.snapshot()
+        except Exception:
+            snap = None
     if data:
-        return "ingame", ingame_panel(dd, builds, threats, data)
+        return "ingame", ingame_panel(dd, builds, threats, data, snap)
     phase = cs.phase()
     if phase == "ChampSelect":
         session = cs.session()

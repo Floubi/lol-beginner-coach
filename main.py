@@ -14,6 +14,8 @@ def parse_args():
     p = argparse.ArgumentParser(description="롤 초보용 실시간 오버레이")
     p.add_argument("--mock", action="store_true", help="fixtures/ 샘플 JSON으로 돌림")
     p.add_argument("--dump", action="store_true", help="창을 띄우지 않고 패널 글자만 찍음")
+    p.add_argument("--no-screen", action="store_true",
+                   help="화면 읽기를 끄고 공식 API 자료만 씀")
     return p.parse_args()
 
 
@@ -55,6 +57,14 @@ def main():
     threats = buildlogic.load_threats(os.path.join(HERE, "champion_threats.json"))
     live, cs = make_sources(args.mock)
 
+    feed = None
+    if not args.mock and not args.no_screen:
+        try:
+            import screenfeed
+            feed = screenfeed.ScreenFeed().start()
+        except Exception as exc:          # 화면 읽기가 오버레이를 못 띄우게 하면 안 된다
+            print("화면 읽기를 못 켬(공식 API 자료만 씀): %s" % exc)
+
     if args.dump:
         return dump(dd, builds, threats, live, cs, args.mock)
 
@@ -65,7 +75,7 @@ def main():
         return 1
 
     def resolve():
-        return buildlogic.resolve_panel(dd, builds, threats, live, cs)
+        return buildlogic.resolve_panel(dd, builds, threats, live, cs, feed)
 
     return ui.run(resolve, os.path.join(HERE, "config.json"))
 
