@@ -1,0 +1,33 @@
+name: Build Windows exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [bugfix-opus-review]
+    paths-ignore: ['**.md']
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install requests PyQt5 numpy onnxruntime pyinstaller
+
+      - name: Build exe
+        run: |
+          pyinstaller coach.spec
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lol-coach-windows
+          path: dist/lol-coach/
+          retention-days: 30
