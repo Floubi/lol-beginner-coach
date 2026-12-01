@@ -1,23 +1,20 @@
 # -*- mode: python ; coding: utf-8 -*-
 import os
-from PyInstaller.utils.hooks import collect_all
 
 block_cipher = None
 here = os.path.abspath(SPECPATH)
 
-ort_datas, ort_binaries, ort_hiddenimports = collect_all('onnxruntime')
-
 a = Analysis(
     ['app.py'],
     pathex=[here],
-    binaries=ort_binaries,
+    binaries=[],
     datas=[
         ('theme.qss', '.'),
         ('models', 'models'),
         ('fixtures', 'fixtures'),
         ('builds', 'builds'),
         ('champion_threats.json', '.'),
-    ] + ort_datas,
+    ],
     hiddenimports=[
         'widgets',
         'widgets.main_window',
@@ -44,7 +41,7 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['tkinter', 'matplotlib', 'scipy', 'PIL'],
+    excludes=['tkinter', 'matplotlib', 'scipy', 'PIL', 'onnxruntime'],
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
     cipher=block_cipher,

@@ -25,6 +25,12 @@ jobs:
         run: |
           pyinstaller coach.spec
 
+      - name: Copy onnxruntime into dist
+        shell: pwsh
+        run: |
+          $ortPath = python -c "import onnxruntime, os; print(os.path.dirname(onnxruntime.__file__))"
+          Copy-Item -Recurse $ortPath dist/lol-coach/onnxruntime
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
