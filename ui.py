@@ -32,8 +32,8 @@ class Poller(QThread):
         while self._running:
             try:
                 _state, lines = self.resolve()
-            except Exception as exc:
-                lines = ["[오류]", "자료를 읽는 중 문제가 생김", str(exc)]
+            except Exception:
+                lines = ["[오류]", "자료를 읽는 중 문제가 생김 — 잠시 뒤 다시 시도합니다"]
             self.updated.emit(lines)
             self.msleep(POLL_MS)
 
@@ -114,10 +114,13 @@ class Overlay(QWidget):
         self.move(x, y)
 
     def _save_position(self):
-        tmp = self.config_path + ".part"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump({"x": self.x(), "y": self.y()}, f)
-        os.replace(tmp, self.config_path)
+        try:
+            tmp = self.config_path + ".part"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"x": self.x(), "y": self.y()}, f)
+            os.replace(tmp, self.config_path)
+        except OSError:
+            pass
 
     def paintEvent(self, event):
         painter = QPainter(self)

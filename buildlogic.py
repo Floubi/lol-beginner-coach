@@ -1,8 +1,11 @@
+from __future__ import annotations
+
 import json
 import os
 
 import champselect
 import liveclient
+from constants import POSITION_KO
 
 try:
     import hudfuse
@@ -36,8 +39,6 @@ def load_threats(path):
         return json.load(f)
 
 
-POSITION_KO = {"TOP": "탑", "JUNGLE": "정글", "MIDDLE": "미드",
-               "BOTTOM": "바텀(원딜)", "UTILITY": "서폿"}
 
 
 def runes_for_position(build, position):
@@ -52,7 +53,7 @@ def runes_for_position(build, position):
 
 
 def build_for(builds, champion_id):
-    return builds.get(champion_id) or builds["_default"]
+    return builds.get(champion_id) or builds.get("_default") or {}
 
 
 def threat_line(dd, threats, champion_id, build):
@@ -128,6 +129,8 @@ def item_order_lines(dd, build):
         if entry.get("note"):
             line += " — " + entry["note"]
         lines.append(line)
+        if entry.get("warning"):
+            lines.append("    ⚠ " + entry["warning"])
     return lines or ["  추천 아이템 없음"]
 
 
@@ -199,9 +202,11 @@ def ingame_panel(dd, builds, threats, data, snap=None):
         lines.append("내 캐릭터를 못 찾음 — 관전 중이면 안 뜸")
         return lines
     my_id = dd.champion_id_from_player(player)
-    build = build_for(builds, my_id) if my_id else builds["_default"]
-    if my_id not in builds:
+    build = build_for(builds, my_id) if my_id else (builds.get("_default") or {})
+    if my_id and my_id not in builds:
         lines.append("%s 빌드가 없어서 기본 조언만 보여 줌" % dd.champion_name(my_id))
+    elif not my_id:
+        lines.append("챔피언을 알 수 없어서 기본 조언만 보여 줌")
     gold = liveclient.current_gold(data)
     owned = liveclient.owned_item_ids(player)
 
@@ -245,6 +250,22 @@ def offline_panel():
     ]
 
 
+# Phases where the client is connected but not in champselect or in-game
+_LOBBY_PHASES = frozenset({
+    "Lobby", "Matchmaking", "ReadyCheck", "GameStart",
+    "InProgress", "WaitingForStats", "PreEndOfGame", "EndOfGame",
+    "Reconnect",
+})
+
+
+def lobby_panel():
+    return [
+        "[대기]",
+        "게임 준비 중...",
+        "챔피언 선택에 들어가면 자동으로 뜸",
+    ]
+
+
 def resolve_panel(dd, builds, threats, live, cs, feed=None):
     data = live.fetch()
     # 화면 읽기가 터져도 패널은 떠야 한다. 초보가 빈 창이나 오류 창을 보면 안 된다.
@@ -261,4 +282,6 @@ def resolve_panel(dd, builds, threats, live, cs, feed=None):
         session = cs.session()
         if session:
             return "champselect", champ_select_panel(dd, builds, threats, session)
+    if phase in _LOBBY_PHASES:
+        return "lobby", lobby_panel()
     return "offline", offline_panel()

@@ -48,10 +48,10 @@ class ScreenFeed:
         if not s:
             return None
         t, data = s
-        if time.time() - t > STALE_S:
+        if time.monotonic() - t > STALE_S:
             return None
         out = dict(data)
-        out["age_s"] = round(time.time() - t, 2)
+        out["age_s"] = round(time.monotonic() - t, 2)
         return out
 
     # -- 안쪽 ---------------------------------------------------------------
@@ -59,7 +59,7 @@ class ScreenFeed:
         src = reader = None
         last_try = 0.0
         while not self._stop.is_set():
-            t0 = time.time()
+            t0 = time.monotonic()
             try:
                 if reader is None:
                     if t0 - last_try < RETRY_S:
@@ -74,7 +74,7 @@ class ScreenFeed:
                 self.last_error = "%s: %s" % (type(exc).__name__, exc)
                 self.available = False
                 src = reader = None
-            time.sleep(max(0.0, 1.0 / self.fps - (time.time() - t0)))
+            time.sleep(max(0.0, 1.0 / self.fps - (time.monotonic() - t0)))
 
     def _make(self):
         from hud.calibrate import Calib, measure_frame

@@ -15,6 +15,7 @@ class LiveClient:
     def __init__(self, mock_path=None):
         self.mock_path = mock_path
         self.session = requests.Session()
+        self.session.trust_env = False
 
     def fetch(self):
         if self.mock_path:
@@ -27,9 +28,12 @@ class LiveClient:
         if r.status_code != 200:
             return None
         try:
-            return r.json()
+            data = r.json()
         except ValueError:
             return None
+        if not isinstance(data, dict):
+            return None
+        return data
 
 
 def active_player_name(data):
