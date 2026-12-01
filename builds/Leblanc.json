@@ -1,0 +1,115 @@
+{
+ "champion_id": "Leblanc",
+ "champion_name": "르블랑",
+ "role": "미드",
+ "runes": {
+  "primary_tree": 8100,
+  "keystone": 8112,
+  "primary_picks": [
+   8143,
+   8140,
+   8105
+  ],
+  "secondary_tree": 8200,
+  "secondary_picks": [
+   8236,
+   8210
+  ],
+  "shards": [
+   "적응형 능력치",
+   "적응형 능력치",
+   "체력 증가"
+  ],
+  "shard_ids": [
+   5008,
+   5008,
+   5001
+  ]
+ },
+ "spells": [
+  4,
+  14
+ ],
+ "runes_by_position": {
+  "미드": {
+   "runes": {
+    "primary_tree": 8100,
+    "keystone": 8112,
+    "primary_picks": [
+     8143,
+     8140,
+     8105
+    ],
+    "secondary_tree": 8200,
+    "secondary_picks": [
+     8236,
+     8210
+    ],
+    "shards": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5008,
+     5008,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    14
+   ]
+  },
+  "서폿": {
+   "runes": {
+    "primary_tree": 8100,
+    "keystone": 8112,
+    "primary_picks": [
+     8143,
+     8140,
+     8105
+    ],
+    "secondary_tree": 8200,
+    "secondary_picks": [
+     8236,
+     8210
+    ],
+    "shards": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5008,
+     5008,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    14
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": 1056,
+   "note": "시작 아이템"
+  },
+  {
+   "id": 1001,
+   "note": "장화"
+  },
+  {
+   "id": 2055,
+   "note": "제어 와드"
+  }
+ ],
+ "items_note": "시작 아이템만. 코어 아이템은 라이엇이 공개하지 않아 상점 추천을 볼 것",
+ "enemy_tips": {},
+ "patch": "16.23",
+ "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
+ "provenance": "official",
+ "rune_order_from": "클라이언트 추천 순서"
+}

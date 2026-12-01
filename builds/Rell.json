@@ -1,0 +1,85 @@
+{
+ "champion_id": "Rell",
+ "champion_name": "렐",
+ "role": "서폿",
+ "runes": {
+  "primary_tree": 8400,
+  "keystone": 8439,
+  "primary_picks": [
+   8401,
+   8473,
+   8242
+  ],
+  "secondary_tree": 8300,
+  "secondary_picks": [
+   8347,
+   8306
+  ],
+  "shards": [
+   "스킬 가속",
+   "체력 증가",
+   "체력 증가"
+  ],
+  "shard_ids": [
+   5007,
+   5001,
+   5001
+  ]
+ },
+ "spells": [
+  4,
+  14
+ ],
+ "runes_by_position": {
+  "서폿": {
+   "runes": {
+    "primary_tree": 8400,
+    "keystone": 8439,
+    "primary_picks": [
+     8401,
+     8473,
+     8242
+    ],
+    "secondary_tree": 8300,
+    "secondary_picks": [
+     8347,
+     8306
+    ],
+    "shards": [
+     "스킬 가속",
+     "체력 증가",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5007,
+     5001,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    14
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": 3858,
+   "note": "서폿 아이템. 골드가 여기서 나옴"
+  },
+  {
+   "id": 1001,
+   "note": "장화"
+  },
+  {
+   "id": 2055,
+   "note": "제어 와드"
+  }
+ ],
+ "items_note": "시작 아이템만. 코어 아이템은 라이엇이 공개하지 않아 상점 추천을 볼 것",
+ "enemy_tips": {},
+ "patch": "16.23",
+ "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
+ "provenance": "official",
+ "rune_order_from": "클라이언트 추천 순서"
+}

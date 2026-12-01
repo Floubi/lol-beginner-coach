@@ -1,0 +1,175 @@
+{
+ "champion_id": "Malphite",
+ "champion_name": "말파이트",
+ "role": "탑",
+ "runes": {
+  "primary_tree": 8200,
+  "keystone": 8229,
+  "primary_picks": [
+   8226,
+   8210,
+   8237
+  ],
+  "secondary_tree": 8300,
+  "secondary_picks": [
+   8345,
+   8347
+  ],
+  "shards": [
+   "적응형 능력치",
+   "적응형 능력치",
+   "체력 증가"
+  ],
+  "shard_ids": [
+   5008,
+   5008,
+   5001
+  ]
+ },
+ "spells": [
+  4,
+  12
+ ],
+ "runes_by_position": {
+  "정글": {
+   "runes": {
+    "primary_tree": 8100,
+    "keystone": 8112,
+    "primary_picks": [
+     8126,
+     8140,
+     8106
+    ],
+    "secondary_tree": 8300,
+    "secondary_picks": [
+     8347,
+     8304
+    ],
+    "shards": [
+     "공격 속도",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5005,
+     5008,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    11
+   ]
+  },
+  "미드": {
+   "runes": {
+    "primary_tree": 8400,
+    "keystone": 8437,
+    "primary_picks": [
+     8401,
+     8429,
+     8451
+    ],
+    "secondary_tree": 8200,
+    "secondary_picks": [
+     8226,
+     8210
+    ],
+    "shards": [
+     "공격 속도",
+     "체력 증가",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5005,
+     5001,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    12
+   ]
+  },
+  "탑": {
+   "runes": {
+    "primary_tree": 8200,
+    "keystone": 8229,
+    "primary_picks": [
+     8226,
+     8210,
+     8237
+    ],
+    "secondary_tree": 8300,
+    "secondary_picks": [
+     8345,
+     8347
+    ],
+    "shards": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5008,
+     5008,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    12
+   ]
+  },
+  "서폿": {
+   "runes": {
+    "primary_tree": 8200,
+    "keystone": 8229,
+    "primary_picks": [
+     8226,
+     8210,
+     8237
+    ],
+    "secondary_tree": 8300,
+    "secondary_picks": [
+     8345,
+     8347
+    ],
+    "shards": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5008,
+     5008,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    14
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": 1056,
+   "note": "시작 아이템"
+  },
+  {
+   "id": 1001,
+   "note": "장화"
+  },
+  {
+   "id": 2055,
+   "note": "제어 와드"
+  }
+ ],
+ "items_note": "시작 아이템만. 코어 아이템은 라이엇이 공개하지 않아 상점 추천을 볼 것",
+ "enemy_tips": {},
+ "patch": "16.23",
+ "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
+ "provenance": "official",
+ "rune_order_from": "클라이언트 추천 순서"
+}

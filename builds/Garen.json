@@ -1,810 +1,853 @@
 {
-  "champion_id": "Garen",
-  "champion_name": "가렌",
-  "role": "탑",
-  "runes": {
+ "champion_id": "Garen",
+ "champion_name": "가렌",
+ "role": "탑",
+ "runes": {
+  "primary_tree": 8000,
+  "keystone": 8010,
+  "primary_picks": [
+   9111,
+   9105,
+   8299
+  ],
+  "secondary_tree": 8200,
+  "secondary_picks": [
+   8224,
+   8234
+  ],
+  "shards": [
+   "적응형 능력치",
+   "적응형 능력치",
+   "체력 증가"
+  ],
+  "shard_ids": [
+   5008,
+   5008,
+   5001
+  ]
+ },
+ "items": [
+  {
+   "id": 1054,
+   "note": "시작 아이템. 맞아도 덜 아프고 체력이 조금씩 참"
+  },
+  {
+   "id": 3006,
+   "note": "공격 속도 신발. 평타가 빨라짐"
+  },
+  {
+   "id": 6631,
+   "note": "평타가 주변 적까지 닿고 체력도 올라감. 쓰면 상대가 느려짐"
+  },
+  {
+   "id": 3142,
+   "note": "상대 방어를 뚫고 때림. 싸우지 않을 때 이동 속도가 빨라짐"
+  },
+  {
+   "id": 3742,
+   "note": "체력하고 방어력을 많이 올려 줌. 걸어다니면 빨라지고, 그 다음 평타에 추가 피해가 들어감"
+  }
+ ],
+ "enemy_tips": {
+  "Teemo": "독버섯 밟으면 아프고 느려짐. 풀숲 피해서 다니고 눈먼 다트 맞으면 평타가 안 들어감. 제어 와드 꼭 들 것",
+  "Fiora": "몸에 뜨는 꽃잎 방향을 찔리면 체력 회복됨. 꽃잎 반대쪽으로 서 있기. W 찌르기에 Q가 막히니 아껴 쓸 것",
+  "Malphite": "Q 맞으면 느려짐. R은 혼자 있을 때 맞으면 바로 죽으니 미니언 뒤에 설 것",
+  "Mordekaiser": "R 쓰면 1대1 방으로 끌려감. 체력 낮으면 절대 붙지 말 것"
+ },
+ "summoner_spells": [
+  4,
+  14
+ ],
+ "patch": "16.23",
+ "patch_official": "26.23",
+ "bracket": "에메랄드+",
+ "region": "KR",
+ "sample": {
+  "display_source": "lol.ps",
+  "lolps_games": 12352,
+  "lolps_winrate": 50.32,
+  "lolps_build_games": 612,
+  "ours_games": 122,
+  "ours_winrate": 51.64,
+  "ours_timeline_games": 122,
+  "role": "TOP",
+  "role_share_ours": {
+   "TOP": 122,
+   "MIDDLE": 10,
+   "JUNGLE": 2
+  },
+  "role_share_lolps": [
+   {
+    "role": "TOP",
+    "role_ko": "탑",
+    "share": 89.42
+   },
+   {
+    "role": "MIDDLE",
+    "role_ko": "미드",
+    "share": 9.25
+   },
+   {
+    "role": "JUNGLE",
+    "role_ko": "정글",
+    "share": 0.56
+   },
+   {
+    "role": "UTILITY",
+    "role_ko": "서폿",
+    "share": 0.54
+   },
+   {
+    "role": "BOTTOM",
+    "role_ko": "원딜",
+    "share": 0.23
+   }
+  ],
+  "min_option_games": 20,
+  "enough": true,
+  "games": 12352,
+  "winrate": 50.32,
+  "timeline_games": 122,
+  "rune_page_games": 612
+ },
+ "display_rule": {
+  "decided": "2026-11-28, 사용자",
+  "rule": "화면에 띄우는 값은 lol.ps 승률 1위로 고른다",
+  "why": "lol.ps 표본이 약 324만 경기(우리 4만)라 승률이 실제로 통하는 것을 가리킨다. 픽률은 사람들이 습관적으로 하는 것이다.",
+  "mechanism": "lol.ps buildTypeId 1 = 모든 슬롯 승률 내림차순(831/831 슬롯 실측). buildTypeId 0 = 픽률 내림차순(863/863). 그 1순위를 띄운다.",
+  "kept": "픽률 쪽·우리 자료·후보 분포는 다 남겼다. 띄우는 값만 바뀐다.",
+  "fallbacks": [
+   "소환사 주문: lol.ps에 조합별 승률 없음 → 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+   "신발: lol.ps에 신발별 승률 없음 → 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+   "4코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)",
+   "5코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)"
+  ]
+ },
+ "distribution": {
+  "keystone": {
+   "shown": "정복자",
+   "shown_from": "lol.ps buildTypeId 1 (승률 정렬)",
+   "winrate_leader": "정복자",
+   "pickrate_leader": "정복자",
+   "significance": {
+    "diff_pp": 0.33,
+    "z": 0.16,
+    "p_value": 0.8748,
+    "distinguishable": false
+   },
+   "needs_explaining": [
+    "lol.ps 빌드 2개의 핵심 룬이 같아(정복자) 승률로 고를 여지가 없음. 그대로 둠"
+   ],
+   "lolps_options": [
+    {
+     "key": [
+      8000,
+      8010
+     ],
+     "name": "정복자",
+     "games": 612,
+     "share": 5.38,
+     "winrate": 51.14,
+     "winrate_ci95": 3.96,
+     "rank_by": "winrate"
+    },
+    {
+     "key": [
+      8000,
+      8010
+     ],
+     "name": "정복자",
+     "games": 8227,
+     "share": 72.38,
+     "winrate": 50.81,
+     "winrate_ci95": 1.08,
+     "rank_by": "pickrate"
+    }
+   ],
+   "ours_options": [
+    {
+     "key": [
+      8000,
+      8010
+     ],
+     "name": "정복자",
+     "games": 109,
+     "share": 89.34,
+     "winrate": 51.4,
+     "winrate_lower": 42.1,
+     "cleared": true
+    },
+    {
+     "key": [
+      8200,
+      8230
+     ],
+     "name": "폭풍전사의 포효",
+     "games": 9,
+     "share": 7.38,
+     "winrate": 66.7,
+     "winrate_lower": 35.4,
+     "cleared": false
+    },
+    {
+     "key": [
+      8400,
+      8437
+     ],
+     "name": "착취의 손아귀",
+     "games": 2,
+     "share": 1.64,
+     "winrate": 0.0,
+     "winrate_lower": 0.0,
+     "cleared": false
+    },
+    {
+     "key": [
+      8000,
+      8021
+     ],
+     "name": "기민한 발놀림",
+     "games": 2,
+     "share": 1.64,
+     "winrate": 50.0,
+     "winrate_lower": 9.5,
+     "cleared": false
+    }
+   ]
+  },
+  "spells": {
+   "shown": "점멸 + 점화",
+   "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
+   "winrate_leader": null,
+   "pickrate_leader": "점멸 + 점화",
+   "needs_explaining": [
+    "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
+   ],
+   "ours_options": [
+    {
+     "key": [
+      4,
+      14
+     ],
+     "name": "점멸 + 점화",
+     "games": 115,
+     "winrate": 51.3
+    },
+    {
+     "key": [
+      4,
+      12
+     ],
+     "name": "점멸 + 순간이동",
+     "games": 4,
+     "winrate": 25.0
+    },
+    {
+     "key": [
+      3,
+      4
+     ],
+     "name": "탈진 + 점멸",
+     "games": 1,
+     "winrate": 100.0
+    }
+   ]
+  },
+  "starter": {
+   "shown": "도란의 방패",
+   "shown_from": "lol.ps buildTypeId 0",
+   "winrate_leader": "도란의 검",
+   "pickrate_leader": "도란의 방패 + 체력 물약",
+   "significance": {
+    "diff_pp": 1.9,
+    "z": 1.47,
+    "p_value": 0.1428,
+    "distinguishable": false
+   },
+   "needs_explaining": [
+    "픽률 쪽 시작은 도란의 방패 + 체력 물약(승률 50.11%, 9,342판), 승률 쪽은 도란의 검 + 체력 물약(승률 52.01%, 1,769판)임. lol.ps는 시작 아이템도 슬롯별로 고를 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
+   ],
+   "lolps_options": [
+    {
+     "name": "도란의 검 + 체력 물약",
+     "ids": [
+      1055,
+      2003
+     ],
+     "games": 1769,
+     "winrate": 52.01,
+     "rank_by": "winrate"
+    },
+    {
+     "name": "도란의 방패 + 체력 물약",
+     "ids": [
+      1054,
+      2003
+     ],
+     "games": 9342,
+     "winrate": 50.11,
+     "rank_by": "pickrate"
+    }
+   ],
+   "ours_options": [
+    {
+     "id": 1054,
+     "name": "도란의 방패",
+     "class": "starter",
+     "games": 91,
+     "pick_rate": 74.6,
+     "win_rate": 51.6,
+     "avg_order": 0.0
+    },
+    {
+     "id": 1055,
+     "name": "도란의 검",
+     "class": "starter",
+     "games": 15,
+     "pick_rate": 12.3,
+     "win_rate": 53.3,
+     "avg_order": 0.0
+    },
+    {
+     "id": 1120,
+     "name": "도란의 투구",
+     "class": "starter",
+     "games": 8,
+     "pick_rate": 6.6,
+     "win_rate": 37.5,
+     "avg_order": 0.0
+    },
+    {
+     "id": 1086,
+     "name": "도란의 활",
+     "class": "starter",
+     "games": 6,
+     "pick_rate": 4.9,
+     "win_rate": 66.7,
+     "avg_order": 0.0
+    }
+   ]
+  },
+  "boots": {
+   "shown": "광전사의 군화",
+   "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
+   "winrate_leader": null,
+   "pickrate_leader": "광전사의 군화",
+   "needs_explaining": [
+    "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+    "픽률 쪽 신발은 광전사의 군화, 승률 쪽은 신속의 장화임. 띄우는 것은 광전사의 군화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님"
+   ],
+   "ours_options": [
+    {
+     "id": 3006,
+     "name": "광전사의 군화",
+     "class": "boots",
+     "games": 100,
+     "pick_rate": 82.0,
+     "win_rate": 53.0,
+     "avg_order": 1.47
+    },
+    {
+     "id": 3047,
+     "name": "판금 장화",
+     "class": "boots",
+     "games": 10,
+     "pick_rate": 8.2,
+     "win_rate": 50.0,
+     "avg_order": 1.6
+    },
+    {
+     "id": 3009,
+     "name": "신속의 장화",
+     "class": "boots",
+     "games": 7,
+     "pick_rate": 5.7,
+     "win_rate": 57.1,
+     "avg_order": 1.43
+    }
+   ]
+  },
+  "core": [
+   {
+    "slot": 1,
+    "shown": "발걸음 분쇄기",
+    "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+    "winrate_leader": "발걸음 분쇄기",
+    "pickrate_leader": "발걸음 분쇄기",
+    "needs_explaining": [],
+    "lolps_options": [
+     {
+      "key": 6631,
+      "name": "발걸음 분쇄기",
+      "winrate": 51.26,
+      "share": 94.66,
+      "games": 11451,
+      "winrate_ci95": 0.92,
+      "rank": 1,
+      "flags": []
+     }
+    ],
+    "warning": null,
+    "warning_detail": null
+   },
+   {
+    "slot": 2,
+    "shown": "요우무의 유령검",
+    "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+    "winrate_leader": "요우무의 유령검",
+    "pickrate_leader": "유령 무희",
+    "needs_explaining": [
+     "픽률 1위는 유령 무희(45.6%, 승률 53.8%, 4,777판)인데 승률 1위는 요우무의 유령검(24.77%, 승률 55.14%, 2,595판)임. 승률 쪽을 띄움",
+     "두 승률 차이 1.34%p는 구분되지 않음(p=0.27)"
+    ],
+    "lolps_options": [
+     {
+      "key": 3142,
+      "name": "요우무의 유령검",
+      "winrate": 55.14,
+      "share": 24.77,
+      "games": 2595,
+      "winrate_ci95": 1.91,
+      "rank": 1,
+      "flags": []
+     },
+     {
+      "key": 3046,
+      "name": "유령 무희",
+      "winrate": 53.8,
+      "share": 45.6,
+      "games": 4777,
+      "winrate_ci95": 1.41,
+      "rank": 2,
+      "flags": []
+     },
+     {
+      "key": 3071,
+      "name": "칠흑의 양날 도끼",
+      "winrate": 52.43,
+      "share": 6.28,
+      "games": 658,
+      "winrate_ci95": 3.82,
+      "rank": 3,
+      "flags": []
+     }
+    ],
+    "warning": null,
+    "warning_detail": null
+   },
+   {
+    "slot": 3,
+    "shown": "망자의 갑옷",
+    "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+    "winrate_leader": "망자의 갑옷",
+    "pickrate_leader": "필멸자의 운명",
+    "needs_explaining": [
+     "픽률 1위는 필멸자의 운명(24.36%, 승률 55.92%, 1,851판)인데 승률 1위는 망자의 갑옷(16.69%, 승률 58.83%, 1,268판)임. 승률 쪽을 띄움",
+     "두 승률 차이 2.91%p는 구분되지 않음(p=0.1068)"
+    ],
+    "lolps_options": [
+     {
+      "key": 3742,
+      "name": "망자의 갑옷",
+      "winrate": 58.83,
+      "share": 16.69,
+      "games": 1268,
+      "winrate_ci95": 2.71,
+      "rank": 1,
+      "flags": []
+     },
+     {
+      "key": 3031,
+      "name": "무한의 대검",
+      "winrate": 56.88,
+      "share": 5.07,
+      "games": 385,
+      "winrate_ci95": 4.95,
+      "rank": 2,
+      "flags": []
+     },
+     {
+      "key": 3033,
+      "name": "필멸자의 운명",
+      "winrate": 55.92,
+      "share": 24.36,
+      "games": 1851,
+      "winrate_ci95": 2.26,
+      "rank": 3,
+      "flags": []
+     }
+    ],
+    "warning": null,
+    "warning_detail": null
+   },
+   {
+    "slot": 4,
+    "shown": null,
+    "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
+    "winrate_leader": null,
+    "pickrate_leader": null,
+    "needs_explaining": [
+     "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 무한의 대검 / 스테락의 도전 / 유령 무희"
+    ],
+    "lolps_options": [
+     {
+      "key": 3031,
+      "name": "무한의 대검",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 1,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     },
+     {
+      "key": 3053,
+      "name": "스테락의 도전",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 2,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     },
+     {
+      "key": 3046,
+      "name": "유령 무희",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 3,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     }
+    ]
+   },
+   {
+    "slot": 5,
+    "shown": null,
+    "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
+    "winrate_leader": null,
+    "pickrate_leader": null,
+    "needs_explaining": [
+     "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 망자의 갑옷 / 수호 천사 / 스테락의 도전"
+    ],
+    "lolps_options": [
+     {
+      "key": 3742,
+      "name": "망자의 갑옷",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 1,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     },
+     {
+      "key": 3026,
+      "name": "수호 천사",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 2,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     },
+     {
+      "key": 3053,
+      "name": "스테락의 도전",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 3,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     }
+    ]
+   }
+  ],
+  "legendary_ours": [
+   {
+    "id": 6631,
+    "name": "발걸음 분쇄기",
+    "class": "legendary",
+    "games": 111,
+    "pick_rate": 91.0,
+    "win_rate": 54.1,
+    "avg_order": 1.65
+   },
+   {
+    "id": 3046,
+    "name": "유령 무희",
+    "class": "legendary",
+    "games": 70,
+    "pick_rate": 57.4,
+    "win_rate": 52.9,
+    "avg_order": 3.19
+   },
+   {
+    "id": 3033,
+    "name": "필멸자의 운명",
+    "class": "legendary",
+    "games": 30,
+    "pick_rate": 24.6,
+    "win_rate": 53.3,
+    "avg_order": 3.8
+   },
+   {
+    "id": 3142,
+    "name": "요우무의 유령검",
+    "class": "legendary",
+    "games": 27,
+    "pick_rate": 22.1,
+    "win_rate": 55.6,
+    "avg_order": 3.33
+   },
+   {
+    "id": 3742,
+    "name": "망자의 갑옷",
+    "class": "legendary",
+    "games": 20,
+    "pick_rate": 16.4,
+    "win_rate": 50.0,
+    "avg_order": 4.5
+   },
+   {
+    "id": 3071,
+    "name": "칠흑의 양날 도끼",
+    "class": "legendary",
+    "games": 11,
+    "pick_rate": 9.0,
+    "win_rate": 36.4,
+    "avg_order": 2.91
+   },
+   {
+    "id": 3031,
+    "name": "무한의 대검",
+    "class": "legendary",
+    "games": 11,
+    "pick_rate": 9.0,
+    "win_rate": 54.5,
+    "avg_order": 5.0
+   },
+   {
+    "id": 3161,
+    "name": "쇼진의 창",
+    "class": "legendary",
+    "games": 10,
+    "pick_rate": 8.2,
+    "win_rate": 30.0,
+    "avg_order": 4.3
+   }
+  ]
+ },
+ "rune_page_alternatives": {
+  "patch": "16.23",
+  "primary_picks": [
+   {
+    "key": [
+     9111,
+     9105,
+     8299
+    ],
+    "names": [
+     "승전보",
+     "전설: 가속",
+     "최후의 저항"
+    ],
+    "games": 101,
+    "share": 92.7
+   },
+   {
+    "key": [
+     9111,
+     9104,
+     8299
+    ],
+    "names": [
+     "승전보",
+     "전설: 민첩함",
+     "최후의 저항"
+    ],
+    "games": 5,
+    "share": 4.6
+   },
+   {
+    "key": [
+     9111,
+     9104,
+     8014
+    ],
+    "names": [
+     "승전보",
+     "전설: 민첩함",
+     "최후의 일격"
+    ],
+    "games": 2,
+    "share": 1.8
+   },
+   {
+    "key": [
+     9111,
+     9105,
+     8014
+    ],
+    "names": [
+     "승전보",
+     "전설: 가속",
+     "최후의 일격"
+    ],
+    "games": 1,
+    "share": 0.9
+   }
+  ],
+  "secondary": [
+   {
+    "tree": "마법",
+    "names": [
+     "액시옴 비전 마법사",
+     "기민함"
+    ],
+    "games": 76,
+    "share": 69.7
+   },
+   {
+    "tree": "마법",
+    "names": [
+     "액시옴 비전 마법사",
+     "주문 작열"
+    ],
+    "games": 7,
+    "share": 6.4
+   },
+   {
+    "tree": "마법",
+    "names": [
+     "기민함",
+     "액시옴 비전 마법사"
+    ],
+    "games": 5,
+    "share": 4.6
+   },
+   {
+    "tree": "마법",
+    "names": [
+     "빛의 망토",
+     "기민함"
+    ],
+    "games": 5,
+    "share": 4.6
+   }
+  ],
+  "shards": [
+   {
+    "names": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "games": 77,
+    "share": 70.6
+   },
+   {
+    "names": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력"
+    ],
+    "games": 28,
+    "share": 25.7
+   },
+   {
+    "names": [
+     "적응형 능력치",
+     "이동 속도",
+     "체력"
+    ],
+    "games": 1,
+    "share": 0.9
+   },
+   {
+    "names": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "강인함 및 둔화 저항"
+    ],
+    "games": 1,
+    "share": 0.9
+   }
+  ]
+ },
+ "needs_explaining": {
+  "keystone": [
+   "lol.ps 빌드 2개의 핵심 룬이 같아(정복자) 승률로 고를 여지가 없음. 그대로 둠"
+  ],
+  "spells": [
+   "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
+  ],
+  "starter": [
+   "픽률 쪽 시작은 도란의 방패 + 체력 물약(승률 50.11%, 9,342판), 승률 쪽은 도란의 검 + 체력 물약(승률 52.01%, 1,769판)임. lol.ps는 시작 아이템도 슬롯별로 고를 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
+  ],
+  "boots": [
+   "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+   "픽률 쪽 신발은 광전사의 군화, 승률 쪽은 신속의 장화임. 띄우는 것은 광전사의 군화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님"
+  ],
+  "core": [
+   "픽률 1위는 유령 무희(45.6%, 승률 53.8%, 4,777판)인데 승률 1위는 요우무의 유령검(24.77%, 승률 55.14%, 2,595판)임. 승률 쪽을 띄움",
+   "두 승률 차이 1.34%p는 구분되지 않음(p=0.27)",
+   "픽률 1위는 필멸자의 운명(24.36%, 승률 55.92%, 1,851판)인데 승률 1위는 망자의 갑옷(16.69%, 승률 58.83%, 1,268판)임. 승률 쪽을 띄움",
+   "두 승률 차이 2.91%p는 구분되지 않음(p=0.1068)",
+   "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 무한의 대검 / 스테락의 도전 / 유령 무희",
+   "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 망자의 갑옷 / 수호 천사 / 스테락의 도전"
+  ]
+ },
+ "notes_missing": [],
+ "warnings": {},
+ "tips_deferred_to_champion_threats": [
+  "Darius"
+ ],
+ "generated": "2026-11-28",
+ "spells": [
+  4,
+  14
+ ],
+ "runes_by_position": {
+  "탑": {
+   "runes": {
     "primary_tree": 8000,
     "keystone": 8010,
     "primary_picks": [
-      9111,
-      9105,
-      8299
+     9111,
+     9105,
+     8299
     ],
     "secondary_tree": 8200,
     "secondary_picks": [
-      8224,
-      8237
+     8224,
+     8234
     ],
     "shards": [
-      "적응형 능력치",
-      "적응형 능력치",
-      "체력"
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5008,
+     5008,
+     5001
     ]
-  },
-  "items": [
-    {
-      "id": 1054,
-      "note": "시작 아이템. 맞아도 덜 아프고 체력이 조금씩 참"
-    },
-    {
-      "id": 3006,
-      "note": "공격 속도 신발. 평타가 빨라짐"
-    },
-    {
-      "id": 6631,
-      "note": "평타가 주변 적까지 닿고 체력도 올라감. 쓰면 상대가 느려짐"
-    },
-    {
-      "id": 3142,
-      "note": "상대 방어를 뚫고 때림. 싸우지 않을 때 이동 속도가 빨라짐"
-    },
-    {
-      "id": 3742,
-      "note": "체력하고 방어력을 많이 올려 줌. 걸어다니면 빨라지고, 그 다음 평타에 추가 피해가 들어감"
-    }
-  ],
-  "enemy_tips": {
-    "Teemo": "독버섯 밟으면 아프고 느려짐. 풀숲 피해서 다니고 눈먼 다트 맞으면 평타가 안 들어감. 제어 와드 꼭 들 것",
-    "Fiora": "몸에 뜨는 꽃잎 방향을 찔리면 체력 회복됨. 꽃잎 반대쪽으로 서 있기. W 찌르기에 Q가 막히니 아껴 쓸 것",
-    "Malphite": "Q 맞으면 느려짐. R은 혼자 있을 때 맞으면 바로 죽으니 미니언 뒤에 설 것",
-    "Mordekaiser": "R 쓰면 1대1 방으로 끌려감. 체력 낮으면 절대 붙지 말 것"
-  },
-  "summoner_spells": [
+   },
+   "spells": [
     4,
     14
-  ],
-  "patch": "16.23",
-  "patch_official": "26.23",
-  "bracket": "에메랄드+",
-  "region": "KR",
-  "sample": {
-    "display_source": "lol.ps",
-    "lolps_games": 12352,
-    "lolps_winrate": 50.32,
-    "lolps_build_games": 612,
-    "ours_games": 122,
-    "ours_winrate": 51.64,
-    "ours_timeline_games": 122,
-    "role": "TOP",
-    "role_share_ours": {
-      "TOP": 122,
-      "MIDDLE": 10,
-      "JUNGLE": 2
-    },
-    "role_share_lolps": [
-      {
-        "role": "TOP",
-        "role_ko": "탑",
-        "share": 89.42
-      },
-      {
-        "role": "MIDDLE",
-        "role_ko": "미드",
-        "share": 9.25
-      },
-      {
-        "role": "JUNGLE",
-        "role_ko": "정글",
-        "share": 0.56
-      },
-      {
-        "role": "UTILITY",
-        "role_ko": "서폿",
-        "share": 0.54
-      },
-      {
-        "role": "BOTTOM",
-        "role_ko": "원딜",
-        "share": 0.23
-      }
-    ],
-    "min_option_games": 20,
-    "enough": true,
-    "games": 12352,
-    "winrate": 50.32,
-    "timeline_games": 122,
-    "rune_page_games": 612
-  },
-  "display_rule": {
-    "decided": "2026-11-28, 사용자",
-    "rule": "화면에 띄우는 값은 lol.ps 승률 1위로 고른다",
-    "why": "lol.ps 표본이 약 324만 경기(우리 4만)라 승률이 실제로 통하는 것을 가리킨다. 픽률은 사람들이 습관적으로 하는 것이다.",
-    "mechanism": "lol.ps buildTypeId 1 = 모든 슬롯 승률 내림차순(831/831 슬롯 실측). buildTypeId 0 = 픽률 내림차순(863/863). 그 1순위를 띄운다.",
-    "kept": "픽률 쪽·우리 자료·후보 분포는 다 남겼다. 띄우는 값만 바뀐다.",
-    "fallbacks": [
-      "소환사 주문: lol.ps에 조합별 승률 없음 → 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
-      "신발: lol.ps에 신발별 승률 없음 → 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
-      "4코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)",
-      "5코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)"
-    ]
-  },
-  "distribution": {
-    "keystone": {
-      "shown": "정복자",
-      "shown_from": "lol.ps buildTypeId 1 (승률 정렬)",
-      "winrate_leader": "정복자",
-      "pickrate_leader": "정복자",
-      "significance": {
-        "diff_pp": 0.33,
-        "z": 0.16,
-        "p_value": 0.8748,
-        "distinguishable": false
-      },
-      "needs_explaining": [
-        "lol.ps 빌드 2개의 핵심 룬이 같아(정복자) 승률로 고를 여지가 없음. 그대로 둠"
-      ],
-      "lolps_options": [
-        {
-          "key": [
-            8000,
-            8010
-          ],
-          "name": "정복자",
-          "games": 612,
-          "share": 5.38,
-          "winrate": 51.14,
-          "winrate_ci95": 3.96,
-          "rank_by": "winrate"
-        },
-        {
-          "key": [
-            8000,
-            8010
-          ],
-          "name": "정복자",
-          "games": 8227,
-          "share": 72.38,
-          "winrate": 50.81,
-          "winrate_ci95": 1.08,
-          "rank_by": "pickrate"
-        }
-      ],
-      "ours_options": [
-        {
-          "key": [
-            8000,
-            8010
-          ],
-          "name": "정복자",
-          "games": 109,
-          "share": 89.34,
-          "winrate": 51.4,
-          "winrate_lower": 42.1,
-          "cleared": true
-        },
-        {
-          "key": [
-            8200,
-            8230
-          ],
-          "name": "폭풍전사의 포효",
-          "games": 9,
-          "share": 7.38,
-          "winrate": 66.7,
-          "winrate_lower": 35.4,
-          "cleared": false
-        },
-        {
-          "key": [
-            8400,
-            8437
-          ],
-          "name": "착취의 손아귀",
-          "games": 2,
-          "share": 1.64,
-          "winrate": 0.0,
-          "winrate_lower": 0.0,
-          "cleared": false
-        },
-        {
-          "key": [
-            8000,
-            8021
-          ],
-          "name": "기민한 발놀림",
-          "games": 2,
-          "share": 1.64,
-          "winrate": 50.0,
-          "winrate_lower": 9.5,
-          "cleared": false
-        }
-      ]
-    },
-    "spells": {
-      "shown": "점멸 + 점화",
-      "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
-      "winrate_leader": null,
-      "pickrate_leader": "점멸 + 점화",
-      "needs_explaining": [
-        "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
-      ],
-      "ours_options": [
-        {
-          "key": [
-            4,
-            14
-          ],
-          "name": "점멸 + 점화",
-          "games": 115,
-          "winrate": 51.3
-        },
-        {
-          "key": [
-            4,
-            12
-          ],
-          "name": "점멸 + 순간이동",
-          "games": 4,
-          "winrate": 25.0
-        },
-        {
-          "key": [
-            3,
-            4
-          ],
-          "name": "탈진 + 점멸",
-          "games": 1,
-          "winrate": 100.0
-        }
-      ]
-    },
-    "starter": {
-      "shown": "도란의 방패",
-      "shown_from": "lol.ps buildTypeId 0",
-      "winrate_leader": "도란의 검",
-      "pickrate_leader": "도란의 방패 + 체력 물약",
-      "significance": {
-        "diff_pp": 1.9,
-        "z": 1.47,
-        "p_value": 0.1428,
-        "distinguishable": false
-      },
-      "needs_explaining": [
-        "픽률 쪽 시작은 도란의 방패 + 체력 물약(승률 50.11%, 9,342판), 승률 쪽은 도란의 검 + 체력 물약(승률 52.01%, 1,769판)임. lol.ps는 시작 아이템도 슬롯별로 고를 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
-      ],
-      "lolps_options": [
-        {
-          "name": "도란의 검 + 체력 물약",
-          "ids": [
-            1055,
-            2003
-          ],
-          "games": 1769,
-          "winrate": 52.01,
-          "rank_by": "winrate"
-        },
-        {
-          "name": "도란의 방패 + 체력 물약",
-          "ids": [
-            1054,
-            2003
-          ],
-          "games": 9342,
-          "winrate": 50.11,
-          "rank_by": "pickrate"
-        }
-      ],
-      "ours_options": [
-        {
-          "id": 1054,
-          "name": "도란의 방패",
-          "class": "starter",
-          "games": 91,
-          "pick_rate": 74.6,
-          "win_rate": 51.6,
-          "avg_order": 0.0
-        },
-        {
-          "id": 1055,
-          "name": "도란의 검",
-          "class": "starter",
-          "games": 15,
-          "pick_rate": 12.3,
-          "win_rate": 53.3,
-          "avg_order": 0.0
-        },
-        {
-          "id": 1120,
-          "name": "도란의 투구",
-          "class": "starter",
-          "games": 8,
-          "pick_rate": 6.6,
-          "win_rate": 37.5,
-          "avg_order": 0.0
-        },
-        {
-          "id": 1086,
-          "name": "도란의 활",
-          "class": "starter",
-          "games": 6,
-          "pick_rate": 4.9,
-          "win_rate": 66.7,
-          "avg_order": 0.0
-        }
-      ]
-    },
-    "boots": {
-      "shown": "광전사의 군화",
-      "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
-      "winrate_leader": null,
-      "pickrate_leader": "광전사의 군화",
-      "needs_explaining": [
-        "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
-        "픽률 쪽 신발은 광전사의 군화, 승률 쪽은 신속의 장화임. 띄우는 것은 광전사의 군화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님"
-      ],
-      "ours_options": [
-        {
-          "id": 3006,
-          "name": "광전사의 군화",
-          "class": "boots",
-          "games": 100,
-          "pick_rate": 82.0,
-          "win_rate": 53.0,
-          "avg_order": 1.47
-        },
-        {
-          "id": 3047,
-          "name": "판금 장화",
-          "class": "boots",
-          "games": 10,
-          "pick_rate": 8.2,
-          "win_rate": 50.0,
-          "avg_order": 1.6
-        },
-        {
-          "id": 3009,
-          "name": "신속의 장화",
-          "class": "boots",
-          "games": 7,
-          "pick_rate": 5.7,
-          "win_rate": 57.1,
-          "avg_order": 1.43
-        }
-      ]
-    },
-    "core": [
-      {
-        "slot": 1,
-        "shown": "발걸음 분쇄기",
-        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
-        "winrate_leader": "발걸음 분쇄기",
-        "pickrate_leader": "발걸음 분쇄기",
-        "needs_explaining": [],
-        "lolps_options": [
-          {
-            "key": 6631,
-            "name": "발걸음 분쇄기",
-            "winrate": 51.26,
-            "share": 94.66,
-            "games": 11451,
-            "winrate_ci95": 0.92,
-            "rank": 1,
-            "flags": []
-          }
-        ],
-        "warning": null,
-        "warning_detail": null
-      },
-      {
-        "slot": 2,
-        "shown": "요우무의 유령검",
-        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
-        "winrate_leader": "요우무의 유령검",
-        "pickrate_leader": "유령 무희",
-        "needs_explaining": [
-          "픽률 1위는 유령 무희(45.6%, 승률 53.8%, 4,777판)인데 승률 1위는 요우무의 유령검(24.77%, 승률 55.14%, 2,595판)임. 승률 쪽을 띄움",
-          "두 승률 차이 1.34%p는 구분되지 않음(p=0.27)"
-        ],
-        "lolps_options": [
-          {
-            "key": 3142,
-            "name": "요우무의 유령검",
-            "winrate": 55.14,
-            "share": 24.77,
-            "games": 2595,
-            "winrate_ci95": 1.91,
-            "rank": 1,
-            "flags": []
-          },
-          {
-            "key": 3046,
-            "name": "유령 무희",
-            "winrate": 53.8,
-            "share": 45.6,
-            "games": 4777,
-            "winrate_ci95": 1.41,
-            "rank": 2,
-            "flags": []
-          },
-          {
-            "key": 3071,
-            "name": "칠흑의 양날 도끼",
-            "winrate": 52.43,
-            "share": 6.28,
-            "games": 658,
-            "winrate_ci95": 3.82,
-            "rank": 3,
-            "flags": []
-          }
-        ],
-        "warning": null,
-        "warning_detail": null
-      },
-      {
-        "slot": 3,
-        "shown": "망자의 갑옷",
-        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
-        "winrate_leader": "망자의 갑옷",
-        "pickrate_leader": "필멸자의 운명",
-        "needs_explaining": [
-          "픽률 1위는 필멸자의 운명(24.36%, 승률 55.92%, 1,851판)인데 승률 1위는 망자의 갑옷(16.69%, 승률 58.83%, 1,268판)임. 승률 쪽을 띄움",
-          "두 승률 차이 2.91%p는 구분되지 않음(p=0.1068)"
-        ],
-        "lolps_options": [
-          {
-            "key": 3742,
-            "name": "망자의 갑옷",
-            "winrate": 58.83,
-            "share": 16.69,
-            "games": 1268,
-            "winrate_ci95": 2.71,
-            "rank": 1,
-            "flags": []
-          },
-          {
-            "key": 3031,
-            "name": "무한의 대검",
-            "winrate": 56.88,
-            "share": 5.07,
-            "games": 385,
-            "winrate_ci95": 4.95,
-            "rank": 2,
-            "flags": []
-          },
-          {
-            "key": 3033,
-            "name": "필멸자의 운명",
-            "winrate": 55.92,
-            "share": 24.36,
-            "games": 1851,
-            "winrate_ci95": 2.26,
-            "rank": 3,
-            "flags": []
-          }
-        ],
-        "warning": null,
-        "warning_detail": null
-      },
-      {
-        "slot": 4,
-        "shown": null,
-        "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
-        "winrate_leader": null,
-        "pickrate_leader": null,
-        "needs_explaining": [
-          "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 무한의 대검 / 스테락의 도전 / 유령 무희"
-        ],
-        "lolps_options": [
-          {
-            "key": 3031,
-            "name": "무한의 대검",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 1,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          },
-          {
-            "key": 3053,
-            "name": "스테락의 도전",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 2,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          },
-          {
-            "key": 3046,
-            "name": "유령 무희",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 3,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          }
-        ]
-      },
-      {
-        "slot": 5,
-        "shown": null,
-        "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
-        "winrate_leader": null,
-        "pickrate_leader": null,
-        "needs_explaining": [
-          "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 망자의 갑옷 / 수호 천사 / 스테락의 도전"
-        ],
-        "lolps_options": [
-          {
-            "key": 3742,
-            "name": "망자의 갑옷",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 1,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          },
-          {
-            "key": 3026,
-            "name": "수호 천사",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 2,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          },
-          {
-            "key": 3053,
-            "name": "스테락의 도전",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 3,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          }
-        ]
-      }
-    ],
-    "legendary_ours": [
-      {
-        "id": 6631,
-        "name": "발걸음 분쇄기",
-        "class": "legendary",
-        "games": 111,
-        "pick_rate": 91.0,
-        "win_rate": 54.1,
-        "avg_order": 1.65
-      },
-      {
-        "id": 3046,
-        "name": "유령 무희",
-        "class": "legendary",
-        "games": 70,
-        "pick_rate": 57.4,
-        "win_rate": 52.9,
-        "avg_order": 3.19
-      },
-      {
-        "id": 3033,
-        "name": "필멸자의 운명",
-        "class": "legendary",
-        "games": 30,
-        "pick_rate": 24.6,
-        "win_rate": 53.3,
-        "avg_order": 3.8
-      },
-      {
-        "id": 3142,
-        "name": "요우무의 유령검",
-        "class": "legendary",
-        "games": 27,
-        "pick_rate": 22.1,
-        "win_rate": 55.6,
-        "avg_order": 3.33
-      },
-      {
-        "id": 3742,
-        "name": "망자의 갑옷",
-        "class": "legendary",
-        "games": 20,
-        "pick_rate": 16.4,
-        "win_rate": 50.0,
-        "avg_order": 4.5
-      },
-      {
-        "id": 3071,
-        "name": "칠흑의 양날 도끼",
-        "class": "legendary",
-        "games": 11,
-        "pick_rate": 9.0,
-        "win_rate": 36.4,
-        "avg_order": 2.91
-      },
-      {
-        "id": 3031,
-        "name": "무한의 대검",
-        "class": "legendary",
-        "games": 11,
-        "pick_rate": 9.0,
-        "win_rate": 54.5,
-        "avg_order": 5.0
-      },
-      {
-        "id": 3161,
-        "name": "쇼진의 창",
-        "class": "legendary",
-        "games": 10,
-        "pick_rate": 8.2,
-        "win_rate": 30.0,
-        "avg_order": 4.3
-      }
-    ]
-  },
-  "rune_page_alternatives": {
-    "patch": "16.23",
-    "primary_picks": [
-      {
-        "key": [
-          9111,
-          9105,
-          8299
-        ],
-        "names": [
-          "승전보",
-          "전설: 가속",
-          "최후의 저항"
-        ],
-        "games": 101,
-        "share": 92.7
-      },
-      {
-        "key": [
-          9111,
-          9104,
-          8299
-        ],
-        "names": [
-          "승전보",
-          "전설: 민첩함",
-          "최후의 저항"
-        ],
-        "games": 5,
-        "share": 4.6
-      },
-      {
-        "key": [
-          9111,
-          9104,
-          8014
-        ],
-        "names": [
-          "승전보",
-          "전설: 민첩함",
-          "최후의 일격"
-        ],
-        "games": 2,
-        "share": 1.8
-      },
-      {
-        "key": [
-          9111,
-          9105,
-          8014
-        ],
-        "names": [
-          "승전보",
-          "전설: 가속",
-          "최후의 일격"
-        ],
-        "games": 1,
-        "share": 0.9
-      }
-    ],
-    "secondary": [
-      {
-        "tree": "마법",
-        "names": [
-          "액시옴 비전 마법사",
-          "기민함"
-        ],
-        "games": 76,
-        "share": 69.7
-      },
-      {
-        "tree": "마법",
-        "names": [
-          "액시옴 비전 마법사",
-          "주문 작열"
-        ],
-        "games": 7,
-        "share": 6.4
-      },
-      {
-        "tree": "마법",
-        "names": [
-          "기민함",
-          "액시옴 비전 마법사"
-        ],
-        "games": 5,
-        "share": 4.6
-      },
-      {
-        "tree": "마법",
-        "names": [
-          "빛의 망토",
-          "기민함"
-        ],
-        "games": 5,
-        "share": 4.6
-      }
-    ],
-    "shards": [
-      {
-        "names": [
-          "적응형 능력치",
-          "적응형 능력치",
-          "체력 증가"
-        ],
-        "games": 77,
-        "share": 70.6
-      },
-      {
-        "names": [
-          "적응형 능력치",
-          "적응형 능력치",
-          "체력"
-        ],
-        "games": 28,
-        "share": 25.7
-      },
-      {
-        "names": [
-          "적응형 능력치",
-          "이동 속도",
-          "체력"
-        ],
-        "games": 1,
-        "share": 0.9
-      },
-      {
-        "names": [
-          "적응형 능력치",
-          "적응형 능력치",
-          "강인함 및 둔화 저항"
-        ],
-        "games": 1,
-        "share": 0.9
-      }
-    ]
-  },
-  "needs_explaining": {
-    "keystone": [
-      "lol.ps 빌드 2개의 핵심 룬이 같아(정복자) 승률로 고를 여지가 없음. 그대로 둠"
-    ],
-    "spells": [
-      "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
-    ],
-    "starter": [
-      "픽률 쪽 시작은 도란의 방패 + 체력 물약(승률 50.11%, 9,342판), 승률 쪽은 도란의 검 + 체력 물약(승률 52.01%, 1,769판)임. lol.ps는 시작 아이템도 슬롯별로 고를 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
-    ],
-    "boots": [
-      "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 0.33%p가 lol.ps 표본에서도 구분되지 않음(p=0.8748) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
-      "픽률 쪽 신발은 광전사의 군화, 승률 쪽은 신속의 장화임. 띄우는 것은 광전사의 군화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님"
-    ],
-    "core": [
-      "픽률 1위는 유령 무희(45.6%, 승률 53.8%, 4,777판)인데 승률 1위는 요우무의 유령검(24.77%, 승률 55.14%, 2,595판)임. 승률 쪽을 띄움",
-      "두 승률 차이 1.34%p는 구분되지 않음(p=0.27)",
-      "픽률 1위는 필멸자의 운명(24.36%, 승률 55.92%, 1,851판)인데 승률 1위는 망자의 갑옷(16.69%, 승률 58.83%, 1,268판)임. 승률 쪽을 띄움",
-      "두 승률 차이 2.91%p는 구분되지 않음(p=0.1068)",
-      "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 무한의 대검 / 스테락의 도전 / 유령 무희",
-      "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 망자의 갑옷 / 수호 천사 / 스테락의 도전"
-    ]
-  },
-  "notes_missing": [],
-  "warnings": {},
-  "tips_deferred_to_champion_threats": [
-    "Darius"
-  ],
-  "generated": "2026-11-28"
+   ]
+  }
+ },
+ "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
+ "rune_order_from": "클라이언트 추천 순서"
 }

@@ -1,902 +1,945 @@
 {
-  "champion_id": "Morgana",
-  "champion_name": "모르가나",
-  "role": "서폿",
-  "runes": {
-    "primary_tree": 8200,
-    "keystone": 8229,
-    "primary_picks": [
-      8226,
-      8210,
-      8237
-    ],
-    "secondary_tree": 8300,
-    "secondary_picks": [
-      8321,
-      8345
-    ],
-    "shards": [
-      "적응형 능력치",
-      "적응형 능력치",
-      "체력"
-    ]
-  },
-  "items": [
-    {
-      "id": 3865,
-      "note": "서폿 시작 아이템. 쓰다 보면 저절로 다음 단계로 바뀜"
-    },
-    {
-      "id": 3158,
-      "note": "스킬 쿨이 빨리 돌아옴"
-    },
-    {
-      "id": 4005,
-      "note": "상대를 묶거나 못 움직이게 만들면 그 상대가 4초 동안 받는 피해가 늘어남"
-    },
-    {
-      "id": 3116,
-      "note": "스킬 맞은 상대가 느려져서 못 도망감. 체력도 같이 올라감"
-    },
-    {
-      "id": 3157,
-      "note": "들어오는 상대 앞에서 2.5초 버팀"
-    }
+ "champion_id": "Morgana",
+ "champion_name": "모르가나",
+ "role": "서폿",
+ "runes": {
+  "primary_tree": 8300,
+  "keystone": 8351,
+  "primary_picks": [
+   8321,
+   8345,
+   8347
   ],
-  "enemy_tips": {
-    "Blitzcrank": "손 날아오기 전에 E(검은 방패)를 아군에게 걸어 두면 손이 안 먹힘",
-    "Nautilus": "Q 갈고리에 당겨짐. 벽 근처에 서 있지 말 것",
-    "Pyke": "체력 낮으면 R로 즉사당함. 체력 반 밑이면 뒤로 빠질 것"
-  },
-  "summoner_spells": [
-    4,
-    7
+  "secondary_tree": 8200,
+  "secondary_picks": [
+   8226,
+   8210
   ],
-  "patch": "16.23",
-  "patch_official": "26.23",
-  "bracket": "에메랄드+",
-  "region": "KR",
-  "sample": {
-    "display_source": "lol.ps",
-    "lolps_games": 11889,
-    "lolps_winrate": 48.68,
-    "lolps_build_games": 1946,
-    "ours_games": 104,
-    "ours_winrate": 43.27,
-    "ours_timeline_games": 104,
+  "shards": [
+   "적응형 능력치",
+   "적응형 능력치",
+   "체력 증가"
+  ],
+  "shard_ids": [
+   5008,
+   5008,
+   5001
+  ]
+ },
+ "items": [
+  {
+   "id": 3865,
+   "note": "서폿 시작 아이템. 쓰다 보면 저절로 다음 단계로 바뀜"
+  },
+  {
+   "id": 3158,
+   "note": "스킬 쿨이 빨리 돌아옴"
+  },
+  {
+   "id": 4005,
+   "note": "상대를 묶거나 못 움직이게 만들면 그 상대가 4초 동안 받는 피해가 늘어남"
+  },
+  {
+   "id": 3116,
+   "note": "스킬 맞은 상대가 느려져서 못 도망감. 체력도 같이 올라감"
+  },
+  {
+   "id": 3157,
+   "note": "들어오는 상대 앞에서 2.5초 버팀"
+  }
+ ],
+ "enemy_tips": {
+  "Blitzcrank": "손 날아오기 전에 E(검은 방패)를 아군에게 걸어 두면 손이 안 먹힘",
+  "Nautilus": "Q 갈고리에 당겨짐. 벽 근처에 서 있지 말 것",
+  "Pyke": "체력 낮으면 R로 즉사당함. 체력 반 밑이면 뒤로 빠질 것"
+ },
+ "summoner_spells": [
+  4,
+  7
+ ],
+ "patch": "16.23",
+ "patch_official": "26.23",
+ "bracket": "에메랄드+",
+ "region": "KR",
+ "sample": {
+  "display_source": "lol.ps",
+  "lolps_games": 11889,
+  "lolps_winrate": 48.68,
+  "lolps_build_games": 1946,
+  "ours_games": 104,
+  "ours_winrate": 43.27,
+  "ours_timeline_games": 104,
+  "role": "UTILITY",
+  "role_share_ours": {
+   "UTILITY": 104,
+   "JUNGLE": 11,
+   "MIDDLE": 8,
+   "TOP": 4
+  },
+  "role_share_lolps": [
+   {
     "role": "UTILITY",
-    "role_share_ours": {
-      "UTILITY": 104,
-      "JUNGLE": 11,
-      "MIDDLE": 8,
-      "TOP": 4
+    "role_ko": "서폿",
+    "share": 83.2
+   },
+   {
+    "role": "MIDDLE",
+    "role_ko": "미드",
+    "share": 8.03
+   },
+   {
+    "role": "JUNGLE",
+    "role_ko": "정글",
+    "share": 6.35
+   },
+   {
+    "role": "TOP",
+    "role_ko": "탑",
+    "share": 2.09
+   },
+   {
+    "role": "BOTTOM",
+    "role_ko": "원딜",
+    "share": 0.33
+   }
+  ],
+  "min_option_games": 20,
+  "enough": true,
+  "games": 11889,
+  "winrate": 48.68,
+  "timeline_games": 104,
+  "rune_page_games": 1946
+ },
+ "display_rule": {
+  "decided": "2026-11-28, 사용자",
+  "rule": "화면에 띄우는 값은 lol.ps 승률 1위로 고른다",
+  "why": "lol.ps 표본이 약 324만 경기(우리 4만)라 승률이 실제로 통하는 것을 가리킨다. 픽률은 사람들이 습관적으로 하는 것이다.",
+  "mechanism": "lol.ps buildTypeId 1 = 모든 슬롯 승률 내림차순(831/831 슬롯 실측). buildTypeId 0 = 픽률 내림차순(863/863). 그 1순위를 띄운다.",
+  "kept": "픽률 쪽·우리 자료·후보 분포는 다 남겼다. 띄우는 값만 바뀐다.",
+  "fallbacks": [
+   "소환사 주문: lol.ps에 조합별 승률 없음 → 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+   "시작 아이템: lol.ps 승률 없음 → 기존 설치본 (lol.ps 승률 없음, 우리 기록에도 기본형 없음) (세계 지도집)",
+   "신발: lol.ps에 신발별 승률 없음 → 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+   "4코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)",
+   "5코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)"
+  ]
+ },
+ "distribution": {
+  "keystone": {
+   "shown": "신비로운 유성",
+   "shown_from": "lol.ps buildTypeId 1 (승률 정렬)",
+   "winrate_leader": "신비로운 유성",
+   "pickrate_leader": "신비로운 유성",
+   "significance": {
+    "diff_pp": 1.52,
+    "z": 1.14,
+    "p_value": 0.2524,
+    "distinguishable": false
+   },
+   "needs_explaining": [
+    "lol.ps 빌드 2개의 핵심 룬이 같아(신비로운 유성) 승률로 고를 여지가 없음. 그대로 둠",
+    "띄우는 룬 승률이 49.49%로 50% 미만임"
+   ],
+   "lolps_options": [
+    {
+     "key": [
+      8200,
+      8229
+     ],
+     "name": "신비로운 유성",
+     "games": 1946,
+     "share": 19.75,
+     "winrate": 49.49,
+     "winrate_ci95": 2.22,
+     "rank_by": "winrate"
     },
-    "role_share_lolps": [
-      {
-        "role": "UTILITY",
-        "role_ko": "서폿",
-        "share": 83.2
-      },
-      {
-        "role": "MIDDLE",
-        "role_ko": "미드",
-        "share": 8.03
-      },
-      {
-        "role": "JUNGLE",
-        "role_ko": "정글",
-        "share": 6.35
-      },
-      {
-        "role": "TOP",
-        "role_ko": "탑",
-        "share": 2.09
-      },
-      {
-        "role": "BOTTOM",
-        "role_ko": "원딜",
-        "share": 0.33
-      }
+    {
+     "key": [
+      8200,
+      8229
+     ],
+     "name": "신비로운 유성",
+     "games": 5201,
+     "share": 52.78,
+     "winrate": 47.97,
+     "winrate_ci95": 1.36,
+     "rank_by": "pickrate"
+    }
+   ],
+   "ours_options": [
+    {
+     "key": [
+      8200,
+      8229
+     ],
+     "name": "신비로운 유성",
+     "games": 91,
+     "share": 87.5,
+     "winrate": 44.0,
+     "winrate_lower": 34.2,
+     "cleared": true
+    },
+    {
+     "key": [
+      8300,
+      8351
+     ],
+     "name": "빙결 강화",
+     "games": 10,
+     "share": 9.62,
+     "winrate": 40.0,
+     "winrate_lower": 16.8,
+     "cleared": false
+    },
+    {
+     "key": [
+      8100,
+      8128
+     ],
+     "name": "어둠의 수확",
+     "games": 2,
+     "share": 1.92,
+     "winrate": 0.0,
+     "winrate_lower": 0.0,
+     "cleared": false
+    },
+    {
+     "key": [
+      8200,
+      8214
+     ],
+     "name": "콩콩이 소환",
+     "games": 1,
+     "share": 0.96,
+     "winrate": 100.0,
+     "winrate_lower": 20.7,
+     "cleared": false
+    }
+   ]
+  },
+  "spells": {
+   "shown": "점멸 + 회복",
+   "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
+   "winrate_leader": null,
+   "pickrate_leader": "점멸 + 회복",
+   "needs_explaining": [
+    "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
+   ],
+   "ours_options": [
+    {
+     "key": [
+      4,
+      7
+     ],
+     "name": "점멸 + 회복",
+     "games": 48,
+     "winrate": 54.2
+    },
+    {
+     "key": [
+      4,
+      14
+     ],
+     "name": "점멸 + 점화",
+     "games": 40,
+     "winrate": 35.0
+    },
+    {
+     "key": [
+      3,
+      4
+     ],
+     "name": "탈진 + 점멸",
+     "games": 16,
+     "winrate": 31.2
+    }
+   ]
+  },
+  "starter": {
+   "shown": "세계 지도집",
+   "shown_from": "기존 설치본 (lol.ps 승률 없음, 우리 기록에도 기본형 없음)",
+   "winrate_leader": null,
+   "pickrate_leader": "체력 물약 + 체력 물약",
+   "significance": {
+    "diff_pp": 0.0,
+    "z": 0.0,
+    "p_value": 1.0,
+    "distinguishable": false
+   },
+   "needs_explaining": [
+    "lol.ps 시작 아이템 칸에 소모품만 있어(체력 물약 + 체력 물약) 고를 승률이 없음. 서포터 아이템은 lol.ps가 시작 칸에 안 넣는다",
+    "대신 쓴 것: 기존 설치본 (lol.ps 승률 없음, 우리 기록에도 기본형 없음) → 세계 지도집. 우리 구매 기록에도 기본형은 거의 안 잡힌다(게임 시작 때 주어져 participantId 0으로 찍힘)"
+   ],
+   "lolps_options": [
+    {
+     "name": "체력 물약 + 체력 물약",
+     "ids": [
+      2003,
+      2003
+     ],
+     "games": 11581,
+     "winrate": 48.68,
+     "rank_by": "winrate"
+    },
+    {
+     "name": "체력 물약 + 체력 물약",
+     "ids": [
+      2003,
+      2003
+     ],
+     "games": 11581,
+     "winrate": 48.68,
+     "rank_by": "pickrate"
+    }
+   ],
+   "ours_options": [
+    {
+     "id": 3871,
+     "name": "자자크의 세계가시",
+     "class": "support_quest",
+     "games": 6,
+     "pick_rate": 5.8,
+     "win_rate": 66.7,
+     "avg_order": 0.83
+    },
+    {
+     "id": 3869,
+     "name": "천상의 이의",
+     "class": "support_quest",
+     "games": 1,
+     "pick_rate": 1.0,
+     "win_rate": 100.0,
+     "avg_order": 2.0
+    }
+   ]
+  },
+  "boots": {
+   "shown": "명석함의 아이오니아 장화",
+   "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
+   "winrate_leader": null,
+   "pickrate_leader": "명석함의 아이오니아 장화",
+   "needs_explaining": [
+    "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+    "픽률 쪽 신발은 명석함의 아이오니아 장화, 승률 쪽은 신속의 장화임. 띄우는 것은 명석함의 아이오니아 장화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님"
+   ],
+   "ours_options": [
+    {
+     "id": 3158,
+     "name": "명석함의 아이오니아 장화",
+     "class": "boots",
+     "games": 76,
+     "pick_rate": 73.1,
+     "win_rate": 40.8,
+     "avg_order": 0.45
+    },
+    {
+     "id": 3009,
+     "name": "신속의 장화",
+     "class": "boots",
+     "games": 12,
+     "pick_rate": 11.5,
+     "win_rate": 66.7,
+     "avg_order": 0.25
+    },
+    {
+     "id": 3020,
+     "name": "마법사의 신발",
+     "class": "boots",
+     "games": 8,
+     "pick_rate": 7.7,
+     "win_rate": 50.0,
+     "avg_order": 0.75
+    }
+   ]
+  },
+  "core": [
+   {
+    "slot": 1,
+    "shown": "제국의 명령",
+    "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+    "winrate_leader": "제국의 명령",
+    "pickrate_leader": "리안드리의 고통",
+    "needs_explaining": [
+     "픽률 1위는 리안드리의 고통(29.54%, 승률 49.85%, 3,348판)인데 승률 1위는 제국의 명령(7.27%, 승률 50.97%, 824판)임. 승률 쪽을 띄움",
+     "두 승률 차이 1.12%p는 구분되지 않음(p=0.5646)"
     ],
-    "min_option_games": 20,
-    "enough": true,
-    "games": 11889,
-    "winrate": 48.68,
-    "timeline_games": 104,
-    "rune_page_games": 1946
-  },
-  "display_rule": {
-    "decided": "2026-11-28, 사용자",
-    "rule": "화면에 띄우는 값은 lol.ps 승률 1위로 고른다",
-    "why": "lol.ps 표본이 약 324만 경기(우리 4만)라 승률이 실제로 통하는 것을 가리킨다. 픽률은 사람들이 습관적으로 하는 것이다.",
-    "mechanism": "lol.ps buildTypeId 1 = 모든 슬롯 승률 내림차순(831/831 슬롯 실측). buildTypeId 0 = 픽률 내림차순(863/863). 그 1순위를 띄운다.",
-    "kept": "픽률 쪽·우리 자료·후보 분포는 다 남겼다. 띄우는 값만 바뀐다.",
-    "fallbacks": [
-      "소환사 주문: lol.ps에 조합별 승률 없음 → 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
-      "시작 아이템: lol.ps 승률 없음 → 기존 설치본 (lol.ps 승률 없음, 우리 기록에도 기본형 없음) (세계 지도집)",
-      "신발: lol.ps에 신발별 승률 없음 → 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
-      "4코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)",
-      "5코어: lol.ps 승률 수치 없음 → 화면에 안 띄움(목록만 저장)"
-    ]
-  },
-  "distribution": {
-    "keystone": {
-      "shown": "신비로운 유성",
-      "shown_from": "lol.ps buildTypeId 1 (승률 정렬)",
-      "winrate_leader": "신비로운 유성",
-      "pickrate_leader": "신비로운 유성",
-      "significance": {
-        "diff_pp": 1.52,
-        "z": 1.14,
-        "p_value": 0.2524,
-        "distinguishable": false
-      },
-      "needs_explaining": [
-        "lol.ps 빌드 2개의 핵심 룬이 같아(신비로운 유성) 승률로 고를 여지가 없음. 그대로 둠",
-        "띄우는 룬 승률이 49.49%로 50% 미만임"
-      ],
-      "lolps_options": [
-        {
-          "key": [
-            8200,
-            8229
-          ],
-          "name": "신비로운 유성",
-          "games": 1946,
-          "share": 19.75,
-          "winrate": 49.49,
-          "winrate_ci95": 2.22,
-          "rank_by": "winrate"
-        },
-        {
-          "key": [
-            8200,
-            8229
-          ],
-          "name": "신비로운 유성",
-          "games": 5201,
-          "share": 52.78,
-          "winrate": 47.97,
-          "winrate_ci95": 1.36,
-          "rank_by": "pickrate"
-        }
-      ],
-      "ours_options": [
-        {
-          "key": [
-            8200,
-            8229
-          ],
-          "name": "신비로운 유성",
-          "games": 91,
-          "share": 87.5,
-          "winrate": 44.0,
-          "winrate_lower": 34.2,
-          "cleared": true
-        },
-        {
-          "key": [
-            8300,
-            8351
-          ],
-          "name": "빙결 강화",
-          "games": 10,
-          "share": 9.62,
-          "winrate": 40.0,
-          "winrate_lower": 16.8,
-          "cleared": false
-        },
-        {
-          "key": [
-            8100,
-            8128
-          ],
-          "name": "어둠의 수확",
-          "games": 2,
-          "share": 1.92,
-          "winrate": 0.0,
-          "winrate_lower": 0.0,
-          "cleared": false
-        },
-        {
-          "key": [
-            8200,
-            8214
-          ],
-          "name": "콩콩이 소환",
-          "games": 1,
-          "share": 0.96,
-          "winrate": 100.0,
-          "winrate_lower": 20.7,
-          "cleared": false
-        }
-      ]
-    },
-    "spells": {
-      "shown": "점멸 + 회복",
-      "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
-      "winrate_leader": null,
-      "pickrate_leader": "점멸 + 회복",
-      "needs_explaining": [
-        "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
-      ],
-      "ours_options": [
-        {
-          "key": [
-            4,
-            7
-          ],
-          "name": "점멸 + 회복",
-          "games": 48,
-          "winrate": 54.2
-        },
-        {
-          "key": [
-            4,
-            14
-          ],
-          "name": "점멸 + 점화",
-          "games": 40,
-          "winrate": 35.0
-        },
-        {
-          "key": [
-            3,
-            4
-          ],
-          "name": "탈진 + 점멸",
-          "games": 16,
-          "winrate": 31.2
-        }
-      ]
-    },
-    "starter": {
-      "shown": "세계 지도집",
-      "shown_from": "기존 설치본 (lol.ps 승률 없음, 우리 기록에도 기본형 없음)",
-      "winrate_leader": null,
-      "pickrate_leader": "체력 물약 + 체력 물약",
-      "significance": {
-        "diff_pp": 0.0,
-        "z": 0.0,
-        "p_value": 1.0,
-        "distinguishable": false
-      },
-      "needs_explaining": [
-        "lol.ps 시작 아이템 칸에 소모품만 있어(체력 물약 + 체력 물약) 고를 승률이 없음. 서포터 아이템은 lol.ps가 시작 칸에 안 넣는다",
-        "대신 쓴 것: 기존 설치본 (lol.ps 승률 없음, 우리 기록에도 기본형 없음) → 세계 지도집. 우리 구매 기록에도 기본형은 거의 안 잡힌다(게임 시작 때 주어져 participantId 0으로 찍힘)"
-      ],
-      "lolps_options": [
-        {
-          "name": "체력 물약 + 체력 물약",
-          "ids": [
-            2003,
-            2003
-          ],
-          "games": 11581,
-          "winrate": 48.68,
-          "rank_by": "winrate"
-        },
-        {
-          "name": "체력 물약 + 체력 물약",
-          "ids": [
-            2003,
-            2003
-          ],
-          "games": 11581,
-          "winrate": 48.68,
-          "rank_by": "pickrate"
-        }
-      ],
-      "ours_options": [
-        {
-          "id": 3871,
-          "name": "자자크의 세계가시",
-          "class": "support_quest",
-          "games": 6,
-          "pick_rate": 5.8,
-          "win_rate": 66.7,
-          "avg_order": 0.83
-        },
-        {
-          "id": 3869,
-          "name": "천상의 이의",
-          "class": "support_quest",
-          "games": 1,
-          "pick_rate": 1.0,
-          "win_rate": 100.0,
-          "avg_order": 2.0
-        }
-      ]
-    },
-    "boots": {
-      "shown": "명석함의 아이오니아 장화",
-      "shown_from": "lol.ps buildTypeId 0 (슬롯 자체 승률 없음)",
-      "winrate_leader": null,
-      "pickrate_leader": "명석함의 아이오니아 장화",
-      "needs_explaining": [
-        "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
-        "픽률 쪽 신발은 명석함의 아이오니아 장화, 승률 쪽은 신속의 장화임. 띄우는 것은 명석함의 아이오니아 장화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님"
-      ],
-      "ours_options": [
-        {
-          "id": 3158,
-          "name": "명석함의 아이오니아 장화",
-          "class": "boots",
-          "games": 76,
-          "pick_rate": 73.1,
-          "win_rate": 40.8,
-          "avg_order": 0.45
-        },
-        {
-          "id": 3009,
-          "name": "신속의 장화",
-          "class": "boots",
-          "games": 12,
-          "pick_rate": 11.5,
-          "win_rate": 66.7,
-          "avg_order": 0.25
-        },
-        {
-          "id": 3020,
-          "name": "마법사의 신발",
-          "class": "boots",
-          "games": 8,
-          "pick_rate": 7.7,
-          "win_rate": 50.0,
-          "avg_order": 0.75
-        }
-      ]
-    },
-    "core": [
-      {
-        "slot": 1,
-        "shown": "제국의 명령",
-        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
-        "winrate_leader": "제국의 명령",
-        "pickrate_leader": "리안드리의 고통",
-        "needs_explaining": [
-          "픽률 1위는 리안드리의 고통(29.54%, 승률 49.85%, 3,348판)인데 승률 1위는 제국의 명령(7.27%, 승률 50.97%, 824판)임. 승률 쪽을 띄움",
-          "두 승률 차이 1.12%p는 구분되지 않음(p=0.5646)"
-        ],
-        "lolps_options": [
-          {
-            "key": 4005,
-            "name": "제국의 명령",
-            "winrate": 50.97,
-            "share": 7.27,
-            "games": 824,
-            "winrate_ci95": 3.41,
-            "rank": 1,
-            "flags": []
-          },
-          {
-            "key": 3116,
-            "name": "라일라이의 수정홀",
-            "winrate": 50.47,
-            "share": 21.4,
-            "games": 2425,
-            "winrate_ci95": 1.99,
-            "rank": 2,
-            "flags": []
-          },
-          {
-            "key": 6653,
-            "name": "리안드리의 고통",
-            "winrate": 49.85,
-            "share": 29.54,
-            "games": 3348,
-            "winrate_ci95": 1.69,
-            "rank": 3,
-            "flags": []
-          }
-        ],
-        "warning": null,
-        "warning_detail": null
-      },
-      {
-        "slot": 2,
-        "shown": "라일라이의 수정홀",
-        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
-        "winrate_leader": "제국의 명령",
-        "pickrate_leader": "존야의 모래시계",
-        "needs_explaining": [
-          "픽률 1위는 존야의 모래시계(44.77%, 승률 52.93%, 3,276판)인데 승률 1위는 제국의 명령(5.1%, 승률 56.84%, 373판)임. 승률 쪽을 띄움",
-          "두 승률 차이 3.91%p는 구분되지 않음(p=0.1515)",
-          "제국의 명령: 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
-          "승률 1위 제국의 명령는 앞 슬롯에서 이미 뽑혀, 이 슬롯은 승률 2순위 라일라이의 수정홀(승률 55.03%, 1,579판)를 띄움"
-        ],
-        "lolps_options": [
-          {
-            "key": 4005,
-            "name": "제국의 명령",
-            "winrate": 56.84,
-            "share": 5.1,
-            "games": 373,
-            "winrate_ci95": 5.03,
-            "rank": 1,
-            "flags": [
-              "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
-            ],
-            "warning": "픽률 5.1%인데 승률 56.84%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
-            "warning_detail": {
-              "kind": "unexplained",
-              "text": "픽률 5.1%인데 승률 56.84%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
-              "why": "깃발은 수치(픽률 낮음 + 승률 높음)만 보고 달린 것이다. 원인은 특정 상대·특정 구도·이미 이기던 판 등 여러 가지일 수 있고, 이 자료로는 가려낼 수 없다. 추측을 적지 않았다.",
-              "source": null,
-              "source_quote": null,
-              "source_url": null,
-              "flags": [
-                "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
-              ],
-              "numbers": {
-                "item": "제국의 명령",
-                "pick_rate": 5.1,
-                "win_rate": 56.84,
-                "games": 373,
-                "win_rate_ci95": 5.03,
-                "champion_win_rate": 48.68
-              },
-              "item_description": "주문력 60 스킬 가속 15 기본 마나 재생 150% 통제 이동 불가 효과를 지닌 스킬의 스킬 가속이 20 증가합니다. 명령 적 챔피언에게 이동 불가 효과를 적용하면 4초 동안 해당 챔피언에게 7% 취약 표식을 남깁니다."
-            }
-          },
-          {
-            "key": 3116,
-            "name": "라일라이의 수정홀",
-            "winrate": 55.03,
-            "share": 21.58,
-            "games": 1579,
-            "winrate_ci95": 2.45,
-            "rank": 2,
-            "flags": []
-          },
-          {
-            "key": 3157,
-            "name": "존야의 모래시계",
-            "winrate": 52.93,
-            "share": 44.77,
-            "games": 3276,
-            "winrate_ci95": 1.71,
-            "rank": 3,
-            "flags": []
-          }
-        ],
-        "warning": null,
-        "warning_detail": null
-      },
-      {
-        "slot": 3,
-        "shown": "존야의 모래시계",
-        "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
-        "winrate_leader": "제국의 명령",
-        "pickrate_leader": "라일라이의 수정홀",
-        "needs_explaining": [
-          "픽률 1위는 라일라이의 수정홀(25.1%, 승률 53.74%, 521판)인데 승률 1위는 제국의 명령(6.79%, 승률 63.83%, 141판)임. 승률 쪽을 띄움",
-          "제국의 명령: 표본 300판 미만 / 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
-          "승률 1위 제국의 명령는 앞 슬롯에서 이미 뽑혀, 이 슬롯은 승률 2순위 존야의 모래시계(승률 59.03%, 310판)를 띄움"
-        ],
-        "lolps_options": [
-          {
-            "key": 4005,
-            "name": "제국의 명령",
-            "winrate": 63.83,
-            "share": 6.79,
-            "games": 141,
-            "winrate_ci95": 7.93,
-            "rank": 1,
-            "flags": [
-              "표본 300판 미만",
-              "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
-            ],
-            "warning": "픽률 6.79%인데 승률 63.83%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음 (lol.ps 표본 141판뿐이라 승률이 흔들릴 수 있음)",
-            "warning_detail": {
-              "kind": "unexplained",
-              "text": "픽률 6.79%인데 승률 63.83%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음 (lol.ps 표본 141판뿐이라 승률이 흔들릴 수 있음)",
-              "why": "깃발은 수치(픽률 낮음 + 승률 높음)만 보고 달린 것이다. 원인은 특정 상대·특정 구도·이미 이기던 판 등 여러 가지일 수 있고, 이 자료로는 가려낼 수 없다. 추측을 적지 않았다.",
-              "source": null,
-              "source_quote": null,
-              "source_url": null,
-              "flags": [
-                "표본 300판 미만",
-                "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
-              ],
-              "numbers": {
-                "item": "제국의 명령",
-                "pick_rate": 6.79,
-                "win_rate": 63.83,
-                "games": 141,
-                "win_rate_ci95": 7.93,
-                "champion_win_rate": 48.68
-              },
-              "item_description": "주문력 60 스킬 가속 15 기본 마나 재생 150% 통제 이동 불가 효과를 지닌 스킬의 스킬 가속이 20 증가합니다. 명령 적 챔피언에게 이동 불가 효과를 적용하면 4초 동안 해당 챔피언에게 7% 취약 표식을 남깁니다."
-            }
-          },
-          {
-            "key": 3157,
-            "name": "존야의 모래시계",
-            "winrate": 59.03,
-            "share": 14.93,
-            "games": 310,
-            "winrate_ci95": 5.47,
-            "rank": 2,
-            "flags": []
-          },
-          {
-            "key": 6653,
-            "name": "리안드리의 고통",
-            "winrate": 58.49,
-            "share": 7.66,
-            "games": 159,
-            "winrate_ci95": 7.66,
-            "rank": 3,
-            "flags": [
-              "표본 300판 미만",
-              "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
-            ],
-            "warning": "픽률 7.66%인데 승률 58.49%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음 (lol.ps 표본 159판뿐이라 승률이 흔들릴 수 있음)",
-            "warning_detail": {
-              "kind": "unexplained",
-              "text": "픽률 7.66%인데 승률 58.49%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음 (lol.ps 표본 159판뿐이라 승률이 흔들릴 수 있음)",
-              "why": "깃발은 수치(픽률 낮음 + 승률 높음)만 보고 달린 것이다. 원인은 특정 상대·특정 구도·이미 이기던 판 등 여러 가지일 수 있고, 이 자료로는 가려낼 수 없다. 추측을 적지 않았다.",
-              "source": null,
-              "source_quote": null,
-              "source_url": null,
-              "flags": [
-                "표본 300판 미만",
-                "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
-              ],
-              "numbers": {
-                "item": "리안드리의 고통",
-                "pick_rate": 7.66,
-                "win_rate": 58.49,
-                "games": 159,
-                "win_rate_ci95": 7.66,
-                "champion_win_rate": 48.68
-              },
-              "item_description": "주문력 60 체력 300 고통 스킬 공격이 적을 불태워 3초 동안 매초 최대 체력의 2%에 해당하는 마법 피해 를 입힙니다. 고난 적 챔피언과 전투 중 매초 2%의 추가 피해를 입힙니다. (최대 6%)"
-            }
-          }
-        ],
-        "warning": null,
-        "warning_detail": null
-      },
-      {
-        "slot": 4,
-        "shown": null,
-        "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
-        "winrate_leader": null,
-        "pickrate_leader": null,
-        "needs_explaining": [
-          "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 라일라이의 수정홀 / 제국의 명령 / 모렐로노미콘"
-        ],
-        "lolps_options": [
-          {
-            "key": 3116,
-            "name": "라일라이의 수정홀",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 1,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          },
-          {
-            "key": 4005,
-            "name": "제국의 명령",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 2,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          },
-          {
-            "key": 3165,
-            "name": "모렐로노미콘",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 3,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          }
-        ]
-      },
-      {
-        "slot": 5,
-        "shown": null,
-        "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
-        "winrate_leader": null,
-        "pickrate_leader": null,
-        "needs_explaining": [
-          "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 제국의 명령 / 리안드리의 고통 / 라바돈의 죽음모자"
-        ],
-        "lolps_options": [
-          {
-            "key": 4005,
-            "name": "제국의 명령",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 1,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          },
-          {
-            "key": 6653,
-            "name": "리안드리의 고통",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 2,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          },
-          {
-            "key": 3089,
-            "name": "라바돈의 죽음모자",
-            "winrate": null,
-            "share": null,
-            "games": null,
-            "rank": 3,
-            "flags": [
-              "lol.ps 수치 없음"
-            ]
-          }
-        ]
-      }
+    "lolps_options": [
+     {
+      "key": 4005,
+      "name": "제국의 명령",
+      "winrate": 50.97,
+      "share": 7.27,
+      "games": 824,
+      "winrate_ci95": 3.41,
+      "rank": 1,
+      "flags": []
+     },
+     {
+      "key": 3116,
+      "name": "라일라이의 수정홀",
+      "winrate": 50.47,
+      "share": 21.4,
+      "games": 2425,
+      "winrate_ci95": 1.99,
+      "rank": 2,
+      "flags": []
+     },
+     {
+      "key": 6653,
+      "name": "리안드리의 고통",
+      "winrate": 49.85,
+      "share": 29.54,
+      "games": 3348,
+      "winrate_ci95": 1.69,
+      "rank": 3,
+      "flags": []
+     }
     ],
-    "legendary_ours": [
-      {
-        "id": 3157,
-        "name": "존야의 모래시계",
-        "class": "legendary",
-        "games": 51,
-        "pick_rate": 49.0,
-        "win_rate": 52.9,
-        "avg_order": 1.69
-      },
-      {
-        "id": 6653,
-        "name": "리안드리의 고통",
-        "class": "legendary",
-        "games": 38,
-        "pick_rate": 36.5,
-        "win_rate": 42.1,
-        "avg_order": 0.74
-      },
-      {
-        "id": 3116,
-        "name": "라일라이의 수정홀",
-        "class": "legendary",
-        "games": 38,
-        "pick_rate": 36.5,
-        "win_rate": 50.0,
-        "avg_order": 1.21
-      },
-      {
-        "id": 4005,
-        "name": "제국의 명령",
-        "class": "legendary",
-        "games": 11,
-        "pick_rate": 10.6,
-        "win_rate": 63.6,
-        "avg_order": 1.09
-      },
-      {
-        "id": 2503,
-        "name": "어둠불꽃 횃불",
-        "class": "legendary",
-        "games": 10,
-        "pick_rate": 9.6,
-        "win_rate": 40.0,
-        "avg_order": 0.7
-      },
-      {
-        "id": 2065,
-        "name": "슈렐리아의 군가",
-        "class": "legendary",
-        "games": 7,
-        "pick_rate": 6.7,
-        "win_rate": 28.6,
-        "avg_order": 1.0
-      },
-      {
-        "id": 3165,
-        "name": "모렐로노미콘",
-        "class": "legendary",
-        "games": 6,
-        "pick_rate": 5.8,
-        "win_rate": 50.0,
-        "avg_order": 3.17
-      },
-      {
-        "id": 3190,
-        "name": "강철의 솔라리 펜던트",
-        "class": "legendary",
-        "games": 2,
-        "pick_rate": 1.9,
-        "win_rate": 50.0,
-        "avg_order": 1.5
+    "warning": null,
+    "warning_detail": null
+   },
+   {
+    "slot": 2,
+    "shown": "라일라이의 수정홀",
+    "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+    "winrate_leader": "제국의 명령",
+    "pickrate_leader": "존야의 모래시계",
+    "needs_explaining": [
+     "픽률 1위는 존야의 모래시계(44.77%, 승률 52.93%, 3,276판)인데 승률 1위는 제국의 명령(5.1%, 승률 56.84%, 373판)임. 승률 쪽을 띄움",
+     "두 승률 차이 3.91%p는 구분되지 않음(p=0.1515)",
+     "제국의 명령: 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
+     "승률 1위 제국의 명령는 앞 슬롯에서 이미 뽑혀, 이 슬롯은 승률 2순위 라일라이의 수정홀(승률 55.03%, 1,579판)를 띄움"
+    ],
+    "lolps_options": [
+     {
+      "key": 4005,
+      "name": "제국의 명령",
+      "winrate": 56.84,
+      "share": 5.1,
+      "games": 373,
+      "winrate_ci95": 5.03,
+      "rank": 1,
+      "flags": [
+       "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+      ],
+      "warning": "픽률 5.1%인데 승률 56.84%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
+      "warning_detail": {
+       "kind": "unexplained",
+       "text": "픽률 5.1%인데 승률 56.84%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음",
+       "why": "깃발은 수치(픽률 낮음 + 승률 높음)만 보고 달린 것이다. 원인은 특정 상대·특정 구도·이미 이기던 판 등 여러 가지일 수 있고, 이 자료로는 가려낼 수 없다. 추측을 적지 않았다.",
+       "source": null,
+       "source_quote": null,
+       "source_url": null,
+       "flags": [
+        "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+       ],
+       "numbers": {
+        "item": "제국의 명령",
+        "pick_rate": 5.1,
+        "win_rate": 56.84,
+        "games": 373,
+        "win_rate_ci95": 5.03,
+        "champion_win_rate": 48.68
+       },
+       "item_description": "주문력 60 스킬 가속 15 기본 마나 재생 150% 통제 이동 불가 효과를 지닌 스킬의 스킬 가속이 20 증가합니다. 명령 적 챔피언에게 이동 불가 효과를 적용하면 4초 동안 해당 챔피언에게 7% 취약 표식을 남깁니다."
       }
+     },
+     {
+      "key": 3116,
+      "name": "라일라이의 수정홀",
+      "winrate": 55.03,
+      "share": 21.58,
+      "games": 1579,
+      "winrate_ci95": 2.45,
+      "rank": 2,
+      "flags": []
+     },
+     {
+      "key": 3157,
+      "name": "존야의 모래시계",
+      "winrate": 52.93,
+      "share": 44.77,
+      "games": 3276,
+      "winrate_ci95": 1.71,
+      "rank": 3,
+      "flags": []
+     }
+    ],
+    "warning": null,
+    "warning_detail": null
+   },
+   {
+    "slot": 3,
+    "shown": "존야의 모래시계",
+    "shown_from": "lol.ps buildTypeId 1 (승률 정렬) 1순위",
+    "winrate_leader": "제국의 명령",
+    "pickrate_leader": "라일라이의 수정홀",
+    "needs_explaining": [
+     "픽률 1위는 라일라이의 수정홀(25.1%, 승률 53.74%, 521판)인데 승률 1위는 제국의 명령(6.79%, 승률 63.83%, 141판)임. 승률 쪽을 띄움",
+     "제국의 명령: 표본 300판 미만 / 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
+     "승률 1위 제국의 명령는 앞 슬롯에서 이미 뽑혀, 이 슬롯은 승률 2순위 존야의 모래시계(승률 59.03%, 310판)를 띄움"
+    ],
+    "lolps_options": [
+     {
+      "key": 4005,
+      "name": "제국의 명령",
+      "winrate": 63.83,
+      "share": 6.79,
+      "games": 141,
+      "winrate_ci95": 7.93,
+      "rank": 1,
+      "flags": [
+       "표본 300판 미만",
+       "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+      ],
+      "warning": "픽률 6.79%인데 승률 63.83%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음 (lol.ps 표본 141판뿐이라 승률이 흔들릴 수 있음)",
+      "warning_detail": {
+       "kind": "unexplained",
+       "text": "픽률 6.79%인데 승률 63.83%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음 (lol.ps 표본 141판뿐이라 승률이 흔들릴 수 있음)",
+       "why": "깃발은 수치(픽률 낮음 + 승률 높음)만 보고 달린 것이다. 원인은 특정 상대·특정 구도·이미 이기던 판 등 여러 가지일 수 있고, 이 자료로는 가려낼 수 없다. 추측을 적지 않았다.",
+       "source": null,
+       "source_quote": null,
+       "source_url": null,
+       "flags": [
+        "표본 300판 미만",
+        "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+       ],
+       "numbers": {
+        "item": "제국의 명령",
+        "pick_rate": 6.79,
+        "win_rate": 63.83,
+        "games": 141,
+        "win_rate_ci95": 7.93,
+        "champion_win_rate": 48.68
+       },
+       "item_description": "주문력 60 스킬 가속 15 기본 마나 재생 150% 통제 이동 불가 효과를 지닌 스킬의 스킬 가속이 20 증가합니다. 명령 적 챔피언에게 이동 불가 효과를 적용하면 4초 동안 해당 챔피언에게 7% 취약 표식을 남깁니다."
+      }
+     },
+     {
+      "key": 3157,
+      "name": "존야의 모래시계",
+      "winrate": 59.03,
+      "share": 14.93,
+      "games": 310,
+      "winrate_ci95": 5.47,
+      "rank": 2,
+      "flags": []
+     },
+     {
+      "key": 6653,
+      "name": "리안드리의 고통",
+      "winrate": 58.49,
+      "share": 7.66,
+      "games": 159,
+      "winrate_ci95": 7.66,
+      "rank": 3,
+      "flags": [
+       "표본 300판 미만",
+       "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+      ],
+      "warning": "픽률 7.66%인데 승률 58.49%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음 (lol.ps 표본 159판뿐이라 승률이 흔들릴 수 있음)",
+      "warning_detail": {
+       "kind": "unexplained",
+       "text": "픽률 7.66%인데 승률 58.49%. 드물게 가는 선택이라 상황을 타는 아이템으로 보이는데, 어떤 상황인지는 이 자료로 알 수 없음 (lol.ps 표본 159판뿐이라 승률이 흔들릴 수 있음)",
+       "why": "깃발은 수치(픽률 낮음 + 승률 높음)만 보고 달린 것이다. 원인은 특정 상대·특정 구도·이미 이기던 판 등 여러 가지일 수 있고, 이 자료로는 가려낼 수 없다. 추측을 적지 않았다.",
+       "source": null,
+       "source_quote": null,
+       "source_url": null,
+       "flags": [
+        "표본 300판 미만",
+        "챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음"
+       ],
+       "numbers": {
+        "item": "리안드리의 고통",
+        "pick_rate": 7.66,
+        "win_rate": 58.49,
+        "games": 159,
+        "win_rate_ci95": 7.66,
+        "champion_win_rate": 48.68
+       },
+       "item_description": "주문력 60 체력 300 고통 스킬 공격이 적을 불태워 3초 동안 매초 최대 체력의 2%에 해당하는 마법 피해 를 입힙니다. 고난 적 챔피언과 전투 중 매초 2%의 추가 피해를 입힙니다. (최대 6%)"
+      }
+     }
+    ],
+    "warning": null,
+    "warning_detail": null
+   },
+   {
+    "slot": 4,
+    "shown": null,
+    "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
+    "winrate_leader": null,
+    "pickrate_leader": null,
+    "needs_explaining": [
+     "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 라일라이의 수정홀 / 제국의 명령 / 모렐로노미콘"
+    ],
+    "lolps_options": [
+     {
+      "key": 3116,
+      "name": "라일라이의 수정홀",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 1,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     },
+     {
+      "key": 4005,
+      "name": "제국의 명령",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 2,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     },
+     {
+      "key": 3165,
+      "name": "모렐로노미콘",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 3,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     }
     ]
-  },
-  "rune_page_alternatives": {
-    "patch": "16.23",
+   },
+   {
+    "slot": 5,
+    "shown": null,
+    "shown_from": "화면에 안 띄움 — lol.ps가 이 슬롯에 승률 수치를 안 준다",
+    "winrate_leader": null,
+    "pickrate_leader": null,
+    "needs_explaining": [
+     "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 제국의 명령 / 리안드리의 고통 / 라바돈의 죽음모자"
+    ],
+    "lolps_options": [
+     {
+      "key": 4005,
+      "name": "제국의 명령",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 1,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     },
+     {
+      "key": 6653,
+      "name": "리안드리의 고통",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 2,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     },
+     {
+      "key": 3089,
+      "name": "라바돈의 죽음모자",
+      "winrate": null,
+      "share": null,
+      "games": null,
+      "rank": 3,
+      "flags": [
+       "lol.ps 수치 없음"
+      ]
+     }
+    ]
+   }
+  ],
+  "legendary_ours": [
+   {
+    "id": 3157,
+    "name": "존야의 모래시계",
+    "class": "legendary",
+    "games": 51,
+    "pick_rate": 49.0,
+    "win_rate": 52.9,
+    "avg_order": 1.69
+   },
+   {
+    "id": 6653,
+    "name": "리안드리의 고통",
+    "class": "legendary",
+    "games": 38,
+    "pick_rate": 36.5,
+    "win_rate": 42.1,
+    "avg_order": 0.74
+   },
+   {
+    "id": 3116,
+    "name": "라일라이의 수정홀",
+    "class": "legendary",
+    "games": 38,
+    "pick_rate": 36.5,
+    "win_rate": 50.0,
+    "avg_order": 1.21
+   },
+   {
+    "id": 4005,
+    "name": "제국의 명령",
+    "class": "legendary",
+    "games": 11,
+    "pick_rate": 10.6,
+    "win_rate": 63.6,
+    "avg_order": 1.09
+   },
+   {
+    "id": 2503,
+    "name": "어둠불꽃 횃불",
+    "class": "legendary",
+    "games": 10,
+    "pick_rate": 9.6,
+    "win_rate": 40.0,
+    "avg_order": 0.7
+   },
+   {
+    "id": 2065,
+    "name": "슈렐리아의 군가",
+    "class": "legendary",
+    "games": 7,
+    "pick_rate": 6.7,
+    "win_rate": 28.6,
+    "avg_order": 1.0
+   },
+   {
+    "id": 3165,
+    "name": "모렐로노미콘",
+    "class": "legendary",
+    "games": 6,
+    "pick_rate": 5.8,
+    "win_rate": 50.0,
+    "avg_order": 3.17
+   },
+   {
+    "id": 3190,
+    "name": "강철의 솔라리 펜던트",
+    "class": "legendary",
+    "games": 2,
+    "pick_rate": 1.9,
+    "win_rate": 50.0,
+    "avg_order": 1.5
+   }
+  ]
+ },
+ "rune_page_alternatives": {
+  "patch": "16.23",
+  "primary_picks": [
+   {
+    "key": [
+     8226,
+     8210,
+     8237
+    ],
+    "names": [
+     "마나순환 팔찌",
+     "깨달음",
+     "주문 작열"
+    ],
+    "games": 85,
+    "share": 93.4
+   },
+   {
+    "key": [
+     8275,
+     8210,
+     8237
+    ],
+    "names": [
+     "빛의 망토",
+     "깨달음",
+     "주문 작열"
+    ],
+    "games": 2,
+    "share": 2.2
+   },
+   {
+    "key": [
+     8226,
+     8210,
+     8236
+    ],
+    "names": [
+     "마나순환 팔찌",
+     "깨달음",
+     "폭풍의 결집"
+    ],
+    "games": 1,
+    "share": 1.1
+   },
+   {
+    "key": [
+     8226,
+     8234,
+     8237
+    ],
+    "names": [
+     "마나순환 팔찌",
+     "기민함",
+     "주문 작열"
+    ],
+    "games": 1,
+    "share": 1.1
+   }
+  ],
+  "secondary": [
+   {
+    "tree": "지배",
+    "names": [
+     "비열한 한 방",
+     "궁극의 사냥꾼"
+    ],
+    "games": 27,
+    "share": 29.7
+   },
+   {
+    "tree": "영감",
+    "names": [
+     "비스킷 배달",
+     "환급"
+    ],
+    "games": 19,
+    "share": 20.9
+   },
+   {
+    "tree": "지배",
+    "names": [
+     "궁극의 사냥꾼",
+     "비열한 한 방"
+    ],
+    "games": 16,
+    "share": 17.6
+   },
+   {
+    "tree": "영감",
+    "names": [
+     "환급",
+     "우주적 통찰력"
+    ],
+    "games": 5,
+    "share": 5.5
+   }
+  ],
+  "shards": [
+   {
+    "names": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "games": 71,
+    "share": 78.0
+   },
+   {
+    "names": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력"
+    ],
+    "games": 12,
+    "share": 13.2
+   },
+   {
+    "names": [
+     "스킬 가속",
+     "적응형 능력치",
+     "체력"
+    ],
+    "games": 3,
+    "share": 3.3
+   },
+   {
+    "names": [
+     "스킬 가속",
+     "이동 속도",
+     "체력"
+    ],
+    "games": 2,
+    "share": 2.2
+   }
+  ]
+ },
+ "needs_explaining": {
+  "keystone": [
+   "lol.ps 빌드 2개의 핵심 룬이 같아(신비로운 유성) 승률로 고를 여지가 없음. 그대로 둠",
+   "띄우는 룬 승률이 49.49%로 50% 미만임"
+  ],
+  "spells": [
+   "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
+  ],
+  "starter": [
+   "lol.ps 시작 아이템 칸에 소모품만 있어(체력 물약 + 체력 물약) 고를 승률이 없음. 서포터 아이템은 lol.ps가 시작 칸에 안 넣는다",
+   "대신 쓴 것: 기존 설치본 (lol.ps 승률 없음, 우리 기록에도 기본형 없음) → 세계 지도집. 우리 구매 기록에도 기본형은 거의 안 잡힌다(게임 시작 때 주어져 participantId 0으로 찍힘)"
+  ],
+  "boots": [
+   "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
+   "픽률 쪽 신발은 명석함의 아이오니아 장화, 승률 쪽은 신속의 장화임. 띄우는 것은 명석함의 아이오니아 장화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님"
+  ],
+  "core": [
+   "픽률 1위는 리안드리의 고통(29.54%, 승률 49.85%, 3,348판)인데 승률 1위는 제국의 명령(7.27%, 승률 50.97%, 824판)임. 승률 쪽을 띄움",
+   "두 승률 차이 1.12%p는 구분되지 않음(p=0.5646)",
+   "픽률 1위는 존야의 모래시계(44.77%, 승률 52.93%, 3,276판)인데 승률 1위는 제국의 명령(5.1%, 승률 56.84%, 373판)임. 승률 쪽을 띄움",
+   "두 승률 차이 3.91%p는 구분되지 않음(p=0.1515)",
+   "제국의 명령: 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
+   "승률 1위 제국의 명령는 앞 슬롯에서 이미 뽑혀, 이 슬롯은 승률 2순위 라일라이의 수정홀(승률 55.03%, 1,579판)를 띄움",
+   "픽률 1위는 라일라이의 수정홀(25.1%, 승률 53.74%, 521판)인데 승률 1위는 제국의 명령(6.79%, 승률 63.83%, 141판)임. 승률 쪽을 띄움",
+   "제국의 명령: 표본 300판 미만 / 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
+   "승률 1위 제국의 명령는 앞 슬롯에서 이미 뽑혀, 이 슬롯은 승률 2순위 존야의 모래시계(승률 59.03%, 310판)를 띄움",
+   "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 라일라이의 수정홀 / 제국의 명령 / 모렐로노미콘",
+   "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 제국의 명령 / 리안드리의 고통 / 라바돈의 죽음모자"
+  ]
+ },
+ "notes_missing": [],
+ "warnings": {},
+ "tips_deferred_to_champion_threats": [
+  "Leona",
+  "Thresh"
+ ],
+ "generated": "2026-11-28",
+ "spells": [
+  4,
+  14
+ ],
+ "runes_by_position": {
+  "서폿": {
+   "runes": {
+    "primary_tree": 8300,
+    "keystone": 8351,
     "primary_picks": [
-      {
-        "key": [
-          8226,
-          8210,
-          8237
-        ],
-        "names": [
-          "마나순환 팔찌",
-          "깨달음",
-          "주문 작열"
-        ],
-        "games": 85,
-        "share": 93.4
-      },
-      {
-        "key": [
-          8275,
-          8210,
-          8237
-        ],
-        "names": [
-          "빛의 망토",
-          "깨달음",
-          "주문 작열"
-        ],
-        "games": 2,
-        "share": 2.2
-      },
-      {
-        "key": [
-          8226,
-          8210,
-          8236
-        ],
-        "names": [
-          "마나순환 팔찌",
-          "깨달음",
-          "폭풍의 결집"
-        ],
-        "games": 1,
-        "share": 1.1
-      },
-      {
-        "key": [
-          8226,
-          8234,
-          8237
-        ],
-        "names": [
-          "마나순환 팔찌",
-          "기민함",
-          "주문 작열"
-        ],
-        "games": 1,
-        "share": 1.1
-      }
+     8321,
+     8345,
+     8347
     ],
-    "secondary": [
-      {
-        "tree": "지배",
-        "names": [
-          "비열한 한 방",
-          "궁극의 사냥꾼"
-        ],
-        "games": 27,
-        "share": 29.7
-      },
-      {
-        "tree": "영감",
-        "names": [
-          "비스킷 배달",
-          "환급"
-        ],
-        "games": 19,
-        "share": 20.9
-      },
-      {
-        "tree": "지배",
-        "names": [
-          "궁극의 사냥꾼",
-          "비열한 한 방"
-        ],
-        "games": 16,
-        "share": 17.6
-      },
-      {
-        "tree": "영감",
-        "names": [
-          "환급",
-          "우주적 통찰력"
-        ],
-        "games": 5,
-        "share": 5.5
-      }
+    "secondary_tree": 8200,
+    "secondary_picks": [
+     8226,
+     8210
     ],
     "shards": [
-      {
-        "names": [
-          "적응형 능력치",
-          "적응형 능력치",
-          "체력 증가"
-        ],
-        "games": 71,
-        "share": 78.0
-      },
-      {
-        "names": [
-          "적응형 능력치",
-          "적응형 능력치",
-          "체력"
-        ],
-        "games": 12,
-        "share": 13.2
-      },
-      {
-        "names": [
-          "스킬 가속",
-          "적응형 능력치",
-          "체력"
-        ],
-        "games": 3,
-        "share": 3.3
-      },
-      {
-        "names": [
-          "스킬 가속",
-          "이동 속도",
-          "체력"
-        ],
-        "games": 2,
-        "share": 2.2
-      }
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5008,
+     5008,
+     5001
     ]
-  },
-  "needs_explaining": {
-    "keystone": [
-      "lol.ps 빌드 2개의 핵심 룬이 같아(신비로운 유성) 승률로 고를 여지가 없음. 그대로 둠",
-      "띄우는 룬 승률이 49.49%로 50% 미만임"
-    ],
-    "spells": [
-      "lol.ps는 주문 조합별 승률을 안 준다. 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠"
-    ],
-    "starter": [
-      "lol.ps 시작 아이템 칸에 소모품만 있어(체력 물약 + 체력 물약) 고를 승률이 없음. 서포터 아이템은 lol.ps가 시작 칸에 안 넣는다",
-      "대신 쓴 것: 기존 설치본 (lol.ps 승률 없음, 우리 기록에도 기본형 없음) → 세계 지도집. 우리 구매 기록에도 기본형은 거의 안 잡힌다(게임 시작 때 주어져 participantId 0으로 찍힘)"
-    ],
-    "boots": [
-      "lol.ps는 신발별 승률을 안 준다. 빌드 전체 승률 차이 1.52%p가 lol.ps 표본에서도 구분되지 않음(p=0.2524) → 표본 큰 쪽(buildTypeId 0, 픽률 정렬)을 그대로 둠",
-      "픽률 쪽 신발은 명석함의 아이오니아 장화, 승률 쪽은 신속의 장화임. 띄우는 것은 명석함의 아이오니아 장화. 이 차이는 빌드 전체 승률에서 온 것이고 신발 자체 승률이 아님"
-    ],
-    "core": [
-      "픽률 1위는 리안드리의 고통(29.54%, 승률 49.85%, 3,348판)인데 승률 1위는 제국의 명령(7.27%, 승률 50.97%, 824판)임. 승률 쪽을 띄움",
-      "두 승률 차이 1.12%p는 구분되지 않음(p=0.5646)",
-      "픽률 1위는 존야의 모래시계(44.77%, 승률 52.93%, 3,276판)인데 승률 1위는 제국의 명령(5.1%, 승률 56.84%, 373판)임. 승률 쪽을 띄움",
-      "두 승률 차이 3.91%p는 구분되지 않음(p=0.1515)",
-      "제국의 명령: 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
-      "승률 1위 제국의 명령는 앞 슬롯에서 이미 뽑혀, 이 슬롯은 승률 2순위 라일라이의 수정홀(승률 55.03%, 1,579판)를 띄움",
-      "픽률 1위는 라일라이의 수정홀(25.1%, 승률 53.74%, 521판)인데 승률 1위는 제국의 명령(6.79%, 승률 63.83%, 141판)임. 승률 쪽을 띄움",
-      "제국의 명령: 표본 300판 미만 / 챔피언 평균보다 승률이 8%p 이상 높은데 픽률은 10% 미만 — 이기고 있을 때만 사는 아이템이면 인과가 뒤집힌 수치일 수 있음",
-      "승률 1위 제국의 명령는 앞 슬롯에서 이미 뽑혀, 이 슬롯은 승률 2순위 존야의 모래시계(승률 59.03%, 310판)를 띄움",
-      "lol.ps가 4코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 라일라이의 수정홀 / 제국의 명령 / 모렐로노미콘",
-      "lol.ps가 5코어에는 아이템 목록만 주고 승률·픽률·표본수를 안 준다(top3_* 수치는 1~3코어까지만 있음). 승률로 고를 근거가 없어 화면에 안 띄웠다. 참고용 목록(승률 정렬 빌드): 제국의 명령 / 리안드리의 고통 / 라바돈의 죽음모자"
-    ]
-  },
-  "notes_missing": [],
-  "warnings": {},
-  "tips_deferred_to_champion_threats": [
-    "Leona",
-    "Thresh"
-  ],
-  "generated": "2026-11-28"
+   },
+   "spells": [
+    4,
+    14
+   ]
+  }
+ },
+ "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
+ "rune_order_from": "클라이언트 추천 순서"
 }

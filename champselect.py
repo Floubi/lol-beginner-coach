@@ -110,3 +110,11 @@ def enemy_champion_keys(session):
         if key not in out:
             out.append(key)
     return out
+
+def my_position(session):
+    """내가 배정받은 라인. 솔로랭크는 채워져 있고, 일반·사용자 게임은 비어 있다."""
+    cell = session.get("localPlayerCellId")
+    for member in session.get("myTeam") or []:
+        if member.get("cellId") == cell:
+            return (member.get("assignedPosition") or "").upper() or None
+    return None

@@ -21,6 +21,7 @@ class DataDragon:
         self.champions = self._load("champion")["data"]
         self.items = self._load("item")["data"]
         self.rune_trees = self._load("runesReforged")
+        self.spells = self._load("summoner")["data"]
         self._index()
 
     def _cached_versions(self):
@@ -70,6 +71,9 @@ class DataDragon:
         for cid, c in self.champions.items():
             self.id_by_key[int(c["key"])] = cid
             self.id_by_name[c["name"]] = cid
+        self.spell_names = {}
+        for sp in self.spells.values():
+            self.spell_names[int(sp["key"])] = sp["name"]
         self.rune_names = {}
         for tree in self.rune_trees:
             self.rune_names[tree["id"]] = tree["name"]
@@ -111,6 +115,9 @@ class DataDragon:
     def item_components(self, item_id):
         it = self.items.get(str(item_id))
         return [int(x) for x in (it.get("from") or [])] if it else []
+
+    def spell_name(self, spell_id):
+        return self.spell_names.get(int(spell_id), "스펠 %s" % spell_id)
 
     def rune_name(self, rune_id):
         return self.rune_names.get(rune_id, "룬 %s" % rune_id)

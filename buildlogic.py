@@ -36,6 +36,21 @@ def load_threats(path):
         return json.load(f)
 
 
+POSITION_KO = {"TOP": "탑", "JUNGLE": "정글", "MIDDLE": "미드",
+               "BOTTOM": "바텀(원딜)", "UTILITY": "서폿"}
+
+
+def runes_for_position(build, position):
+    """자리가 정해졌고 그 자리 룬이 있으면 그걸 쓴다. 없으면 대표 룬.
+    라이엇 공식 추천은 같은 챔피언도 라인마다 룬이 다르다(럭스 미드 vs 서폿)."""
+    per = build.get("runes_by_position") or {}
+    ko = POSITION_KO.get((position or "").upper())
+    if ko and ko in per:
+        entry = per[ko]
+        return entry.get("runes") or build.get("runes"), entry.get("spells") or build.get("spells")
+    return build.get("runes"), build.get("spells")
+
+
 def build_for(builds, champion_id):
     return builds.get(champion_id) or builds["_default"]
 
@@ -128,8 +143,14 @@ def champ_select_panel(dd, builds, threats, session):
     lines.append("내 챔피언: %s (%s)" % (dd.champion_name(my_id), build.get("role", "역할 미정")))
     if my_id not in builds:
         lines.append("저장된 빌드 없음 — 기본 조언만 보여 줌")
+    position = champselect.my_position(session)
+    runes, spells = runes_for_position(build, position)
+    if position and POSITION_KO.get(position):
+        lines.append("배정 라인: %s" % POSITION_KO[position])
     lines.append("룬")
-    lines += rune_lines(dd, build.get("runes"))
+    lines += rune_lines(dd, runes)
+    if spells:
+        lines.append("  스펠: " + " / ".join(dd.spell_name(i) for i in spells))
     lines.append("아이템 순서")
     lines += item_order_lines(dd, build)
     enemy_keys = champselect.enemy_champion_keys(session)

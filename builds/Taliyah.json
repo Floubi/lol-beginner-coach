@@ -1,0 +1,115 @@
+{
+ "champion_id": "Taliyah",
+ "champion_name": "탈리야",
+ "role": "미드",
+ "runes": {
+  "primary_tree": 8200,
+  "keystone": 8230,
+  "primary_picks": [
+   8226,
+   8210,
+   8237
+  ],
+  "secondary_tree": 8000,
+  "secondary_picks": [
+   9105,
+   8009
+  ],
+  "shards": [
+   "공격 속도",
+   "적응형 능력치",
+   "체력 증가"
+  ],
+  "shard_ids": [
+   5005,
+   5008,
+   5001
+  ]
+ },
+ "spells": [
+  4,
+  12
+ ],
+ "runes_by_position": {
+  "정글": {
+   "runes": {
+    "primary_tree": 8300,
+    "keystone": 8369,
+    "primary_picks": [
+     8321,
+     8313,
+     8347
+    ],
+    "secondary_tree": 8100,
+    "secondary_picks": [
+     8126,
+     8135
+    ],
+    "shards": [
+     "적응형 능력치",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5008,
+     5008,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    11
+   ]
+  },
+  "미드": {
+   "runes": {
+    "primary_tree": 8200,
+    "keystone": 8230,
+    "primary_picks": [
+     8226,
+     8210,
+     8237
+    ],
+    "secondary_tree": 8000,
+    "secondary_picks": [
+     9105,
+     8009
+    ],
+    "shards": [
+     "공격 속도",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5005,
+     5008,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    12
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": 1056,
+   "note": "시작 아이템"
+  },
+  {
+   "id": 1001,
+   "note": "장화"
+  },
+  {
+   "id": 2055,
+   "note": "제어 와드"
+  }
+ ],
+ "items_note": "시작 아이템만. 코어 아이템은 라이엇이 공개하지 않아 상점 추천을 볼 것",
+ "enemy_tips": {},
+ "patch": "16.23",
+ "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
+ "provenance": "official",
+ "rune_order_from": "클라이언트 추천 순서"
+}

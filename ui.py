@@ -7,10 +7,17 @@ from PyQt5.QtCore import QPoint, Qt, QThread, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QPainter
 from PyQt5.QtWidgets import QApplication, QLabel, QVBoxLayout, QWidget
 
+import wrapko
+
 POLL_MS = 1000
 HOTKEY_MS = 120
 VK_F8 = 0x77
 FOOTER = "F8: 클릭 켜기/끄기 (켜면 끌어서 옮길 수 있음)"
+
+# 패널 폭(px)과 글자가 들어갈 칸 수. 17px 한글 한 글자 = 2칸 = 약 17px 이므로
+# 68칸 ~= 578px, 좌우 여백 18+18 을 더해 614px. 여유를 두고 620 으로 잡았다.
+PANEL_W = 620
+WRAP_COLS = 68
 
 
 class Poller(QThread):
@@ -62,7 +69,7 @@ class Overlay(QWidget):
         layout.addWidget(self.label)
         layout.addWidget(self.footer)
 
-        self.setFixedWidth(540)
+        self.setFixedWidth(PANEL_W)
         self._restore_position()
         self._apply_click_through()
 
@@ -76,9 +83,11 @@ class Overlay(QWidget):
         self._hotkey_timer.start(HOTKEY_MS)
 
     def set_lines(self, lines):
-        self.label.setText("\n".join(lines))
+        # 줄을 여기서 미리 접는다. Qt 의 setWordWrap 은 adjustSize() 가 높이를 잘못 재서
+        # 아랫줄이 잘린다. 접지 않으면 상대 챔피언 설명이 오른쪽으로 787px 까지 나가 잘린다(실측).
+        self.label.setText("\n".join(wrapko.wrap_lines(lines, WRAP_COLS)))
         self.adjustSize()
-        self.setFixedWidth(540)
+        self.setFixedWidth(PANEL_W)
 
     def _apply_click_through(self):
         self.setWindowFlag(Qt.WindowTransparentForInput, self.click_through)

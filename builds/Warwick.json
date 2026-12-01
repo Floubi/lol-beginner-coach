@@ -1,0 +1,115 @@
+{
+ "champion_id": "Warwick",
+ "champion_name": "워윅",
+ "role": "정글",
+ "runes": {
+  "primary_tree": 8000,
+  "keystone": 8008,
+  "primary_picks": [
+   9111,
+   9104,
+   8299
+  ],
+  "secondary_tree": 8200,
+  "secondary_picks": [
+   8234,
+   8232
+  ],
+  "shards": [
+   "공격 속도",
+   "적응형 능력치",
+   "체력 증가"
+  ],
+  "shard_ids": [
+   5005,
+   5008,
+   5001
+  ]
+ },
+ "spells": [
+  4,
+  11
+ ],
+ "runes_by_position": {
+  "정글": {
+   "runes": {
+    "primary_tree": 8000,
+    "keystone": 8008,
+    "primary_picks": [
+     9111,
+     9104,
+     8299
+    ],
+    "secondary_tree": 8200,
+    "secondary_picks": [
+     8234,
+     8232
+    ],
+    "shards": [
+     "공격 속도",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5005,
+     5008,
+     5001
+    ]
+   },
+   "spells": [
+    4,
+    11
+   ]
+  },
+  "탑": {
+   "runes": {
+    "primary_tree": 8400,
+    "keystone": 8437,
+    "primary_picks": [
+     8446,
+     8444,
+     8453
+    ],
+    "secondary_tree": 8000,
+    "secondary_picks": [
+     8299,
+     8009
+    ],
+    "shards": [
+     "공격 속도",
+     "적응형 능력치",
+     "체력 증가"
+    ],
+    "shard_ids": [
+     5005,
+     5008,
+     5001
+    ]
+   },
+   "spells": [
+    21,
+    4
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": 1103,
+   "note": "정글 돌냄비. 첫 캠프 전에 꼭"
+  },
+  {
+   "id": 1001,
+   "note": "장화"
+  },
+  {
+   "id": 2055,
+   "note": "제어 와드"
+  }
+ ],
+ "items_note": "시작 아이템만. 코어 아이템은 라이엇이 공개하지 않아 상점 추천을 볼 것",
+ "enemy_tips": {},
+ "patch": "16.23",
+ "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
+ "provenance": "official",
+ "rune_order_from": "클라이언트 추천 순서"
+}
