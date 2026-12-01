@@ -61,9 +61,13 @@ def _candidate_lockfile_dirs():
     return out
 
 
+_probe_session = requests.Session()
+_probe_session.trust_env = False
+
+
 def _probe_lcu(port, password, protocol="https"):
     try:
-        r = requests.get(
+        r = _probe_session.get(
             "%s://127.0.0.1:%s/lol-gameflow/v1/gameflow-phase" % (protocol, port),
             auth=("riot", password), verify=False, timeout=3)
         if r.status_code != 200:

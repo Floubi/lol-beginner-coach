@@ -110,11 +110,16 @@ class RuneApplier:
             self._tries += 1
             return
         ok = writer.apply_runes(build, name, position)
-        writer.apply_item_set(build, my_key, name)
-        # Spell auto-apply — preserve user's Flash D/F preference
-        _runes, spells = buildlogic.runes_for_position(build, position)
-        if spells:
-            self._apply_spells_safe(writer, session, spells)
+        try:
+            writer.apply_item_set(build, my_key, name)
+        except Exception:
+            pass
+        try:
+            _runes, spells = buildlogic.runes_for_position(build, position)
+            if spells:
+                self._apply_spells_safe(writer, session, spells)
+        except Exception:
+            pass
         if ok:
             self._done_key = apply_key
             self._tries = 0
@@ -216,8 +221,7 @@ def main():
                                         queue_id=cs.queue_id())
             except Exception:
                 pass
-        elif rune_applier and prev_state[0] == "champselect":
-            # Only reset when transitioning FROM champselect to another state
+        elif rune_applier and prev_state[0] == "champselect" and state in ("ingame", "lobby"):
             rune_applier.reset()
         prev_state[0] = state
         return state, lines
