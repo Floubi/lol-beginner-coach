@@ -1,0 +1,245 @@
+"""게임 중 오버레이: 다음 아이템, 오브젝트, 상대, (있으면) 쿨다운.
+
+1초마다 자료가 오므로 통째로 다시 만들지 않는다. 틀은 한 번 짜 두고 글자만 바꾼다.
+상대 목록처럼 줄 수가 바뀌는 곳만 내용이 달라졌을 때 다시 만든다.
+"""
+from __future__ import annotations
+
+from html import escape
+
+from PyQt5.QtCore import Qt
+from PyQt5.QtWidgets import QLabel
+
+from .common import (COLORS, Card, IconLabel, Led, Panel, clear_layout, hbox,
+                     icon_pixmap, label, restyle, vbox)
+
+HINT = "F8: 클릭 켜기/끄기"
+HINT_ON = "F8: 클릭 끄기 · 지금은 끌어서 옮길 수 있음"
+FONT_PX = {"small": 14, "normal": 16, "large": 18}
+BADGES = {"dragon": ("용", "#f97316"), "baron": ("바", "#a855f7")}
+
+
+class IngamePanel(Panel):
+    def __init__(self, dd):
+        super().__init__()
+        self.dd = dd
+        self.setObjectName("ingamePanel")
+        self._enemies = None
+        self._cooldowns = None
+        self._item_id = None
+
+        # 머리줄
+        self.led = Led(8, COLORS["green"])
+        self.clock = label("", "h2")
+        self.me = label("", "muted")
+        head = hbox(6)
+        head.addWidget(self.led)
+        head.addWidget(label("게임 중", "h2"))
+        head.addWidget(self.clock)
+        head.addStretch(1)
+        head.addWidget(self.me)
+
+        self.notice = label("", "warn", wrap=True)
+
+        # 다음 아이템
+        self.item_card = Card("다음에 살 것", kind="overlay", margins=(12, 10, 12, 12),
+                              spacing=8)
+        self.item_icon = QLabel()
+        self.item_icon.setFixedSize(36, 36)
+        self.item_name = label("", "strong")
+        self.item_cost = label("", "gold")
+        self.item_progress = label("", "ok")
+        self.item_note = label("", "muted", wrap=True)
+        name_row = hbox(8)
+        name_row.addWidget(self.item_name, 1)
+        name_row.addWidget(self.item_cost)
+        text = vbox(2)
+        text.addLayout(name_row)
+        text.addWidget(self.item_progress)
+        row = hbox(10)
+        row.addWidget(self.item_icon, 0, Qt.AlignTop)
+        row.addLayout(text, 1)
+        self.item_card.add(row)
+        self.item_card.add(self.item_note)
+
+        # 오브젝트
+        self.objective_card = Card("오브젝트", kind="overlay", margins=(12, 10, 12, 12),
+                                   spacing=6)
+        self.objective_rows = {}
+        for key, (mark, color) in BADGES.items():
+            badge = QLabel(mark)
+            badge.setAlignment(Qt.AlignCenter)
+            badge.setFixedSize(22, 22)
+            badge.setStyleSheet(
+                "background: %s; color: #0a0e14; border-radius: 11px;"
+                " font-size: 12px; font-weight: 700;" % color)
+            name = label("", "strong")
+            when = label("", "muted")
+            line = hbox(8)
+            line.addWidget(badge)
+            line.addWidget(name)
+            line.addStretch(1)
+            line.addWidget(when)
+            self.objective_card.add(line)
+            self.objective_rows[key] = (name, when)
+
+        # 상대
+        self.enemy_card = Card("상대", kind="overlay", margins=(12, 10, 12, 12), spacing=8)
+        self.enemy_box = vbox(8)
+        self.enemy_card.add(self.enemy_box)
+
+        # 화면 읽기(있을 때만)
+        self.cooldown_card = Card("내 쿨다운", kind="overlay", margins=(12, 10, 12, 12),
+                                  spacing=8)
+        self.cooldown_box = hbox(6)
+        self.cooldown_card.add(self.cooldown_box)
+        self.screen_note = label("", "faint", wrap=True)
+        self.cooldown_card.add(self.screen_note)
+
+        self.hint = label(HINT, "faint")
+
+        box = vbox(8, (12, 12, 12, 10))
+        box.addLayout(head)
+        box.addWidget(self.notice)
+        box.addWidget(self.item_card)
+        box.addWidget(self.objective_card)
+        box.addWidget(self.enemy_card)
+        box.addWidget(self.cooldown_card)
+        box.addWidget(self.hint)
+        box.addStretch(1)
+        self.setLayout(box)
+        self.set_font_size("normal")
+
+    def set_font_size(self, name):
+        """초보가 싸우는 중에 한눈에 봐야 해서 본문이 다른 화면보다 크다(기본 16px)."""
+        px = FONT_PX.get(name, FONT_PX["normal"])
+        # 패널이 아직 한 번도 안 그려졌으면 두 번째 스타일시트가 안쪽 글자에 안 내려간다(실측).
+        self.ensurePolished()
+        self.setStyleSheet(
+            "#ingamePanel QLabel { font-size: %dpx; }"
+            "#ingamePanel QLabel[role=\"h2\"] { font-size: %dpx; }"
+            "#ingamePanel QLabel[role=\"section\"] { font-size: %dpx; }"
+            "#ingamePanel QLabel[role=\"muted\"] { font-size: %dpx; }"
+            "#ingamePanel QLabel[role=\"faint\"] { font-size: 12px; }"
+            % (px, px + 1, px - 3, px - 2))
+        self.resized.emit()
+
+    def set_click_through(self, on):
+        self.hint.setText(HINT if on else HINT_ON)
+
+    def populate(self, data):
+        self.clock.setText(data.get("clock", ""))
+        if not data.get("found_me"):
+            self._show_notice("내 캐릭터를 못 찾음. 관전 중이면 안 뜸")
+            for card in (self.item_card, self.objective_card, self.enemy_card,
+                         self.cooldown_card):
+                card.hide()
+            return
+        self.me.setText(data.get("champion_name", ""))
+        if data.get("has_build", True):
+            self._show_notice("")
+        else:
+            self._show_notice("%s 빌드가 없어서 기본 조언만 보여 줌" % data["champion_name"])
+        self._render_item(data)
+        self._render_objectives(data.get("objectives") or [])
+        self._render_enemies(data.get("enemies") or [])
+        self._render_cooldowns(data)
+
+    def _show_notice(self, text):
+        self.notice.setText(text)
+        self.notice.setVisible(bool(text))
+
+    def _render_item(self, data):
+        self.item_card.show()
+        item = data.get("next_item")
+        if item is None:
+            self._item_id = None
+            self.item_icon.hide()
+            self.item_cost.setText("")
+            self.item_name.setText("추천 아이템을 다 샀음")
+            self.item_progress.hide()
+            self.item_note.setText("남는 돈은 제어 와드랑 물약에 쓸 것")
+            self.item_note.show()
+            return
+        if item["id"] != self._item_id:
+            self._item_id = item["id"]
+            self.item_icon.setPixmap(icon_pixmap(self.dd.item_icon_path(item["id"]), 36))
+        self.item_icon.show()
+        self.item_name.setText(item["name"])
+        self.item_cost.setText("%dG" % item["cost"])
+        gold = data.get("gold", 0)
+        if item["short"] <= 0:
+            text, role = "지금 %dG — 살 수 있음" % gold, "ok"
+        else:
+            text, role = "지금 %dG — %dG 더 모아야 함" % (gold, item["short"]), "bad"
+        self.item_progress.setText(text)
+        if self.item_progress.property("role") != role:
+            restyle(self.item_progress, role=role)
+        self.item_progress.show()
+        self.item_note.setText(item["note"])
+        self.item_note.setVisible(bool(item["note"]))
+
+    def _render_objectives(self, objectives):
+        self.objective_card.setVisible(bool(objectives))
+        for obj in objectives:
+            if obj["key"] not in self.objective_rows:
+                continue
+            name, when = self.objective_rows[obj["key"]]
+            name.setText(obj["name"])
+            if obj["state"] == "up":
+                text, role = "지금 나와 있음", "ok"
+            elif obj["state"] == "wait":
+                text, role = "%s에 나옴 (%s)" % (obj["spawn_at"], obj["remaining"]), "muted"
+            else:
+                text, role = "미확인", "muted"
+            when.setText(text)
+            if when.property("role") != role:
+                restyle(when, role=role)
+
+    def _render_enemies(self, enemies):
+        self.enemy_card.show()
+        if enemies == self._enemies:
+            return
+        self._enemies = enemies
+        clear_layout(self.enemy_box)
+        if not enemies:
+            self.enemy_box.addWidget(label("상대 정보 없음", "muted"))
+        for enemy in enemies:
+            row = hbox(8)
+            row.addWidget(IconLabel(self.dd.champion_icon_path(enemy["champion_id"]), 26,
+                                    shape="circle", ring=COLORS["red"], crop=0.07,
+                                    tip=enemy["name"]), 0, Qt.AlignTop)
+            # 이름은 희게, 설명은 한 단 낮춰서. 싸우는 중엔 이름부터 눈에 들어와야 한다.
+            tip = label("", "muted", wrap=True)
+            tip.setTextFormat(Qt.RichText)
+            tip.setText("<span style=\"color:%s; font-weight:600;\">%s</span>&nbsp; %s"
+                        % (COLORS["text"], escape(enemy["name"]), escape(enemy["tip"])))
+            row.addWidget(tip, 1)
+            self.enemy_box.addLayout(row)
+
+    def _render_cooldowns(self, data):
+        cooldowns = data.get("cooldowns")
+        seen = data.get("enemies_on_screen", 0)
+        self.cooldown_card.setVisible(bool(cooldowns) or bool(seen))
+        if seen:
+            self.screen_note.setText(
+                "화면에 적 %d명 보임 (참고용, 미니언이 섞일 수 있음)" % seen)
+        self.screen_note.setVisible(bool(seen))
+        if cooldowns == self._cooldowns:
+            return
+        self._cooldowns = cooldowns
+        clear_layout(self.cooldown_box)
+        for cd in cooldowns or []:
+            chip = QLabel("%s %s" % (cd["slot"], cd["text"]))
+            chip.setAlignment(Qt.AlignCenter)
+            color = COLORS["green"] if cd["ready"] else COLORS["muted"]
+            chip.setStyleSheet(
+                "border: 1px solid %s; color: %s; border-radius: 6px;"
+                " padding: 2px 6px; font-size: 13px; font-weight: 600;"
+                % (color if cd["ready"] else COLORS["line"], color))
+            self.cooldown_box.addWidget(chip)
+        self.cooldown_box.addStretch(1)
+
+    def refresh(self):
+        self._enemies = self._cooldowns = self._item_id = None
+        super().refresh()

@@ -1,0 +1,221 @@
+"""백엔드 자료를 화면이 그리기 좋은 dict 로 바꾼다.
+
+buildlogic 의 패널 함수는 글자 줄을 돌려준다(ui.py 용). 아이콘 화면은 id 가 있어야
+그림을 붙일 수 있어서, 같은 백엔드 함수를 불러 구조만 다르게 담는다.
+Qt 를 쓰지 않으므로 `python app.py --mock --dump` 로 어디서든 찍어 볼 수 있다.
+"""
+from __future__ import annotations
+
+import buildlogic
+import champselect
+import liveclient
+from constants import POSITION_KO
+
+try:
+    import hudfuse
+except ImportError:
+    hudfuse = None
+
+TEAM_SIZE = 5
+
+CLASS_KO = {
+    "Fighter": "전사", "Tank": "탱커", "Mage": "마법사",
+    "Assassin": "암살자", "Marksman": "원거리 딜러", "Support": "서포터",
+}
+
+OBJECTIVES = (
+    ("dragon", "드래곤", "DragonKill",
+     buildlogic.DRAGON_FIRST_SPAWN, buildlogic.DRAGON_RESPAWN),
+    ("baron", "바론", "BaronKill",
+     buildlogic.BARON_FIRST_SPAWN, buildlogic.BARON_RESPAWN),
+)
+
+
+def _champion(dd, champion_id, build):
+    c = dd.champions.get(champion_id) or {}
+    return {
+        "champion_id": champion_id,
+        "champion_name": dd.champion_name(champion_id) if champion_id else "모르는 챔피언",
+        "role": (build or {}).get("role") or "",
+        "class": CLASS_KO.get((c.get("tags") or [None])[0], ""),
+    }
+
+
+def _runes(dd, runes):
+    if not runes:
+        return None
+    named = lambda rid: {"id": rid, "name": dd.rune_name(rid)}
+    names = runes.get("shards") or []
+    ids = runes.get("shard_ids") or []
+    return {
+        "primary_tree": named(runes["primary_tree"]),
+        "keystone": named(runes["keystone"]),
+        "primary_picks": [named(r) for r in runes.get("primary_picks") or []],
+        "secondary_tree": named(runes["secondary_tree"]),
+        "secondary_picks": [named(r) for r in runes.get("secondary_picks") or []],
+        "shards": [{"id": ids[i] if i < len(ids) else None, "name": n}
+                   for i, n in enumerate(names)],
+    }
+
+
+def _items(dd, build):
+    return [{
+        "id": e["id"],
+        "name": dd.item_name(e["id"]),
+        "cost": dd.item_cost(e["id"]),
+        "note": e.get("note") or "",
+        "warning": e.get("warning") or "",
+    } for e in build.get("items") or []]
+
+
+def _enemy(dd, threats, champion_id, build):
+    tips = (build or {}).get("enemy_tips") or {}
+    return {
+        "champion_id": champion_id,
+        "name": dd.champion_name(champion_id) if champion_id else "모르는 챔피언",
+        "tip": tips.get(champion_id) or threats.get(champion_id) or threats["_default"],
+    }
+
+
+def apply_status(applier, session, auto_apply):
+    """룬·스펠·아이템 세트 적용 상태.
+
+    none: 적용 기능 없음(연습 자료, lcuwrite 없음) / waiting: 아직 픽 확정 전
+    applied: 클라이언트에 들어감 / failed: 여러 번 해도 안 됨 / manual: 자동이 꺼져 있음
+    working: 적용하는 중
+    """
+    if applier is None:
+        return "none"
+    locked = champselect.my_locked_champion_key(session)
+    if not locked:
+        return "waiting"
+    key = (locked, champselect.my_position(session))
+    if getattr(applier, "_done_key", None) == key:
+        return "applied"
+    if getattr(applier, "_tries", 0) >= getattr(applier, "MAX_TRIES", 3):
+        return "failed"
+    return "working" if auto_apply else "manual"
+
+
+def champ_select_view(dd, builds, threats, session, applier=None, auto_apply=True):
+    my_key = champselect.my_champion_key(session)
+    my_id = dd.champion_id_from_key(my_key) if my_key else None
+    position = champselect.my_position(session)
+    view = {
+        "picked": bool(my_id),
+        "position": POSITION_KO.get(position or "", ""),
+    }
+    enemy_keys = champselect.enemy_champion_keys(session)
+    build = buildlogic.build_for(builds, my_id) if my_id else {}
+    view["enemies"] = [_enemy(dd, threats, dd.champion_id_from_key(k), build)
+                       for k in enemy_keys]
+    view["hidden_enemies"] = max(0, TEAM_SIZE - len(enemy_keys))
+    if not my_id:
+        return view
+    runes, spells = buildlogic.runes_for_position(build, position)
+    view.update(_champion(dd, my_id, build))
+    view.update({
+        "has_build": my_id in builds,
+        "runes": _runes(dd, runes),
+        "spells": [{"id": s, "name": dd.spell_name(s)} for s in spells or []],
+        "items": _items(dd, build),
+        "apply": apply_status(applier, session, auto_apply),
+    })
+    return view
+
+
+def _objectives(data):
+    now = liveclient.game_time(data)
+    event_list = liveclient.events(data)
+    out = []
+    for key, name, event_name, first, respawn in OBJECTIVES:
+        row = {"key": key, "name": name, "state": "unknown"}
+        if now is not None and event_list is not None:
+            kills = [e["EventTime"] for e in event_list
+                     if e.get("EventName") == event_name and e.get("EventTime") is not None]
+            spawn = max(kills) + respawn if kills else first
+            if now >= spawn:
+                row["state"] = "up"
+            else:
+                row.update(state="wait", spawn_at=buildlogic.mmss(spawn),
+                           remaining=buildlogic.remaining_ko(spawn - now))
+        out.append(row)
+    return out
+
+
+def _cooldowns(snap):
+    """화면 읽기 쿨다운. 없으면 None (없을 때가 보통이다)."""
+    if hudfuse is None or not snap or not snap.get("hud_ok"):
+        return None
+    out = []
+    for key in ("abilities", "spells"):
+        for slot, d in sorted((snap.get(key) or {}).items()):
+            cd = d.get("cd")
+            if cd is not None:
+                out.append({"slot": hudfuse.SLOT_KO.get(slot, slot.upper()),
+                            "text": hudfuse._fmt(cd), "ready": False})
+            elif hudfuse.show_ship(d):
+                out.append({"slot": hudfuse.SLOT_KO.get(slot, slot.upper()),
+                            "text": "됨", "ready": True})
+    return out or None
+
+
+def ingame_view(dd, builds, threats, data, snap=None):
+    player = liveclient.me(data)
+    now = liveclient.game_time(data)
+    view = {
+        "clock": buildlogic.mmss(now) if now is not None else "",
+        "found_me": player is not None,
+    }
+    if player is None:
+        return view
+    my_id = dd.champion_id_from_player(player)
+    build = buildlogic.build_for(builds, my_id if my_id else "_default")
+    view.update(_champion(dd, my_id, build))
+    view["has_build"] = my_id in builds
+    gold = liveclient.current_gold(data)
+    entry = buildlogic.next_purchase(dd, build, liveclient.owned_item_ids(player))
+    view["gold"] = gold
+    view["next_item"] = None
+    if entry is not None:
+        cost = dd.item_cost(entry["id"])
+        view["next_item"] = {
+            "id": entry["id"], "name": dd.item_name(entry["id"]), "cost": cost,
+            "short": max(0, cost - gold), "note": entry.get("note") or "",
+        }
+    view["enemies"] = [
+        _enemy(dd, threats, dd.champion_id_from_player(e), build)
+        for e in liveclient.enemies(data, player.get("team"))
+    ]
+    view["objectives"] = _objectives(data)
+    view["cooldowns"] = _cooldowns(snap)
+    seen = len((snap or {}).get("enemy_bars") or [])
+    view["enemies_on_screen"] = seen
+    return view
+
+
+def resolve_view(dd, builds, threats, live, cs, feed=None, applier=None, auto_apply=True,
+                 before_champselect=None):
+    """buildlogic.resolve_panel 과 같은 순서로 지금 상태를 고른다.
+
+    before_champselect(session): 챔피언 선택 화면 자료를 만들기 직전에 불린다(자동 적용 자리).
+    """
+    data = live.fetch()
+    snap = None
+    if feed is not None:
+        try:
+            snap = feed.snapshot()
+        except Exception:
+            snap = None
+    if data:
+        return "ingame", ingame_view(dd, builds, threats, data, snap)
+    phase = cs.phase()
+    if phase == "ChampSelect":
+        session = cs.session()
+        if session:
+            if before_champselect:
+                before_champselect(session)
+            return "champselect", champ_select_view(
+                dd, builds, threats, session, applier, auto_apply)
+    # 클라이언트는 켜져 있는데 방에 안 들어간 경우와 아예 꺼진 경우를 가른다.
+    return "offline", {"client": phase is not None, "phase": phase}
