@@ -19,7 +19,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests PyQt5 pyinstaller
+          pip install requests PyQt5 numpy onnxruntime pyinstaller
 
       - name: Build exe
         run: |
