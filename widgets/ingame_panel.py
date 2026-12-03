@@ -217,7 +217,7 @@ class IngamePanel(Panel):
                 tip.setTextFormat(Qt.RichText)
                 tip.setText("<span style=\"color:%s; font-weight:600;\">%s</span>&nbsp; %s"
                             % (COLORS["text"], escape(enemy["name"]), escape(enemy["tip"])))
-                where = label("", "faint")
+                where = label("", "muted")
                 col = vbox(2)
                 col.addWidget(tip)
                 col.addWidget(where)
@@ -228,7 +228,7 @@ class IngamePanel(Panel):
             text = enemy.get("where") or ""
             where.setText(text)
             where.setVisible(bool(text))
-            role = "warn" if enemy.get("where_now") else "faint"
+            role = "warn" if enemy.get("where_now") else "muted"
             if where.property("role") != role:
                 restyle(where, role=role)
 
