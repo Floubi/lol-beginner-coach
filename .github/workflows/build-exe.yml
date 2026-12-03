@@ -22,8 +22,11 @@ jobs:
           pip install requests PyQt5 numpy onnxruntime opencv-python-headless mss pyinstaller
 
       - name: Smoke test (panel offscreen, screen-reading imports)
+        # bash: 시험 하나라도 실패하면 바로 멈춤. PowerShell 은 python 실패를 넘겨 빌드가 초록으로 끝났다(12-03).
+        shell: bash
         env:
           QT_QPA_PLATFORM: windows   # offscreen 은 Windows 에서 글꼴을 못 찾아 글자 없는 그림이 나옴(12-03)
+          PYTHONIOENCODING: utf-8    # 기본 cp1252 콘솔은 한글 출력에서 UnicodeEncodeError(12-03 시험 3개가 이걸로 죽어 있었음)
         run: |
           python -c "import cv2, mss, screenfeed, hud.minimap_live, hud.reader; print('hud imports ok')"
           python tests/smoke_ingame_panel.py
