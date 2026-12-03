@@ -20,7 +20,7 @@ class SlotState:
     learned: bool
 
 
-def _inner(crop, top=0.18):
+def _inner(crop, top=0.18, side=None):
     """아이콘 테두리를 뺀 안쪽.
 
     위를 더 많이 잘라 낸다: 스킬 아이콘 오른쪽 위에는 **마나 소모량**(28, 50, 100 …)이 늘 찍혀 있다.
@@ -29,8 +29,9 @@ def _inner(crop, top=0.18):
     """
     h, w = crop.shape[:2]
     m = max(1, int(round(min(h, w) * 0.12)))
+    sm = m if side is None else max(1, int(round(w * side)))
     t = max(1, int(round(h * top)))
-    return crop[t:h - m, m:w - m]
+    return crop[t:h - m, sm:w - sm]
 
 
 def read_slot(crop, ready_v=0.33, learn_v=0.16, spell=False):
@@ -40,7 +41,9 @@ def read_slot(crop, ready_v=0.33, learn_v=0.16, spell=False):
     a = _inner(crop)
     hsv = cv2.cvtColor(a, cv2.COLOR_BGR2HSV)
     v = float(hsv[:, :, 2].mean()) / 255.0
-    cd = read_cd(a, min_h=0.26 if spell else 0.42)
+    # 소환사 주문의 세 자리(153 등)는 칸 너비를 거의 다 쓴다. 옆을 12% 깎으면 앞의 '1'이 잘려
+    # 가늘어진 채 버려져 53 으로 읽힌다(12-03 실측, 플래시 153·139·133·123 이 전부 두 자리로). 숫자만 옆을 덜 깎는다.
+    cd = read_cd(_inner(crop, side=0.04) if spell else a, min_h=0.26 if spell else 0.42)
     # 쿨다운 숫자가 밝아서 평균을 올리므로, 숫자가 보이면 준비됨이 아니다
     ready = cd is None and v >= ready_v
     learned = v >= learn_v or cd is not None

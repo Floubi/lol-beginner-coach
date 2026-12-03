@@ -14,6 +14,8 @@ import os
 import threading
 import time
 
+import cdfilter
+
 STALE_S = 3.0          # 이보다 오래된 읽기는 안 쓴다
 RETRY_S = 5.0          # 맞춰 잡기에 실패하면 이만큼 쉬었다 다시
 MINIMAP_HZ = 4.0       # 미니맵은 이 빠르기로만 읽는다(12-03 시험이 4Hz 기준, 한 장 약 28ms@720p)
@@ -38,6 +40,7 @@ class ScreenFeed:
         self.last_error = None
         self.available = False
         self.recorder = None        # minimaprec.MinimapRecorder, --record 일 때만
+        self._cdf = cdfilter.CooldownFilter()   # 쿨다운 숫자를 시간으로 거름(확정 전 숨김·확정 뒤 매끄럽게)
 
     # -- 바깥에서 쓰는 것 ----------------------------------------------------
     def start(self):
@@ -139,6 +142,7 @@ class ScreenFeed:
                 "items_filled": sum(1 for x in st.items if x),
                 "hud_ok": bool(st.ok),
             }
+            self._cdf.apply(data, t)
         self._push_minimap(data, frame, t)
         if reader is None:
             with self._lock:
