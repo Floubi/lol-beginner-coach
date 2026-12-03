@@ -11,6 +11,7 @@ import argparse
 import os
 import sys
 
+sys.stdout.reconfigure(encoding="utf-8")       # Windows CI 콘솔(cp1252)은 한글을 못 찍음
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
