@@ -52,6 +52,67 @@ def runes_for_position(build, position):
     return build.get("runes"), build.get("spells")
 
 
+def for_position(build, position):
+    """그 자리 아이템 순서(items_by_position)·스킬 순서(skill_order_by_position)가 있으면 그걸로 바꾼 사본.
+    없으면 그대로. 같은 챔피언도 라인마다 사는 게 다르다(럭스 미드 vs 서폿)."""
+    build = build or {}
+    ko = POSITION_KO.get((position or "").upper())
+    items = (build.get("items_by_position") or {}).get(ko) if ko else None
+    sk = (build.get("skill_order_by_position") or {}).get(ko) if ko else None
+    if not items and not (sk and sk.get("enough")):
+        return build
+    b = dict(build)
+    if items:
+        b["items"] = items
+    if sk and sk.get("enough"):
+        b["skill_order"] = sk
+    return b
+
+
+SKILL_LEVEL_UP_R = (6, 11, 16)
+# 궁극기를 1레벨부터 찍거나(형태 바꾸는 챔피언) 기본 스킬처럼 올리는 챔피언은 '지금 찍을 스킬'을 안 낸다.
+# 우디르는 R 도 기본 스킬이라 Q·W·E 순서가 틀리고, 아펠리오스는 스킬을 안 찍는다 → 순서 줄도 안 냄.
+SKILL_NO_NEXT = {"Jayce", "Elise", "Nidalee", "Karma", "Udyr", "Aphelios"}
+SKILL_NO_ORDER = {"Udyr", "Aphelios"}
+
+
+def skill_keys(build):
+    """먼저 올릴 순서(['Q','E','W'])와 1~3레벨 순서. 표본이 모자라면 (None, None)"""
+    sk = (build or {}).get("skill_order") or {}
+    if not sk.get("enough") or (build or {}).get("champion_id") in SKILL_NO_ORDER:
+        return None, None
+    return (sk.get("max") or {}).get("keys"), (sk.get("first3") or {}).get("keys")
+
+
+def next_skill(build, champ_level, ranks):
+    """지금 찍을 스킬. ranks = {'Q':1,'W':0,'E':1,'R':0}. 찍을 점수가 없거나 순서를 모르면 None.
+    규칙: 기본 스킬 k+1랭크는 레벨 2k+1부터(최대 5), R 은 6·11·16. 1~3레벨은 많이 찍는 첫 세 순서대로."""
+    order, first3 = skill_keys(build)
+    if not order or not champ_level or build.get("champion_id") in SKILL_NO_NEXT:
+        return None
+    lv = int(champ_level)
+    spent = sum(int(ranks.get(k) or 0) for k in "QWER")
+    if spent >= lv:
+        return None
+    r_allowed = sum(1 for x in SKILL_LEVEL_UP_R if lv >= x)
+    if int(ranks.get("R") or 0) < r_allowed:
+        return "R"
+    can = lambda k: int(ranks.get(k) or 0) < min(5, (lv + 1) // 2)       # noqa: E731
+    if spent < 3 and first3 and len(first3) > spent and first3[spent] in "QWE" and can(first3[spent]):
+        return first3[spent]
+    for k in order:
+        if can(k):
+            return k
+    return None
+
+
+def skill_order_line(build):
+    order, first3 = skill_keys(build)
+    if not order:
+        return None
+    return "스킬: %s 먼저 올림 (1~3레벨 %s)" % (" > ".join(order), " → ".join(first3 or []))
+
+
 def build_for(builds, champion_id):
     return builds.get(champion_id) or builds.get("_default") or {}
 
@@ -147,6 +208,7 @@ def champ_select_panel(dd, builds, threats, session):
     if my_id not in builds:
         lines.append("저장된 빌드 없음 — 기본 조언만 보여 줌")
     position = champselect.my_position(session)
+    build = for_position(build, position)
     runes, spells = runes_for_position(build, position)
     if position and POSITION_KO.get(position):
         lines.append("배정 라인: %s" % POSITION_KO[position])
@@ -156,6 +218,8 @@ def champ_select_panel(dd, builds, threats, session):
         lines.append("  스펠: " + " / ".join(dd.spell_name(i) for i in spells))
     lines.append("아이템 순서")
     lines += item_order_lines(dd, build)
+    if skill_order_line(build):
+        lines.append(skill_order_line(build))
     enemy_keys = champselect.enemy_champion_keys(session)
     lines.append("상대")
     if not enemy_keys:
@@ -203,6 +267,7 @@ def ingame_panel(dd, builds, threats, data, snap=None):
         return lines
     my_id = dd.champion_id_from_player(player)
     build = build_for(builds, my_id) if my_id else (builds.get("_default") or {})
+    build = for_position(build, player.get("position"))
     if my_id and my_id not in builds:
         lines.append("%s 빌드가 없어서 기본 조언만 보여 줌" % dd.champion_name(my_id))
     elif not my_id:
@@ -210,6 +275,9 @@ def ingame_panel(dd, builds, threats, data, snap=None):
     gold = liveclient.current_gold(data)
     owned = liveclient.owned_item_ids(player)
 
+    sk = next_skill(build, liveclient.my_level(data), liveclient.ability_ranks(data))
+    if sk:
+        lines.append("레벨업: %s 찍기" % sk)
     lines.append("다음에 살 것")
     entry = next_purchase(dd, build, owned)
     if entry is None:

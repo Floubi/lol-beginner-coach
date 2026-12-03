@@ -61,6 +61,16 @@ def owned_item_ids(player):
     return [int(item["itemID"]) for item in (player.get("items") or []) if item.get("itemID")]
 
 
+def my_level(data):
+    return int((data.get("activePlayer") or {}).get("level") or 0)
+
+
+def ability_ranks(data):
+    """{'Q':1,'W':0,'E':1,'R':0} 공식 API activePlayer.abilities 의 abilityLevel"""
+    ab = (data.get("activePlayer") or {}).get("abilities") or {}
+    return {k: int((ab.get(k) or {}).get("abilityLevel") or 0) for k in "QWER"}
+
+
 def current_gold(data):
     return int((data.get("activePlayer") or {}).get("currentGold") or 0)
 

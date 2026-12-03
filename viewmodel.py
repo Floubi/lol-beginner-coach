@@ -150,7 +150,7 @@ def champ_select_view(dd, builds, threats, session, applier=None, auto_apply=Tru
         "position": POSITION_KO.get(position or "", ""),
     }
     enemy_keys = champselect.enemy_champion_keys(session)
-    build = buildlogic.build_for(builds, my_id) if my_id else {}
+    build = buildlogic.for_position(buildlogic.build_for(builds, my_id), position) if my_id else {}
     view["enemies"] = [_enemy(dd, threats, dd.champion_id_from_key(k), build)
                        for k in enemy_keys]
     view["hidden_enemies"] = max(0, TEAM_SIZE - len(enemy_keys))
@@ -163,6 +163,7 @@ def champ_select_view(dd, builds, threats, session, applier=None, auto_apply=Tru
         "runes": _runes(dd, runes),
         "spells": [{"id": s, "name": dd.spell_name(s)} for s in spells or []],
         "items": _items(dd, build),
+        "skill_line": buildlogic.skill_order_line(build),
         "apply": apply_status(applier, session, auto_apply),
     })
     return view
@@ -214,8 +215,11 @@ def ingame_view(dd, builds, threats, data, snap=None):
     if player is None:
         return view
     my_id = dd.champion_id_from_player(player)
-    build = buildlogic.build_for(builds, my_id if my_id else "_default")
+    build = buildlogic.for_position(buildlogic.build_for(builds, my_id if my_id else "_default"),
+                                    player.get("position"))
     view.update(_champion(dd, my_id, build))
+    view["next_skill"] = buildlogic.next_skill(build, liveclient.my_level(data), liveclient.ability_ranks(data))
+    view["skill_line"] = buildlogic.skill_order_line(build)
     view["has_build"] = my_id in builds
     gold = liveclient.current_gold(data)
     entry = buildlogic.next_purchase(dd, build, liveclient.owned_item_ids(player))

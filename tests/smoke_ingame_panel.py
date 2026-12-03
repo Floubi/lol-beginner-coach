@@ -78,7 +78,16 @@ def main():
     app.processEvents()
     assert all(not w.isVisible() for w in p._where), "화면 읽기가 없으면 위치 줄은 숨어야 함"
 
+    v = view(first)
+    v["next_skill"] = "Q"
+    p.populate(v)
+    app.processEvents()
+    assert p.skill_hint.isVisible() and p.skill_hint.text() == "레벨업: Q 찍기", p.skill_hint.text()
     p.populate(view(first))
+    app.processEvents()
+    assert not p.skill_hint.isVisible(), "찍을 스킬이 없으면 숨어야 함"
+
+    p.populate(v)
     app.processEvents()
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     p.grab().save(os.path.join(HERE, "out", "smoke_ingame.png"))

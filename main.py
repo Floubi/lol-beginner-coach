@@ -98,7 +98,7 @@ class RuneApplier:
         my_id = self.dd.champion_id_from_key(my_key)
         if not my_id:
             return
-        build = buildlogic.build_for(self.builds, my_id)
+        build = buildlogic.for_position(buildlogic.build_for(self.builds, my_id), position)
         name = self.dd.champion_name(my_id)
         if cs_lock:
             writer = self.lcuwrite.LcuWriter(

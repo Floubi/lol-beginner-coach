@@ -44,6 +44,10 @@ class ChampSelectPanel(Panel):
             if data.get("spells"):
                 self.stack.addWidget(self._spell_card(data["spells"]))
             self.stack.addWidget(self._item_card(data.get("items") or []))
+            if data.get("skill_line"):
+                card = Card("스킬 순서", spacing=6)
+                card.add(label(data["skill_line"].replace("스킬: ", "", 1), "strong", wrap=True))
+                self.stack.addWidget(card)
         else:
             self.stack.addWidget(self._empty_card(data))
         self.stack.addWidget(self._enemy_card(data))

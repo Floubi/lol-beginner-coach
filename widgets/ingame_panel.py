@@ -41,6 +41,8 @@ class IngamePanel(Panel):
         head.addWidget(self.me)
 
         self.notice = label("", "warn", wrap=True)
+        self.skill_hint = label("", "ok", wrap=True)
+        self.skill_hint.hide()
 
         # 다음 아이템
         self.item_card = Card("다음에 살 것", kind="overlay", margins=(12, 10, 12, 12),
@@ -102,6 +104,7 @@ class IngamePanel(Panel):
         box = vbox(8, (12, 12, 12, 10))
         box.addLayout(head)
         box.addWidget(self.notice)
+        box.addWidget(self.skill_hint)
         box.addWidget(self.item_card)
         box.addWidget(self.objective_card)
         box.addWidget(self.enemy_card)
@@ -133,7 +136,7 @@ class IngamePanel(Panel):
         if not data.get("found_me"):
             self._show_notice("내 캐릭터를 못 찾음. 관전 중이면 안 뜸")
             for card in (self.item_card, self.objective_card, self.enemy_card,
-                         self.cooldown_card):
+                         self.cooldown_card, self.skill_hint):
                 card.hide()
             return
         self.me.setText(data.get("champion_name", ""))
@@ -141,6 +144,7 @@ class IngamePanel(Panel):
             self._show_notice("")
         else:
             self._show_notice("%s 빌드가 없어서 기본 조언만 보여 줌" % data["champion_name"])
+        self._render_skill(data)
         self._render_item(data)
         self._render_objectives(data.get("objectives") or [])
         self._render_enemies(data.get("enemies") or [])
@@ -149,6 +153,12 @@ class IngamePanel(Panel):
     def _show_notice(self, text):
         self.notice.setText(text)
         self.notice.setVisible(bool(text))
+
+    def _render_skill(self, data):
+        # 찍을 점수가 남았을 때만 보인다(레벨업 순간 알림)
+        key = data.get("next_skill")
+        self.skill_hint.setText("레벨업: %s 찍기" % key if key else "")
+        self.skill_hint.setVisible(bool(key))
 
     def _render_item(self, data):
         self.item_card.show()
