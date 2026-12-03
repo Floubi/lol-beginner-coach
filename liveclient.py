@@ -80,7 +80,11 @@ def game_time(data):
 
 
 def events(data):
+    # 공식 형식은 {"Events": [...]} (라이엇 문서 liveclientdata_events.json). 예전 연습 자료는 "Event" 였다
     blob = data.get("events")
-    if not isinstance(blob, dict) or "Event" not in blob:
+    if not isinstance(blob, dict):
         return None
-    return blob["Event"]
+    for key in ("Events", "Event"):
+        if isinstance(blob.get(key), list):
+            return blob[key]
+    return None
