@@ -25,6 +25,11 @@ def main():
         app.setStyleSheet(fh.read())
     import app as A
     from widgets.main_window import MainWindow
+    import ddragon
+    try:
+        ddragon.DataDragon(os.path.join(HERE, "cache"), offline=True)
+    except ddragon.DataDragonError:          # CI 처럼 캐시가 빈 곳: 한 번 받아 둔다(연습 모드는 인터넷을 안 씀)
+        ddragon.DataDragon(os.path.join(HERE, "cache"), offline=False)
     backend = A.Backend(argparse.Namespace(mock=True, state=None, no_screen=True, no_auto_rune=True,
                                            dump=False, shot=None))
     win = MainWindow(backend, dict(A.DEFAULT_SETTINGS), lambda s: None, limit_height=False)
