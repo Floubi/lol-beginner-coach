@@ -352,10 +352,18 @@ class Panel(QWidget):
         raise NotImplementedError
 
     def polish_all(self):
-        """스타일을 지금 입힌다. 창이 뜨기 전에는 글꼴 크기가 아직 안 정해져서 높이를 잘못 잰다."""
+        """스타일을 지금 입힌다. 창이 뜨기 전에는 글꼴 크기가 아직 안 정해져서 높이를 잘못 잰다.
+
+        떠 있는 창에 새로 넣은 위젯은 Qt 가 다음 차례에야 보이게 한다. 그 전에 재면 레이아웃이
+        빈 것으로 보고 높이 -1 을 돌려줘서 창이 제목줄 높이로 굳는다(같은 화면 안에서 자료만 바뀔 때).
+        그래서 Qt 가 나중에 할 일(숨기라고 한 적 없는 위젯 보이기)을 지금 한다.
+        """
         self.ensurePolished()
+        visible = self.isVisible()
         for child in self.findChildren(QWidget):
             child.ensurePolished()
+            if visible and child.isHidden() and not child.testAttribute(Qt.WA_WState_ExplicitShowHide):
+                child.show()
 
     def preferred_height(self, width):
         """이 폭일 때 내용이 다 보이는 높이. 줄바꿈되는 글자가 있어서 폭을 알아야 잴 수 있다."""
