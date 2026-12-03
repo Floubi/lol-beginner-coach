@@ -93,15 +93,48 @@ def where_text(m):
     return "%s %s" % (_ago_ko(m["ago"]), m.get("zone_ko")), False
 
 
-def _attach_minimap(enemies, snap):
-    """상대 줄마다 미니맵에서 마지막으로 본 곳을 붙인다. 화면 읽기가 없으면 아무것도 안 붙인다."""
+def _names(player):
+    out = set()
+    for k in ("riotId", "riotIdGameName", "summonerName"):
+        if player.get(k):
+            out.add(player[k])
+            out.add(player[k].split("#")[0])
+    return out
+
+
+def _last_death(event_list, player):
+    """이 선수가 마지막으로 죽은 게임 시각(공식 API 사건). 모르면 None."""
+    names = _names(player)
+    times = [e["EventTime"] for e in event_list or []
+             if e.get("EventName") == "ChampionKill" and e.get("VictimName") in names
+             and isinstance(e.get("EventTime"), (int, float))]
+    return max(times) if times else None
+
+
+def _attach_minimap(enemies, snap, players=(), event_list=None):
+    """상대 줄마다 어디 있는지 붙인다.
+
+    죽음·부활은 공식 API 가 정확히 준다(isDead, respawnTimer, ChampionKill 사건). 그래서 API 가 화면 읽기를 이긴다:
+    - 죽어 있으면 미니맵 자리 대신 '죽음 · N초 뒤 부활'
+    - 미니맵에서 마지막으로 본 뒤에 죽었으면 그 자리는 이미 틀린 정보다(우물로 갔다). '부활 뒤 아직 못 봄'
+    """
     seen = {m["champ"]: m for m in ((snap or {}).get("minimap_enemies") or [])}
-    if not seen:
-        return
-    for e in enemies:
+    now = (snap or {}).get("game_time")
+    for e, p in zip(enemies, players):
+        if p.get("isDead"):
+            left = p.get("respawnTimer")
+            e["where"] = "죽음 · %d초 뒤 부활" % round(left) if isinstance(left, (int, float)) and left > 0 else "죽음"
+            e["where_now"] = False
+            continue
         m = seen.get(e.get("champion_id"))
-        if m is not None:
-            e["where"], e["where_now"] = where_text(m)
+        if m is None:
+            continue
+        died = _last_death(event_list, p)
+        if (died is not None and not m.get("visible") and m.get("ago") is not None and now is not None
+                and now - m["ago"] < died):
+            e["where"], e["where_now"] = "부활 뒤 미니맵에서 아직 못 봄", False
+            continue
+        e["where"], e["where_now"] = where_text(m)
 
 
 def roster_for_feed(dd, data):
@@ -276,7 +309,10 @@ def ingame_view(dd, builds, threats, data, snap=None):
         _enemy(dd, threats, dd.champion_id_from_player(e), build)
         for e in enemy_players
     ]
-    _attach_minimap(view["enemies"], snap)
+    event_list = liveclient.events(data)
+    if snap and now is not None:
+        snap = dict(snap, game_time=now)
+    _attach_minimap(view["enemies"], snap, enemy_players, event_list)
     view["objectives"] = _objectives(data)
     view["cooldowns"] = _cooldowns(snap)
     seen = len((snap or {}).get("enemy_bars") or [])
