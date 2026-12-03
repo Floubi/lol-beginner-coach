@@ -16,6 +16,8 @@ except ImportError:          # 화면 읽기 조각이 없어도 오버레이는
 
 DRAGON_FIRST_SPAWN = 300.0
 DRAGON_RESPAWN = 300.0
+ELDER_RESPAWN = 360.0      # 영혼이 나온 뒤 장로 드래곤(첫 장로·다음 장로 모두 6분)
+SOUL_AT = 4
 BARON_FIRST_SPAWN = 1200.0
 BARON_RESPAWN = 360.0
 
@@ -199,6 +201,31 @@ def _sigmoid(x):
     return 1.0 / (1.0 + math.exp(-x))
 
 
+def _odds(tg, me, enemies):
+    """(이 판 상대일 때 살 확률, 보통 상대일 때 살 확률)"""
+    base = tg["intercept"] + tg["me"][me]
+    return (_sigmoid(base + sum(tg.get("enemy", {}).get(k, 0.0) for k in enemies)),
+            _sigmoid(base + tg["avg_enemy"]))
+
+
+def boots_odds(dd, plan, champ_id, position, enemy_ids):
+    """2단계 신발(판금·헤르메스 등 상황 모델이 있는 것)마다 이 판 상대일 때 고수가 살 확률. {id: p}
+
+    평소 신발이 이 중 하나면 확률이 높은 쪽으로 바꾼다. 규칙 문턱(0.4)을 못 넘어도 둘 중 고르기는 됨:
+    lol-builds eval_boots.py 시험 경기 1,765명에서 평소 신발 71.0% → 높은 쪽 73.7% 적중.
+    """
+    sit = (plan or {}).get("situational") or {}
+    if not champ_id or not position:
+        return {}
+    me = "%s|%s" % (champ_id.lower(), position.upper())
+    enemies = [e.lower() for e in enemy_ids or [] if e]
+    out = {}
+    for k, tg in (sit.get("targets") or {}).items():
+        if tg.get("boots") and me in tg.get("me", {}) and BASIC_BOOTS in dd.item_components(int(k)):
+            out[int(k)] = _odds(tg, me, enemies)[0]
+    return out
+
+
 def situational_picks(dd, plan, champ_id, position, enemy_ids):
     """상대 조합 때문에 고수들이 평소보다 확실히 더 사는 아이템.
 
@@ -216,10 +243,8 @@ def situational_picks(dd, plan, champ_id, position, enemy_ids):
     for tg in (sit.get("targets") or {}).values():
         if me not in tg.get("me", {}):
             continue          # 이 챔피언+자리 경기가 학습에 없으면 모른다
-        base = tg["intercept"] + tg["me"][me]
         coef = {k: tg.get("enemy", {}).get(k, 0.0) for k in enemies}
-        p_now = _sigmoid(base + sum(coef.values()))
-        p_avg = _sigmoid(base + tg["avg_enemy"])
+        p_now, p_avg = _odds(tg, me, enemies)
         if p_now < t or p_now - p_avg < d:
             continue
         if tg["kind"] == "group":
@@ -363,6 +388,13 @@ def plan_items(dd, build, owned_ids, game_time=None, enemy_ids=(), champ_id=None
         cores.insert(min(at + inserted, len(cores)), entry)
         inserted += 1
 
+    if boots is not None and boots_pick is None and not has_boots:
+        odds = boots_odds(dd, plan, champ_id, position, enemy_ids)
+        best = max(odds, key=odds.get) if boots in odds else boots
+        if best != boots and odds[best] > odds[boots]:
+            boots_pick = {"why": "이 상대면 고수가 %s보다 이걸 더 삼 (%d%% 대 %d%%)" % (
+                dd.item_name(boots), round(odds[best] * 100), round(odds[boots] * 100))}
+            boots = best
     if boots is not None and not has_boots and not owns(dd, owned, boots):
         bp = boots_pick
         b = {"id": boots, "note": note(boots), "why": bp["why"] if bp else "",

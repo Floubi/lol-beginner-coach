@@ -181,9 +181,13 @@ def _objectives(data):
     for key, name, event_name, first, respawn in OBJECTIVES:
         row = {"key": key, "name": name, "state": "unknown"}
         if now is not None and event_list is not None:
-            kills = [e["EventTime"] for e in event_list
+            kills = [e for e in event_list
                      if e.get("EventName") == event_name and e.get("EventTime") is not None]
-            spawn = max(kills) + respawn if kills else first
+            if key == "dragon" and _soul_taken(data, kills):
+                # 한 팀이 영혼을 얻으면 그 뒤로는 장로 드래곤만 나온다(6분 뒤, 잡혀도 다시 6분)
+                row["name"] = "장로 드래곤"
+                respawn = buildlogic.ELDER_RESPAWN
+            spawn = max(e["EventTime"] for e in kills) + respawn if kills else first
             if now >= spawn:
                 row["state"] = "up"
             else:
@@ -191,6 +195,27 @@ def _objectives(data):
                            remaining=buildlogic.remaining_ko(spawn - now))
         out.append(row)
     return out
+
+
+def _soul_taken(data, dragon_kills):
+    """한 팀이 원소 드래곤을 SOUL_AT 마리 잡았나. 잡은 사람 이름으로 팀을 가린다."""
+    team_of = {}
+    for p in data.get("allPlayers") or []:
+        for k in ("riotId", "riotIdGameName", "summonerName"):
+            if p.get(k):
+                team_of[p[k]] = p.get("team")
+                team_of[p[k].split("#")[0]] = p.get("team")
+    count = {}
+    elemental = 0
+    for e in dragon_kills:
+        if e.get("DragonType") == "Elder":
+            return True
+        elemental += 1
+        side = team_of.get(e.get("KillerName") or "")
+        if side:
+            count[side] = count.get(side, 0) + 1
+    # 이름을 못 맞춰도 3+3 다음 마리는 반드시 영혼
+    return max(count.values(), default=0) >= buildlogic.SOUL_AT or elemental >= 2 * buildlogic.SOUL_AT - 1
 
 
 def _cooldowns(snap):

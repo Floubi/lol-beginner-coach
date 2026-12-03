@@ -147,6 +147,18 @@ def main():
     ITEMS[9001] = ("두 개", 2000, [2420, 2420], [])
     left, _ = buildlogic.purchase_status(DD(), 9001, [2420], 0)
     assert left == 1500, left
+    # 18) 빌드 신발이 판금인데, 상대 조합으로는 헤르메스 확률이 더 높으면(둘 다 0.4 못 넘어도) 헤르메스로
+    with_steel = dict(BUILD, items=[dict(e, id=3047) if e["id"] == 3020 else e for e in BUILD["items"]])
+    two = dict(PLAN, situational=dict(PLAN["situational"], targets={
+        "3111": target("item", {"veigar": 1.0}, items=[3111], boots=True),
+        "3047": target("item", {"zed": 1.0}, items=[3047], boots=True)}))
+    got, r = ids([100], enemies=["Veigar"], build=with_steel, plan=two)
+    assert 3111 in got and 3047 not in got, got
+    why = next(e["why"] for e in r if e["id"] == 3111)
+    assert "판금" in why and "%" in why, why
+    # 19) 판금 쪽이 더 높으면 그대로
+    got, r = ids([100], enemies=["Zed"], build=with_steel, plan=two)
+    assert 3047 in got and 3111 not in got, got
     print("PASS")
 
 
