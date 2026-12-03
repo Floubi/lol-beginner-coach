@@ -43,7 +43,18 @@ def view(where):
 
 
 def main():
+    from PyQt5.QtGui import QFont, QFontDatabase
     app = QApplication(sys.argv)
+    # 앱(app.py run_gui)과 같은 글꼴·테마. 이게 없으면 그림이 실제와 달라 눈 확인이 쓸모없다.
+    fams = set(QFontDatabase().families())
+    fam = next((f for f in ("Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Noto Sans CJK KR") if f in fams), None)
+    if fam:
+        f = QFont(fam)
+        f.setPixelSize(14)
+        app.setFont(f)
+    with open(os.path.join(HERE, "theme.qss"), encoding="utf-8") as fh:
+        app.setStyleSheet(fh.read())
+    print("platform", app.platformName(), "font", fam, "families", len(fams))
     from widgets.ingame_panel import IngamePanel
     p = IngamePanel(StubDD())
     p.resize(360, 640)

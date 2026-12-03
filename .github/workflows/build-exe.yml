@@ -23,7 +23,7 @@ jobs:
 
       - name: Smoke test (panel offscreen, screen-reading imports)
         env:
-          QT_QPA_PLATFORM: offscreen
+          QT_QPA_PLATFORM: windows   # offscreen 은 Windows 에서 글꼴을 못 찾아 글자 없는 그림이 나옴(12-03)
         run: |
           python -c "import cv2, mss, screenfeed, hud.minimap_live, hud.reader; print('hud imports ok')"
           python tests/smoke_ingame_panel.py
