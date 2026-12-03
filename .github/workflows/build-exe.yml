@@ -3,7 +3,7 @@ name: Build Windows exe
 on:
   workflow_dispatch:
   push:
-    branches: [bugfix-opus-review, minimap-live]
+    branches: [bugfix-opus-review, minimap-live, items-skills]
     paths-ignore: ['**.md']
 
 jobs:
