@@ -53,6 +53,9 @@ class IngamePanel(Panel):
         self.item_name = label("", "strong")
         self.item_cost = label("", "gold")
         self.item_progress = label("", "ok")
+        # 돈이 모자랄 때 이번에 상점에서 살 부품(초보는 '뭘 사야 하나'를 여기서 본다)
+        self.item_part = label("", "ok", wrap=True)
+        self.item_part.hide()
         self.item_note = label("", "muted", wrap=True)
         # 상대 조합 때문에 앞으로 당긴 아이템이면 그 이유(경기 자료 수치)
         self.item_why = label("", "warn", wrap=True)
@@ -65,6 +68,7 @@ class IngamePanel(Panel):
         text = vbox(2)
         text.addLayout(name_row)
         text.addWidget(self.item_progress)
+        text.addWidget(self.item_part)
         row = hbox(10)
         row.addWidget(self.item_icon, 0, Qt.AlignTop)
         row.addLayout(text, 1)
@@ -177,6 +181,7 @@ class IngamePanel(Panel):
             self.item_cost.setText("")
             self.item_name.setText("추천 아이템을 다 샀음")
             self.item_progress.hide()
+            self.item_part.hide()
             self.item_note.setText("남는 돈은 제어 와드랑 물약에 쓸 것")
             self.item_note.show()
             self.item_why.hide()
@@ -187,7 +192,9 @@ class IngamePanel(Panel):
             self.item_icon.setPixmap(icon_pixmap(self.dd.item_icon_path(item["id"]), 36))
         self.item_icon.show()
         self.item_name.setText(item["name"])
-        self.item_cost.setText("%dG" % item["cost"])
+        left = item.get("left", item["cost"])
+        # 부품을 이미 가졌으면 실제로 더 낼 값을 보인다(상점도 그만큼만 받는다)
+        self.item_cost.setText("%dG" % item["cost"] if left >= item["cost"] else "남은 %dG" % left)
         gold = data.get("gold", 0)
         if item["short"] <= 0:
             text, role = "지금 %dG — 살 수 있음" % gold, "ok"
@@ -197,6 +204,10 @@ class IngamePanel(Panel):
         if self.item_progress.property("role") != role:
             restyle(self.item_progress, role=role)
         self.item_progress.show()
+        part = item.get("part")
+        if part:
+            self.item_part.setText("지금 살 것: %s (%dG)" % (part["name"], part["cost"]))
+        self.item_part.setVisible(bool(part))
         self.item_note.setText(item["note"])
         self.item_note.setVisible(bool(item["note"]))
         self.item_why.setText(item.get("why") or "")

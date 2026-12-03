@@ -35,7 +35,8 @@ def view(where):
     return {
         "clock": "12:34", "found_me": True, "champion_name": "헤카림", "has_build": True,
         "gold": 1200, "next_item": {"id": 3071, "name": "칠흑의 양날 도끼", "cost": 3000,
-                                    "short": 1800, "note": ""},
+                                    "short": 1800, "note": "", "left": 3000,
+                                    "part": {"id": 3133, "name": "콜필드의 전투 망치", "cost": 1050}},
         "objectives": [{"key": "dragon", "name": "드래곤", "state": "wait",
                         "spawn_at": "15:00", "remaining": "2:26"}],
         "enemies": enemies, "cooldowns": None, "enemies_on_screen": 0,

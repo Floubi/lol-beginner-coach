@@ -13,7 +13,12 @@ import buildlogic  # noqa: E402
 
 # id: (이름, 값, 부품, 태그)
 ITEMS = {
-    1056: ("도란의 반지", 400, [], []),
+    1056: ("도란의 반지", 400, [], ["Lane"]),
+    1055: ("도란의 검", 450, [], ["Lane"]),
+    2003: ("체력 물약", 50, [], ["Consumable", "Lane"]),
+    1058: ("큰 지팡이", 1250, [], []),
+    2420: ("팔목 보호대", 500, [], []),
+    3157: ("존야", 3250, [1058, 2420], []),
     1001: ("장화", 300, [], ["Boots"]),
     3020: ("마법사의 신발", 1100, [1001], ["Boots"]),
     3111: ("헤르메스", 1250, [1001], ["Boots"]),
@@ -37,6 +42,9 @@ class DD:
 
     def item_components(self, i):
         return ITEMS.get(int(i), ("", 0, [], []))[2]
+
+    def item_into(self, i):
+        return [k for k, v in ITEMS.items() if int(i) in v[2]]
 
     def item_tags(self, i):
         return ITEMS.get(int(i), ("", 0, [], []))[3]
@@ -117,6 +125,28 @@ def main():
     # 11) 다 샀으면 빈 목록
     got, _ = ids([100, 200, 300, 400, 3020], plan={})
     assert got == [], got
+    # 12) 다른 시작 아이템(도란의 검)을 샀으면 2분 전이어도 도란의 반지를 또 권하지 않는다. 물약만 샀으면 권한다
+    got, _ = ids([1055], t=40)
+    assert 1056 not in got, got
+    got, _ = ids([2003], t=40)
+    assert got[0] == 1056, got
+    # 13) 남은 값은 가진 부품을 뺀다: 존야 3250 - 큰 지팡이 1250 - 팔목 보호대 500 = 1500
+    left, part = buildlogic.purchase_status(DD(), 3157, [1058, 2420, 100], 600)
+    assert (left, part) == (1500, None), (left, part)
+    # 14) 돈이 모자라면 지금 살 수 있는 가장 비싼 부품: 1300골드면 큰 지팡이(1250)
+    left, part = buildlogic.purchase_status(DD(), 3157, [], 1300)
+    assert left == 3250 and part == (1058, 1250), (left, part)
+    # 16) 부품으로 절반 이상 낸 아이템(존야: 큰 지팡이+팔목 보호대 = 1750/3250)은 맨 앞, 이유에 남은 값
+    with_z = dict(BUILD, items=BUILD["items"] + [{"id": 3157, "note": "z"}])
+    got, r = ids([100, 3020, 1058, 2420], build=with_z)
+    assert got[0] == 3157 and r[0]["source"] == "started" and "1500G" in r[0]["why"], r[0]
+    # 17) 부품 조금(팔목 보호대 500/3250)만이면 원래 순서
+    got, _ = ids([100, 3020, 2420], build=with_z)
+    assert got[0] == 300, got
+    # 15) 같은 부품 두 개가 필요할 때 가진 하나만 뺀다(상점처럼 하나씩)
+    ITEMS[9001] = ("두 개", 2000, [2420, 2420], [])
+    left, _ = buildlogic.purchase_status(DD(), 9001, [2420], 0)
+    assert left == 1500, left
     print("PASS")
 
 

@@ -126,6 +126,43 @@ def threat_line(dd, threats, champion_id, build):
     return "  %s — %s" % (name, text)
 
 
+def is_starter(dd, item_id):
+    """시작 아이템(도란 3종·수확의 낫·서폿템·정글 펫 등): 라인/정글 표시, 소모품 아님, 500골드 이하, 더 커지지 않음."""
+    tags = dd.item_tags(item_id)
+    return (("Lane" in tags or "Jungle" in tags) and "Consumable" not in tags
+            and 0 < dd.item_cost(item_id) <= 500 and not dd.item_into(item_id))
+
+
+def purchase_status(dd, item_id, owned_ids, gold):
+    """(남은 값, 지금 살 부품) — 가진 부품은 상점처럼 빼고 센다.
+
+    남은 값: 가진 부품을 뺀 실제로 더 내야 할 골드. 존야(3250)를 팔목 보호대·큰 지팡이와 함께 가졌으면 450.
+    지금 살 부품: 남은 값이 지금 골드보다 크면, 아직 없는 부품 중 지금 살 수 있는 가장 비싼 것 (id, 값). 없으면 None.
+    """
+    pool = [int(i) for i in owned_ids or []]
+    parts_left = []
+
+    def walk(i, depth):
+        if depth and i in pool:
+            pool.remove(i)
+            return 0
+        parts = dd.item_components(i) if depth < 5 else []
+        rest = dd.item_cost(i) - sum(dd.item_cost(p) for p in parts)
+        left = rest + sum(walk(p, depth + 1) for p in parts)
+        if depth:
+            parts_left.append((left, i))
+        return left
+
+    left = walk(int(item_id), 0)
+    part = None
+    if left > gold:
+        fit = [x for x in parts_left if 0 < x[0] <= gold]
+        if fit:
+            cost, pid = max(fit)
+            part = (pid, cost)
+    return left, part
+
+
 def owns(dd, owned_ids, item_id):
     item_id = int(item_id)
     if item_id in SUPPORT_QUEST_ITEMS:
@@ -150,6 +187,7 @@ STARTER_UNTIL = 120.0   # 2분이 지나면 시작 아이템은 안 보여 준�
 PATH_MIN = 2            # 같은 코어 조합 경기가 이보다 적으면 조건을 줄여 다시 센다. 검증 경기로 고름(1:54.1% 2:53.2% 5:50.6%), 한 판짜리 이상한 빌드는 피하려고 2
 SIT_MAX = 2             # 상대 조합 대응 아이템은 한 번에 2개까지만 끼워 넣는다
 BASIC_BOOTS = 1001
+STARTED_SHARE = 0.5     # 부품으로 이만큼(값의 비율) 이미 냈으면 '시작한 아이템'으로 보고 먼저 끝내게 한다
 
 
 def _is_boots(dd, item_id):
@@ -235,7 +273,8 @@ def plan_items(dd, build, owned_ids, game_time=None, enemy_ids=(), champ_id=None
     - 산 것은 빠진다. 시작 아이템은 STARTER_UNTIL 전·안 가졌을 때만.
     - 코어 순서는 고수 경로를 따른다(내가 실제로 산 코어 조합 기준). 경로 자료가 없으면 빌드 순서.
     - 상대 조합 대응: 확실한 것만 끼워 넣거나, 같이 안 사는 아이템과 바꿔 넣는다.
-    source: start / boots / path / base / situational
+    - 부품으로 값의 절반 이상을 이미 냈으면 그 아이템을 맨 앞에(시작한 것 먼저 끝내기).
+    source: start / boots / path / base / situational / started
     """
     owned = [int(i) for i in owned_ids or []]
     owned_set = set(owned)
@@ -275,7 +314,8 @@ def plan_items(dd, build, owned_ids, game_time=None, enemy_ids=(), champ_id=None
             cores_base.append(i)
 
     out = []
-    early = game_time is None or game_time < STARTER_UNTIL
+    # 2분 전이고, 시작 아이템을 아직 하나도 안 가졌을 때만(도란의 검을 샀는데 도란의 방패를 또 권하지 않게)
+    early = (game_time is None or game_time < STARTER_UNTIL) and not any(is_starter(dd, i) for i in owned)
     for i in starters:
         if early and not owns(dd, owned, i):
             out.append({"id": i, "note": note(i), "why": "", "source": "start"})
@@ -328,6 +368,24 @@ def plan_items(dd, build, owned_ids, game_time=None, enemy_ids=(), champ_id=None
         b = {"id": boots, "note": note(boots), "why": bp["why"] if bp else "",
              "source": "situational" if bp else "boots"}
         cores.insert(max(0, min(boots_after - len(have), len(cores))), b)
+
+    # 시작한 것 먼저 끝내기: 부품으로 값의 절반 이상을 이미 냈으면 그 아이템이 맨 앞(고수도 거의 그렇게 산다:
+    # 12-03 재생 시험에서 아트록스가 갈라진 하늘 부품을 다 모았는데 쇼진의 창을 권했고, 실제로는 갈라진 하늘을 샀다)
+    started = []
+    for i in universe | set(cores_base) | {p["id"] for p in picks}:
+        cost = dd.item_cost(i)
+        if cost < 2000 or owns(dd, owned, i) or clashes(i, owned_set) or _is_boots(dd, i):
+            continue
+        left, _ = purchase_status(dd, i, owned, 0)
+        if cost - left >= cost * STARTED_SHARE:
+            started.append((left, i))
+    if started:
+        left, i = min(started)
+        k = next((k for k, c in enumerate(cores) if c["id"] == i), None)
+        entry = cores.pop(k) if k is not None else {"id": i, "note": note(i)}
+        entry = dict(entry, source="started", why="부품을 이미 모았음. %dG만 더 내면 완성" % left)
+        cores = [c for c in cores if frozenset((c["id"], i)) not in excl]
+        cores.insert(0, entry)
     out += cores
     return out[:count]
 

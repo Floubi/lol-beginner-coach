@@ -238,10 +238,12 @@ def ingame_view(dd, builds, threats, data, snap=None):
     if plan:
         entry = plan[0]
         cost = dd.item_cost(entry["id"])
+        left, part = buildlogic.purchase_status(dd, entry["id"], liveclient.owned_item_ids(player), gold)
         view["next_item"] = {
-            "id": entry["id"], "name": dd.item_name(entry["id"]), "cost": cost,
-            "short": max(0, cost - gold), "note": entry.get("note") or "",
+            "id": entry["id"], "name": dd.item_name(entry["id"]), "cost": cost, "left": left,
+            "short": max(0, left - gold), "note": entry.get("note") or "",
             "why": entry.get("why") or "",
+            "part": {"id": part[0], "name": dd.item_name(part[0]), "cost": part[1]} if part else None,
         }
         view["then_items"] = [{"id": e["id"], "name": dd.item_name(e["id"]), "cost": dd.item_cost(e["id"]),
                                "why": e.get("why") or ""} for e in plan[1:]]
