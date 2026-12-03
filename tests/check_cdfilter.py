@@ -89,6 +89,15 @@ try:
     check("세 자리 플래시를 두 자리로 안 읽음", all(r >= 100 for r in got))
     check("플래시 4장 중 3장 이상 읽음, 각각 10초 안", len(got) >= 3 and all(
         abs(r - tr) <= 10 for tr, r in reads if r is not None))
+    # 10. 스킬 칸: 숫자가 위 마나 소모량·밝은 그림과 붙어도 '됨'이 아니어야 한다(12-03 전엔 7·11 이 보이는데 됨).
+    #     진짜 준비된 칸은 그대로 됨.
+    ab = {}
+    for name in ("w7", "w11", "ready_q", "ready_q2"):
+        im = cv2.imread(os.path.join(HERE, "tests", "data", "ability_%s.png" % name))
+        ab[name] = cooldown.read_slot(im)
+    print("   스킬 칸:", {k: (v.ready, v.cd) for k, v in ab.items()})
+    check("붙은 숫자 7·11 을 읽음", ab["w7"].cd == 7.0 and ab["w11"].cd == 11.0)
+    check("준비된 칸은 됨", ab["ready_q"].ready and ab["ready_q2"].ready)
 except ImportError as exc:
     check("cv2 필요: %s" % exc, False)
 

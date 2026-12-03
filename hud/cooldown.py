@@ -44,6 +44,11 @@ def read_slot(crop, ready_v=0.33, learn_v=0.16, spell=False):
     # 소환사 주문의 세 자리(153 등)는 칸 너비를 거의 다 쓴다. 옆을 12% 깎으면 앞의 '1'이 잘려
     # 가늘어진 채 버려져 53 으로 읽힌다(12-03 실측, 플래시 153·139·133·123 이 전부 두 자리로). 숫자만 옆을 덜 깎는다.
     cd = read_cd(_inner(crop, side=0.04) if spell else a, min_h=0.26 if spell else 0.42)
+    if cd is None and not spell:
+        # 쿨다운 숫자가 위쪽 마나 소모량 조각이나 밝은 쿨다운 부채꼴 그림과 한 덩어리로 붙으면 글자로 안 잡혀
+        # 밝은 칸이 '됨'으로 읽힌다(12-03 실측: 108·11·7 이 보이는데 됨). 위를 25% 더 깎아 한 번 더 읽는다.
+        # 4영상: 확실히 돌던 순간 227개 중 134개를 새로 읽음(틀림 23), 진짜 준비된 칸 4663개 중 헛숫자 7개.
+        cd = read_cd(a[int(round(a.shape[0] * 0.25)):], min_h=0.42)
     # 쿨다운 숫자가 밝아서 평균을 올리므로, 숫자가 보이면 준비됨이 아니다
     ready = cd is None and v >= ready_v
     learned = v >= learn_v or cd is not None
