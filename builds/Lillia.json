@@ -88,7 +88,7 @@
    "note": "스킬 맞은 상대가 느려져서 못 도망감. 체력도 같이 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 52경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 84경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -121,5 +121,95 @@
     "note": "스킬 맞은 상대가 느려져서 못 도망감. 체력도 같이 올라감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 42,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 34,
+   "share": 81.0,
+   "winrate": 44.1
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 40,
+   "share": 95.2,
+   "winrate": 42.5
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 40,
+    "share": 95.2
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 2,
+    "share": 4.8
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "정글": {
+   "games": 42,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 34,
+    "share": 81.0,
+    "winrate": 44.1
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 40,
+    "share": 95.2,
+    "winrate": 42.5
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 40,
+     "share": 95.2
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 2,
+     "share": 4.8
+    }
+   ]
+  }
  }
 }

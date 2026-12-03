@@ -92,7 +92,7 @@
    "note": "움직이면 충전됨. 충전된 평타는 사거리가 늘고 더 아픔"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 264경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 546경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -129,5 +129,77 @@
     "note": "움직이면 충전됨. 충전된 평타는 사거리가 늘고 더 아픔"
    }
   ]
+ },
+ "skill_order": {
+  "games": 318,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 193,
+   "share": 60.7,
+   "winrate": 54.4
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 318,
+   "share": 100.0,
+   "winrate": 53.1
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 318,
+    "share": 100.0
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "바텀(원딜)": {
+   "games": 316,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 192,
+    "share": 60.8,
+    "winrate": 54.7
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 316,
+    "share": 100.0,
+    "winrate": 53.5
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 316,
+     "share": 100.0
+    }
+   ]
+  }
  }
 }

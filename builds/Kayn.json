@@ -92,7 +92,7 @@
    "note": "상대 방어력을 35% 무시함. 체력 반 밑인 상대는 스킬 맞으면 느려짐"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 37경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 69경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -129,5 +129,95 @@
     "note": "상대 방어력을 35% 무시함. 체력 반 밑인 상대는 스킬 맞으면 느려짐"
    }
   ]
+ },
+ "skill_order": {
+  "games": 47,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 21,
+   "share": 44.7,
+   "winrate": 57.1
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 41,
+   "share": 87.2,
+   "winrate": 48.8
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 41,
+    "share": 87.2
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 6,
+    "share": 12.8
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "정글": {
+   "games": 45,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 20,
+    "share": 44.4,
+    "winrate": 55.0
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 39,
+    "share": 86.7,
+    "winrate": 46.2
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 39,
+     "share": 86.7
+    },
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 6,
+     "share": 13.3
+    }
+   ]
+  }
  }
 }

@@ -118,11 +118,11 @@
    "note": "평타가 대상 뒤에 있는 적까지 닿음. 체력도 많이 올라감"
   },
   {
-   "id": 8020,
-   "note": "주변 적이 받는 마법 피해가 12% 늘어남. 주문력 아군이 많을 때"
+   "id": 3143,
+   "note": "치명타로 받는 피해가 30% 줄어듦. 쓰면 주변 적이 느려짐"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 40경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 59경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -155,9 +155,117 @@
     "note": "평타가 대상 뒤에 있는 적까지 닿음. 체력도 많이 올라감"
    },
    {
-    "id": 8020,
-    "note": "주변 적이 받는 마법 피해가 12% 늘어남. 주문력 아군이 많을 때"
+    "id": 3143,
+    "note": "치명타로 받는 피해가 30% 줄어듦. 쓰면 주변 적이 느려짐"
    }
   ]
+ },
+ "skill_order": {
+  "games": 39,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 30,
+   "share": 76.9,
+   "winrate": 50.0
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 33,
+   "share": 84.6,
+   "winrate": 48.5
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 33,
+    "share": 84.6
+   },
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 4,
+    "share": 10.3
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 2,
+    "share": 5.1
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 31,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 26,
+    "share": 83.9,
+    "winrate": 53.8
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 26,
+    "share": 83.9,
+    "winrate": 53.8
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 26,
+     "share": 83.9
+    },
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 4,
+     "share": 12.9
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 1,
+     "share": 3.2
+    }
+   ]
+  }
  }
 }

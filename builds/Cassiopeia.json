@@ -144,11 +144,11 @@
    "note": "스킬 맞은 상대가 느려져서 못 도망감. 체력도 같이 올라감"
   },
   {
-   "id": 3102,
-   "note": "주문력이랑 마법 저항력 올라가고 상대 스킬 하나를 막아 줌"
+   "id": 6653,
+   "note": "스킬 맞은 상대가 계속 타서 체력이 깎임. 단단한 상대에게 좋음"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 13경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 45경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -177,9 +177,99 @@
     "note": "스킬 맞은 상대가 느려져서 못 도망감. 체력도 같이 올라감"
    },
    {
-    "id": 3102,
-    "note": "주문력이랑 마법 저항력 올라가고 상대 스킬 하나를 막아 줌"
+    "id": 6653,
+    "note": "스킬 맞은 상대가 계속 타서 체력이 깎임. 단단한 상대에게 좋음"
    }
   ]
+ },
+ "skill_order": {
+  "games": 47,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "E"
+   ],
+   "games": 16,
+   "share": 34.0,
+   "winrate": 56.2
+  },
+  "max": {
+   "keys": [
+    "E",
+    "Q",
+    "W"
+   ],
+   "games": 46,
+   "share": 97.9,
+   "winrate": 52.2
+  },
+  "max_options": [
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 46,
+    "share": 97.9
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 1,
+    "share": 2.1
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "미드": {
+   "games": 35,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "E"
+    ],
+    "games": 12,
+    "share": 34.3,
+    "winrate": 41.7
+   },
+   "max": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 34,
+    "share": 97.1,
+    "winrate": 41.2
+   },
+   "max_options": [
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 34,
+     "share": 97.1
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 1,
+     "share": 2.9
+    }
+   ]
+  }
  }
 }

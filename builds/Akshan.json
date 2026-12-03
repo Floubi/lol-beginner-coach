@@ -88,7 +88,7 @@
    "note": "움직이면 충전됨. 충전된 평타는 사거리가 늘고 더 아픔"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 15경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 46경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -121,5 +121,113 @@
     "note": "움직이면 충전됨. 충전된 평타는 사거리가 늘고 더 아픔"
    }
   ]
+ },
+ "skill_order": {
+  "games": 44,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "Q"
+   ],
+   "games": 22,
+   "share": 50.0,
+   "winrate": 54.5
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 38,
+   "share": 86.4,
+   "winrate": 52.6
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 38,
+    "share": 86.4
+   },
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 3,
+    "share": 6.8
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 2,
+    "share": 4.5
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "미드": {
+   "games": 34,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "Q"
+    ],
+    "games": 17,
+    "share": 50.0,
+    "winrate": 58.8
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 30,
+    "share": 88.2,
+    "winrate": 56.7
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 30,
+     "share": 88.2
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 2,
+     "share": 5.9
+    },
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 2,
+     "share": 5.9
+    }
+   ]
+  }
  }
 }

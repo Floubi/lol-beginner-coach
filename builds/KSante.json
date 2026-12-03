@@ -84,11 +84,11 @@
    "note": "평타로 맞으면 때린 상대가 아프고 회복량이 깎임"
   },
   {
-   "id": 2504,
-   "note": "마법 저항력 80. 15초 동안 마법 피해 안 맞으면 보호막이 생김"
+   "id": 4401,
+   "note": "마법 피해를 여러 번 맞으면 마법 저항력이 더 올라가고 빨라짐"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 74경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 146경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -117,9 +117,99 @@
     "note": "평타로 맞으면 때린 상대가 아프고 회복량이 깎임"
    },
    {
-    "id": 2504,
-    "note": "마법 저항력 80. 15초 동안 마법 피해 안 맞으면 보호막이 생김"
+    "id": 4401,
+    "note": "마법 피해를 여러 번 맞으면 마법 저항력이 더 올라가고 빨라짐"
    }
   ]
+ },
+ "skill_order": {
+  "games": 84,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 47,
+   "share": 56.0,
+   "winrate": 48.9
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 69,
+   "share": 82.1,
+   "winrate": 46.4
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 69,
+    "share": 82.1
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 15,
+    "share": 17.9
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 81,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 44,
+    "share": 54.3,
+    "winrate": 50.0
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 68,
+    "share": 84.0,
+    "winrate": 47.1
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 68,
+     "share": 84.0
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 13,
+     "share": 16.0
+    }
+   ]
+  }
  }
 }

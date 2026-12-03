@@ -84,15 +84,11 @@
    "note": "체력 많고 단단한 상대를 뚫고 때림"
   },
   {
-   "id": 3085,
-   "note": "평타가 옆에 있는 적 둘에게도 같이 날아감"
-  },
-  {
    "id": 3026,
    "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 75경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 154경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -121,13 +117,117 @@
     "note": "체력 많고 단단한 상대를 뚫고 때림"
    },
    {
-    "id": 3085,
-    "note": "평타가 옆에 있는 적 둘에게도 같이 날아감"
-   },
-   {
     "id": 3026,
     "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 87,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "W",
+    "Q",
+    "Q"
+   ],
+   "games": 34,
+   "share": 39.1,
+   "winrate": 70.6
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 71,
+   "share": 81.6,
+   "winrate": 52.1
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 71,
+    "share": 81.6
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 12,
+    "share": 13.8
+   },
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 3,
+    "share": 3.4
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "바텀(원딜)": {
+   "games": 85,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "W",
+     "Q",
+     "Q"
+    ],
+    "games": 33,
+    "share": 38.8,
+    "winrate": 69.7
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 69,
+    "share": 81.2,
+    "winrate": 52.2
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 69,
+     "share": 81.2
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 12,
+     "share": 14.1
+    },
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 3,
+     "share": 3.5
+    }
+   ]
+  }
  }
 }

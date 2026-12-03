@@ -941,5 +941,58 @@
   }
  },
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
- "rune_order_from": "클라이언트 추천 순서"
+ "rune_order_from": "클라이언트 추천 순서",
+ "skill_order": {
+  "games": 27,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 8,
+   "share": 29.6,
+   "winrate": 37.5
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 9,
+   "share": 33.3,
+   "winrate": 22.2
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 9,
+    "share": 33.3
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 8,
+    "share": 29.6
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 6,
+    "share": 22.2
+   }
+  ]
+ }
 }

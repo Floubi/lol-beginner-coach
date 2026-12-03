@@ -165,6 +165,11 @@ def champ_select_view(dd, builds, threats, session, applier=None, auto_apply=Tru
         "items": _items(dd, build),
         "skill_line": buildlogic.skill_order_line(build),
         "apply": apply_status(applier, session, auto_apply),
+        # 상대 픽이 보이면: 그 조합 때문에 고수들이 평소보다 훨씬 많이 사는 아이템
+        "situational": [{"id": p["id"], "name": dd.item_name(p["id"]), "why": p["why"]}
+                        for p in buildlogic.situational_picks(
+                            dd, builds.get("_itemplan"), my_id, position,
+                            [dd.champion_id_from_key(k) for k in enemy_keys])],
     })
     return view
 
@@ -222,18 +227,27 @@ def ingame_view(dd, builds, threats, data, snap=None):
     view["skill_line"] = buildlogic.skill_order_line(build)
     view["has_build"] = my_id in builds
     gold = liveclient.current_gold(data)
-    entry = buildlogic.next_purchase(dd, build, liveclient.owned_item_ids(player))
+    enemy_players = liveclient.enemies(data, player.get("team"))
+    plan = buildlogic.plan_items(
+        dd, build, liveclient.owned_item_ids(player), now,
+        [dd.champion_id_from_player(e) for e in enemy_players], my_id, player.get("position"),
+        builds.get("_itemplan"))
     view["gold"] = gold
     view["next_item"] = None
-    if entry is not None:
+    view["then_items"] = []
+    if plan:
+        entry = plan[0]
         cost = dd.item_cost(entry["id"])
         view["next_item"] = {
             "id": entry["id"], "name": dd.item_name(entry["id"]), "cost": cost,
             "short": max(0, cost - gold), "note": entry.get("note") or "",
+            "why": entry.get("why") or "",
         }
+        view["then_items"] = [{"id": e["id"], "name": dd.item_name(e["id"]), "cost": dd.item_cost(e["id"]),
+                               "why": e.get("why") or ""} for e in plan[1:]]
     view["enemies"] = [
         _enemy(dd, threats, dd.champion_id_from_player(e), build)
-        for e in liveclient.enemies(data, player.get("team"))
+        for e in enemy_players
     ]
     _attach_minimap(view["enemies"], snap)
     view["objectives"] = _objectives(data)

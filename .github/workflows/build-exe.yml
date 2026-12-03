@@ -27,6 +27,8 @@ jobs:
         run: |
           python -c "import cv2, mss, screenfeed, hud.minimap_live, hud.reader; print('hud imports ok')"
           python tests/smoke_ingame_panel.py
+          python tests/check_item_plan.py
+          python tests/check_skills.py
 
       - name: Upload smoke screenshot
         if: always()

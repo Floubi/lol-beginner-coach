@@ -92,7 +92,7 @@
    "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 37경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 76경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -129,5 +129,95 @@
     "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 45,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 30,
+   "share": 66.7,
+   "winrate": 40.0
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 44,
+   "share": 97.8,
+   "winrate": 45.5
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 44,
+    "share": 97.8
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 1,
+    "share": 2.2
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "정글": {
+   "games": 44,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 29,
+    "share": 65.9,
+    "winrate": 41.4
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 43,
+    "share": 97.7,
+    "winrate": 46.5
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 43,
+     "share": 97.7
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 1,
+     "share": 2.3
+    }
+   ]
+  }
  }
 }

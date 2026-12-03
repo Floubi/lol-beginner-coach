@@ -154,9 +154,10 @@ class Card(QFrame):
 def clear_layout(layout):
     while layout.count():
         item = layout.takeAt(0)
-        if item.widget() is not None:
-            item.widget().setParent(None)
-            item.widget().deleteLater()
+        w = item.widget()        # 한 번만 꺼낸다: 부모를 떼면 Python 참조 없는 위젯은 바로 지워져 다시 꺼내면 None
+        if w is not None:
+            w.setParent(None)
+            w.deleteLater()
         elif item.layout() is not None:
             clear_layout(item.layout())
 

@@ -118,7 +118,7 @@
    "note": "체력 많이 깎이면 큰 보호막이 생김. 체력이랑 공격력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 54경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 80경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -158,21 +158,168 @@
     "from_purchase_data": false
    },
    {
-    "id": 6692,
-    "note": "2초 안에 같은 적을 두 번 때리면 보호막이 생김"
+    "id": 3073,
+    "note": "궁 쿨이 빨리 돌아오고, 궁 쓰고 나면 빨라지고 공격 속도도 올라감"
    },
    {
     "id": 3047,
     "note": "방어력 신발. 평타로 받는 피해가 10% 줄어듦"
    },
    {
-    "id": 6610,
-    "note": "챔피언에게 처음 때리는 평타가 치명타로 들어가고 체력이 참"
+    "id": 3050,
+    "note": "궁 쓰면 주변에 폭풍이 생겨 적을 때리고 느리게 만듦"
    },
    {
     "id": 3053,
     "note": "체력 많이 깎이면 큰 보호막이 생김. 체력이랑 공격력도 올라감"
+   },
+   {
+    "id": 2525,
+    "note": "체력이 30% 밑으로 떨어지면 5초 동안 최대 체력이 늘고 체력이 참"
    }
   ]
+ },
+ "skill_order": {
+  "games": 67,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "W",
+    "Q",
+    "E"
+   ],
+   "games": 21,
+   "share": 31.3,
+   "winrate": 52.4
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 59,
+   "share": 88.1,
+   "winrate": 45.8
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 59,
+    "share": 88.1
+   },
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 6,
+    "share": 9.0
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 2,
+    "share": 3.0
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 36,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 20,
+    "share": 55.6,
+    "winrate": 55.0
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 34,
+    "share": 94.4,
+    "winrate": 61.8
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 34,
+     "share": 94.4
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 2,
+     "share": 5.6
+    }
+   ]
+  },
+  "서폿": {
+   "games": 25,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 15,
+    "share": 60.0,
+    "winrate": 26.7
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 19,
+    "share": 76.0,
+    "winrate": 15.8
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 19,
+     "share": 76.0
+    },
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 6,
+     "share": 24.0
+    }
+   ]
+  }
  }
 }

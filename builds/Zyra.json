@@ -112,9 +112,13 @@
   {
    "id": 3157,
    "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
+  },
+  {
+   "id": 3089,
+   "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 27경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 48경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -141,6 +145,10 @@
    {
     "id": 3157,
     "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
+   },
+   {
+    "id": 3089,
+    "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
    }
   ],
   "서폿": [
@@ -150,17 +158,164 @@
     "from_purchase_data": false
    },
    {
-    "id": 3020,
-    "note": "마법 피해가 더 잘 박힘"
-   },
-   {
     "id": 6653,
     "note": "스킬 맞은 상대가 계속 타서 체력이 깎임. 단단한 상대에게 좋음"
    },
    {
+    "id": 3020,
+    "note": "마법 피해가 더 잘 박힘"
+   },
+   {
     "id": 3116,
     "note": "스킬 맞은 상대가 느려져서 못 도망감. 체력도 같이 올라감"
+   },
+   {
+    "id": 3157,
+    "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
    }
   ]
+ },
+ "skill_order": {
+  "games": 61,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 41,
+   "share": 67.2,
+   "winrate": 56.1
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 39,
+   "share": 63.9,
+   "winrate": 51.3
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 39,
+    "share": 63.9
+   },
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 18,
+    "share": 29.5
+   },
+   {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 4,
+    "share": 6.6
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "정글": {
+   "games": 34,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 34,
+    "share": 100.0,
+    "winrate": 50.0
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 34,
+    "share": 100.0,
+    "winrate": 50.0
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 34,
+     "share": 100.0
+    }
+   ]
+  },
+  "서폿": {
+   "games": 26,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 15,
+    "share": 57.7,
+    "winrate": 53.3
+   },
+   "max": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 18,
+    "share": 69.2,
+    "winrate": 72.2
+   },
+   "max_options": [
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 18,
+     "share": 69.2
+    },
+    {
+     "keys": [
+      "E",
+      "W",
+      "Q"
+     ],
+     "games": 4,
+     "share": 15.4
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 4,
+     "share": 15.4
+    }
+   ]
+  }
  }
 }

@@ -118,7 +118,7 @@
    "note": "체력 많고 단단한 상대를 뚫고 때림"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 28경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 46경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -178,5 +178,166 @@
     "note": "치명타 피해가 크게 오름"
    }
   ]
+ },
+ "skill_order": {
+  "games": 54,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "W",
+    "Q",
+    "E"
+   ],
+   "games": 24,
+   "share": 44.4,
+   "winrate": 54.2
+  },
+  "max": {
+   "keys": [
+    "E",
+    "Q",
+    "W"
+   ],
+   "games": 19,
+   "share": 35.2,
+   "winrate": 47.4
+  },
+  "max_options": [
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 19,
+    "share": 35.2
+   },
+   {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 13,
+    "share": 24.1
+   },
+   {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 12,
+    "share": 22.2
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "정글": {
+   "games": 24,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 20,
+    "share": 83.3,
+    "winrate": 55.0
+   },
+   "max": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 13,
+    "share": 54.2,
+    "winrate": 46.2
+   },
+   "max_options": [
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 13,
+     "share": 54.2
+    },
+    {
+     "keys": [
+      "E",
+      "W",
+      "Q"
+     ],
+     "games": 6,
+     "share": 25.0
+    },
+    {
+     "keys": [
+      "W",
+      "E",
+      "Q"
+     ],
+     "games": 3,
+     "share": 12.5
+    }
+   ]
+  },
+  "서폿": {
+   "games": 29,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 9,
+    "share": 31.0,
+    "winrate": 44.4
+   },
+   "max": {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 10,
+    "share": 34.5,
+    "winrate": 70.0
+   },
+   "max_options": [
+    {
+     "keys": [
+      "W",
+      "E",
+      "Q"
+     ],
+     "games": 10,
+     "share": 34.5
+    },
+    {
+     "keys": [
+      "E",
+      "W",
+      "Q"
+     ],
+     "games": 6,
+     "share": 20.7
+    },
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 6,
+     "share": 20.7
+    }
+   ]
+  }
  }
 }

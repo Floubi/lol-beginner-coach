@@ -86,13 +86,9 @@
   {
    "id": 3157,
    "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
-  },
-  {
-   "id": 3089,
-   "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 104경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 207경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -123,11 +119,115 @@
    {
     "id": 3157,
     "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
-   },
-   {
-    "id": 3089,
-    "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
    }
   ]
+ },
+ "skill_order": {
+  "games": 117,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "W",
+    "E",
+    "Q"
+   ],
+   "games": 69,
+   "share": 59.0,
+   "winrate": 49.3
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 110,
+   "share": 94.0,
+   "winrate": 48.2
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 110,
+    "share": 94.0
+   },
+   {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 3,
+    "share": 2.6
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 3,
+    "share": 2.6
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "미드": {
+   "games": 111,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 69,
+    "share": 62.2,
+    "winrate": 49.3
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 108,
+    "share": 97.3,
+    "winrate": 47.2
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 108,
+     "share": 97.3
+    },
+    {
+     "keys": [
+      "E",
+      "W",
+      "Q"
+     ],
+     "games": 1,
+     "share": 0.9
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 1,
+     "share": 0.9
+    }
+   ]
+  }
  }
 }

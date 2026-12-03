@@ -118,7 +118,7 @@
    "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 70경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 123경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -162,17 +162,169 @@
     "note": "방어력 신발. 평타로 받는 피해가 10% 줄어듦"
    },
    {
-    "id": 3050,
-    "note": "궁 쓰면 주변에 폭풍이 생겨 적을 때리고 느리게 만듦"
+    "id": 3190,
+    "note": "쓰면 주변 아군에게 보호막을 줌. 한타 시작할 때"
    },
    {
     "id": 4005,
     "note": "상대를 묶거나 못 움직이게 만들면 그 상대가 4초 동안 받는 피해가 늘어남"
    },
    {
-    "id": 3109,
-    "note": "정한 아군이 받는 피해를 대신 나눠 맞고, 그 아군이 때리면 체력이 참"
+    "id": 3075,
+    "note": "평타로 맞으면 때린 상대가 아프고 회복량이 깎임"
    }
   ]
+ },
+ "skill_order": {
+  "games": 87,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 39,
+   "share": 44.8,
+   "winrate": 56.4
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 61,
+   "share": 70.1,
+   "winrate": 50.8
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 61,
+    "share": 70.1
+   },
+   {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 17,
+    "share": 19.5
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 7,
+    "share": 8.0
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "미드": {
+   "games": 61,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 34,
+    "share": 55.7,
+    "winrate": 52.9
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 55,
+    "share": 90.2,
+    "winrate": 50.9
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 55,
+     "share": 90.2
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 6,
+     "share": 9.8
+    }
+   ]
+  },
+  "서폿": {
+   "games": 21,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 6,
+    "share": 28.6,
+    "winrate": 83.3
+   },
+   "max": {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 17,
+    "share": 81.0,
+    "winrate": 76.5
+   },
+   "max_options": [
+    {
+     "keys": [
+      "W",
+      "E",
+      "Q"
+     ],
+     "games": 17,
+     "share": 81.0
+    },
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 2,
+     "share": 9.5
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 2,
+     "share": 9.5
+    }
+   ]
+  }
  }
 }

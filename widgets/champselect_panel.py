@@ -44,6 +44,8 @@ class ChampSelectPanel(Panel):
             if data.get("spells"):
                 self.stack.addWidget(self._spell_card(data["spells"]))
             self.stack.addWidget(self._item_card(data.get("items") or []))
+            if data.get("situational"):
+                self.stack.addWidget(self._situational_card(data["situational"]))
             if data.get("skill_line"):
                 card = Card("스킬 순서", spacing=6)
                 card.add(label(data["skill_line"].replace("스킬: ", "", 1), "strong", wrap=True))
@@ -206,6 +208,19 @@ class ChampSelectPanel(Panel):
                 text.addWidget(label(item["note"], "muted", wrap=True))
             if item["warning"]:
                 text.addWidget(label("⚠ " + item["warning"], "warn", wrap=True))
+            row.addLayout(text, 1)
+            card.add(row)
+        return card
+
+    def _situational_card(self, picks):
+        """상대 픽을 보고 고수들이 평소보다 훨씬 많이 사는 것. 게임 중에도 같은 기준으로 순서에 끼워 넣는다."""
+        card = Card("상대 보고 챙길 것", spacing=10)
+        for p in picks:
+            row = hbox(10)
+            row.addWidget(IconLabel(self.dd.item_icon_path(p["id"]), 28), 0, Qt.AlignTop)
+            text = vbox(2)
+            text.addWidget(label(p["name"], "strong"))
+            text.addWidget(label(p["why"], "warn", wrap=True))
             row.addLayout(text, 1)
             card.add(row)
         return card

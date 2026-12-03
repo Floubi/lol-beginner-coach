@@ -83,9 +83,13 @@
   {
    "id": 2524,
    "note": "적을 느리게 하거나 묶으면 주변 아군까지 공격 속도가 올라감"
+  },
+  {
+   "id": 3075,
+   "note": "평타로 맞으면 때린 상대가 아프고 회복량이 깎임"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 서폿 76경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 서폿 162경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -113,7 +117,101 @@
    {
     "id": 2524,
     "note": "적을 느리게 하거나 묶으면 주변 아군까지 공격 속도가 올라감"
+   },
+   {
+    "id": 3075,
+    "note": "평타로 맞으면 때린 상대가 아프고 회복량이 깎임"
    }
   ]
+ },
+ "skill_order": {
+  "games": 89,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 46,
+   "share": 51.7,
+   "winrate": 47.8
+  },
+  "max": {
+   "keys": [
+    "W",
+    "E",
+    "Q"
+   ],
+   "games": 80,
+   "share": 89.9,
+   "winrate": 47.5
+  },
+  "max_options": [
+   {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 80,
+    "share": 89.9
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 9,
+    "share": 10.1
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "서폿": {
+   "games": 89,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 46,
+    "share": 51.7,
+    "winrate": 47.8
+   },
+   "max": {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 80,
+    "share": 89.9,
+    "winrate": 47.5
+   },
+   "max_options": [
+    {
+     "keys": [
+      "W",
+      "E",
+      "Q"
+     ],
+     "games": 80,
+     "share": 89.9
+    },
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 9,
+     "share": 10.1
+    }
+   ]
+  }
  }
 }

@@ -114,7 +114,7 @@
    "note": "받은 피해를 3초에 나눠서 맞음. 상대를 잡으면 남은 피해가 사라지고 체력이 참"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 39경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 78경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -169,5 +169,77 @@
     "note": "마법 피해로 체력 30% 밑이 되면 보호막 생기고 싸우는 동안 체력이 참"
    }
   ]
+ },
+ "skill_order": {
+  "games": 65,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 37,
+   "share": 56.9,
+   "winrate": 59.5
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 65,
+   "share": 100.0,
+   "winrate": 55.4
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 65,
+    "share": 100.0
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 47,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 37,
+    "share": 78.7,
+    "winrate": 59.5
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 47,
+    "share": 100.0,
+    "winrate": 57.4
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 47,
+     "share": 100.0
+    }
+   ]
+  }
  }
 }

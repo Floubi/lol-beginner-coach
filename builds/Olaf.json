@@ -116,9 +116,13 @@
   {
    "id": 3053,
    "note": "체력 많이 깎이면 큰 보호막이 생김. 체력이랑 공격력도 올라감"
+  },
+  {
+   "id": 3026,
+   "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 54경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 99경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -149,7 +153,119 @@
    {
     "id": 3053,
     "note": "체력 많이 깎이면 큰 보호막이 생김. 체력이랑 공격력도 올라감"
+   },
+   {
+    "id": 3026,
+    "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 59,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 36,
+   "share": 61.0,
+   "winrate": 47.2
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 53,
+   "share": 89.8,
+   "winrate": 41.5
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 53,
+    "share": 89.8
+   },
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 5,
+    "share": 8.5
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 1,
+    "share": 1.7
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 55,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 34,
+    "share": 61.8,
+    "winrate": 50.0
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 49,
+    "share": 89.1,
+    "winrate": 42.9
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 49,
+     "share": 89.1
+    },
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 5,
+     "share": 9.1
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 1,
+     "share": 1.8
+    }
+   ]
+  }
  }
 }

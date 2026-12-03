@@ -82,9 +82,13 @@
   {
    "id": 3157,
    "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
+  },
+  {
+   "id": 4645,
+   "note": "체력 적은 상대에게 피해가 크게 들어감. 마무리용"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 19경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 54경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -111,7 +115,83 @@
    {
     "id": 3157,
     "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
+   },
+   {
+    "id": 4645,
+    "note": "체력 적은 상대에게 피해가 크게 들어감. 마무리용"
    }
   ]
+ },
+ "skill_order": {
+  "games": 45,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "E",
+    "Q",
+    "W"
+   ],
+   "games": 39,
+   "share": 86.7,
+   "winrate": 28.2
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 45,
+   "share": 100.0,
+   "winrate": 28.9
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 45,
+    "share": 100.0
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 41,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 36,
+    "share": 87.8,
+    "winrate": 27.8
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 41,
+    "share": 100.0,
+    "winrate": 29.3
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 41,
+     "share": 100.0
+    }
+   ]
+  }
  }
 }

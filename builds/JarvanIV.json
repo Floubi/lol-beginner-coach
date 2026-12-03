@@ -84,7 +84,7 @@
    "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 84경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 정글 171경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -112,6 +112,119 @@
     "id": 3026,
     "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
    }
+  ],
+  "서폿": [
+   {
+    "id": 3865,
+    "note": "서폿 시작 아이템. 게임 시작할 때 공짜로 받고, 쓰다 보면 저절로 다음 단계로 바뀜",
+    "from_purchase_data": false
+   },
+   {
+    "id": 3179,
+    "note": "상대 눈에 안 보였다가 때리는 첫 평타가 더 아픔. 와드도 드러냄"
+   },
+   {
+    "id": 3111,
+    "note": "마법 저항력 신발. 묶이는 시간이 30% 짧아짐"
+   },
+   {
+    "id": 6695,
+    "note": "상대 보호막을 깎아 버림. 보호막 주는 상대가 있으면"
+   },
+   {
+    "id": 6696,
+    "note": "내가 때린 상대가 죽으면 궁 쿨을 돌려받음"
+   }
   ]
+ },
+ "skill_order": {
+  "games": 98,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "E",
+    "Q",
+    "W"
+   ],
+   "games": 77,
+   "share": 78.6,
+   "winrate": 57.1
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 96,
+   "share": 98.0,
+   "winrate": 57.3
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 96,
+    "share": 98.0
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 2,
+    "share": 2.0
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "정글": {
+   "games": 94,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 74,
+    "share": 78.7,
+    "winrate": 56.8
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 92,
+    "share": 97.9,
+    "winrate": 57.6
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 92,
+     "share": 97.9
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 2,
+     "share": 2.1
+    }
+   ]
+  }
  }
 }

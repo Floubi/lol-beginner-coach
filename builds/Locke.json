@@ -116,13 +116,9 @@
   {
    "id": 3089,
    "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
-  },
-  {
-   "id": 3102,
-   "note": "주문력이랑 마법 저항력 올라가고 상대 스킬 하나를 막아 줌"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 65경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 119경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -153,10 +149,6 @@
    {
     "id": 3089,
     "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
-   },
-   {
-    "id": 3102,
-    "note": "주문력이랑 마법 저항력 올라가고 상대 스킬 하나를 막아 줌"
    }
   ],
   "정글": [
@@ -185,5 +177,139 @@
     "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
    }
   ]
+ },
+ "skill_order": {
+  "games": 85,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 80,
+   "share": 94.1,
+   "winrate": 58.8
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 64,
+   "share": 75.3,
+   "winrate": 62.5
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 64,
+    "share": 75.3
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 21,
+    "share": 24.7
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "미드": {
+   "games": 63,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 61,
+    "share": 96.8,
+    "winrate": 55.7
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 45,
+    "share": 71.4,
+    "winrate": 55.6
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 45,
+     "share": 71.4
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 18,
+     "share": 28.6
+    }
+   ]
+  },
+  "정글": {
+   "games": 20,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 17,
+    "share": 85.0,
+    "winrate": 64.7
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 17,
+    "share": 85.0,
+    "winrate": 76.5
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 17,
+     "share": 85.0
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 3,
+     "share": 15.0
+    }
+   ]
+  }
  }
 }

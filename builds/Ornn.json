@@ -76,15 +76,11 @@
    "note": "방어력 신발. 평타로 받는 피해가 10% 줄어듦"
   },
   {
-   "id": 3075,
-   "note": "평타로 맞으면 때린 상대가 아프고 회복량이 깎임"
-  },
-  {
    "id": 6665,
    "note": "방어력이랑 마법 저항력 다 올라감. 5초 넘게 싸우면 30% 더 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 32경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 64경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -105,13 +101,117 @@
     "note": "방어력 신발. 평타로 받는 피해가 10% 줄어듦"
    },
    {
-    "id": 3075,
-    "note": "평타로 맞으면 때린 상대가 아프고 회복량이 깎임"
-   },
-   {
     "id": 6665,
     "note": "방어력이랑 마법 저항력 다 올라감. 5초 넘게 싸우면 30% 더 올라감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 43,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 32,
+   "share": 74.4,
+   "winrate": 53.1
+  },
+  "max": {
+   "keys": [
+    "W",
+    "Q",
+    "E"
+   ],
+   "games": 29,
+   "share": 67.4,
+   "winrate": 58.6
+  },
+  "max_options": [
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 29,
+    "share": 67.4
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 8,
+    "share": 18.6
+   },
+   {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 6,
+    "share": 14.0
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 39,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 29,
+    "share": 74.4,
+    "winrate": 55.2
+   },
+   "max": {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 27,
+    "share": 69.2,
+    "winrate": 63.0
+   },
+   "max_options": [
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 27,
+     "share": 69.2
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 7,
+     "share": 17.9
+    },
+    {
+     "keys": [
+      "W",
+      "E",
+      "Q"
+     ],
+     "games": 5,
+     "share": 12.8
+    }
+   ]
+  }
  }
 }

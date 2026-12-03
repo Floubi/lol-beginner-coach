@@ -857,5 +857,95 @@
   }
  },
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
- "rune_order_from": "클라이언트 추천 순서"
+ "rune_order_from": "클라이언트 추천 순서",
+ "skill_order": {
+  "games": 30,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "W",
+    "Q",
+    "E"
+   ],
+   "games": 13,
+   "share": 43.3,
+   "winrate": 53.8
+  },
+  "max": {
+   "keys": [
+    "W",
+    "Q",
+    "E"
+   ],
+   "games": 29,
+   "share": 96.7,
+   "winrate": 48.3
+  },
+  "max_options": [
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 29,
+    "share": 96.7
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 1,
+    "share": 3.3
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "바텀(원딜)": {
+   "games": 26,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 13,
+    "share": 50.0,
+    "winrate": 53.8
+   },
+   "max": {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 25,
+    "share": 96.2,
+    "winrate": 48.0
+   },
+   "max_options": [
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 25,
+     "share": 96.2
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 1,
+     "share": 3.8
+    }
+   ]
+  }
+ }
 }

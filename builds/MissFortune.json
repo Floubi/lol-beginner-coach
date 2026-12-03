@@ -88,11 +88,11 @@
    "note": "체력 많고 단단한 상대를 뚫고 때림"
   },
   {
-   "id": 6673,
-   "note": "체력이 30% 밑으로 떨어지면 3초 동안 보호막이 생김. 한 번에 크게 맞는 상대가 있을 때"
+   "id": 3026,
+   "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 70경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 149경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -125,9 +125,117 @@
     "note": "체력 많고 단단한 상대를 뚫고 때림"
    },
    {
-    "id": 6673,
-    "note": "체력이 30% 밑으로 떨어지면 3초 동안 보호막이 생김. 한 번에 크게 맞는 상대가 있을 때"
+    "id": 3026,
+    "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 93,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 63,
+   "share": 67.7,
+   "winrate": 57.1
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 89,
+   "share": 95.7,
+   "winrate": 56.2
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 89,
+    "share": 95.7
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 2,
+    "share": 2.2
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 1,
+    "share": 1.1
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "바텀(원딜)": {
+   "games": 91,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 63,
+    "share": 69.2,
+    "winrate": 57.1
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 88,
+    "share": 96.7,
+    "winrate": 56.8
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 88,
+     "share": 96.7
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 2,
+     "share": 2.2
+    },
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 1,
+     "share": 1.1
+    }
+   ]
+  }
  }
 }

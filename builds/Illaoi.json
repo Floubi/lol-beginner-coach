@@ -92,7 +92,7 @@
    "note": "받은 피해를 3초에 나눠서 맞음. 상대를 잡으면 남은 피해가 사라지고 체력이 참"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 24경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 57경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -129,5 +129,113 @@
     "note": "받은 피해를 3초에 나눠서 맞음. 상대를 잡으면 남은 피해가 사라지고 체력이 참"
    }
   ]
+ },
+ "skill_order": {
+  "games": 39,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "W",
+    "Q",
+    "E"
+   ],
+   "games": 11,
+   "share": 28.2,
+   "winrate": 45.5
+  },
+  "max": {
+   "keys": [
+    "E",
+    "Q",
+    "W"
+   ],
+   "games": 36,
+   "share": 92.3,
+   "winrate": 50.0
+  },
+  "max_options": [
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 36,
+    "share": 92.3
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 2,
+    "share": 5.1
+   },
+   {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 1,
+    "share": 2.6
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 36,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 10,
+    "share": 27.8,
+    "winrate": 50.0
+   },
+   "max": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 34,
+    "share": 94.4,
+    "winrate": 52.9
+   },
+   "max_options": [
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 34,
+     "share": 94.4
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 1,
+     "share": 2.8
+    },
+    {
+     "keys": [
+      "E",
+      "W",
+      "Q"
+     ],
+     "games": 1,
+     "share": 2.8
+    }
+   ]
+  }
  }
 }

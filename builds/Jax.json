@@ -118,7 +118,7 @@
    "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 93경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 176경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -177,5 +177,113 @@
     "note": "체력 많은 상대한테 더 아픔. 세 번 때리면 상대가 느려짐"
    }
   ]
+ },
+ "skill_order": {
+  "games": 102,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "E",
+    "Q",
+    "W"
+   ],
+   "games": 62,
+   "share": 60.8,
+   "winrate": 51.6
+  },
+  "max": {
+   "keys": [
+    "W",
+    "E",
+    "Q"
+   ],
+   "games": 96,
+   "share": 94.1,
+   "winrate": 53.1
+  },
+  "max_options": [
+   {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 96,
+    "share": 94.1
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 4,
+    "share": 3.9
+   },
+   {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 1,
+    "share": 1.0
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 97,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 62,
+    "share": 63.9,
+    "winrate": 51.6
+   },
+   "max": {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 91,
+    "share": 93.8,
+    "winrate": 53.8
+   },
+   "max_options": [
+    {
+     "keys": [
+      "W",
+      "E",
+      "Q"
+     ],
+     "games": 91,
+     "share": 93.8
+    },
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 4,
+     "share": 4.1
+    },
+    {
+     "keys": [
+      "E",
+      "W",
+      "Q"
+     ],
+     "games": 1,
+     "share": 1.0
+    }
+   ]
+  }
  }
 }

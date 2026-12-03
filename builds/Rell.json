@@ -89,7 +89,7 @@
    "note": "평타로 맞으면 때린 상대가 아프고 회복량이 깎임"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 서폿 36경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 서폿 85경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -123,5 +123,113 @@
     "note": "평타로 맞으면 때린 상대가 아프고 회복량이 깎임"
    }
   ]
+ },
+ "skill_order": {
+  "games": 57,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "W",
+    "Q",
+    "E"
+   ],
+   "games": 54,
+   "share": 94.7,
+   "winrate": 42.6
+  },
+  "max": {
+   "keys": [
+    "W",
+    "E",
+    "Q"
+   ],
+   "games": 51,
+   "share": 89.5,
+   "winrate": 49.0
+  },
+  "max_options": [
+   {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 51,
+    "share": 89.5
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 5,
+    "share": 8.8
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 1,
+    "share": 1.8
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "서폿": {
+   "games": 57,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 54,
+    "share": 94.7,
+    "winrate": 42.6
+   },
+   "max": {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 51,
+    "share": 89.5,
+    "winrate": 49.0
+   },
+   "max_options": [
+    {
+     "keys": [
+      "W",
+      "E",
+      "Q"
+     ],
+     "games": 51,
+     "share": 89.5
+    },
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 5,
+     "share": 8.8
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 1,
+     "share": 1.8
+    }
+   ]
+  }
  }
 }

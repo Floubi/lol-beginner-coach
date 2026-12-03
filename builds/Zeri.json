@@ -84,11 +84,15 @@
    "note": "치명타 피해가 크게 오름"
   },
   {
+   "id": 3036,
+   "note": "체력 많고 단단한 상대를 뚫고 때림"
+  },
+  {
    "id": 3026,
    "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 59경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 130경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -117,9 +121,121 @@
     "note": "치명타 피해가 크게 오름"
    },
    {
+    "id": 3036,
+    "note": "체력 많고 단단한 상대를 뚫고 때림"
+   },
+   {
     "id": 3026,
     "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 85,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "E",
+    "W",
+    "Q"
+   ],
+   "games": 76,
+   "share": 89.4,
+   "winrate": 46.1
+  },
+  "max": {
+   "keys": [
+    "E",
+    "Q",
+    "W"
+   ],
+   "games": 66,
+   "share": 77.6,
+   "winrate": 51.5
+  },
+  "max_options": [
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 66,
+    "share": 77.6
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 18,
+    "share": 21.2
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 1,
+    "share": 1.2
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "바텀(원딜)": {
+   "games": 84,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 75,
+    "share": 89.3,
+    "winrate": 45.3
+   },
+   "max": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 65,
+    "share": 77.4,
+    "winrate": 50.8
+   },
+   "max_options": [
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 65,
+     "share": 77.4
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 18,
+     "share": 21.4
+    },
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 1,
+     "share": 1.2
+    }
+   ]
+  }
  }
 }

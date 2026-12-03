@@ -28,6 +28,7 @@ class IngamePanel(Panel):
         self._where = []
         self._cooldowns = None
         self._item_id = None
+        self._then_key = None
 
         # 머리줄
         self.led = Led(8, COLORS["green"])
@@ -53,6 +54,11 @@ class IngamePanel(Panel):
         self.item_cost = label("", "gold")
         self.item_progress = label("", "ok")
         self.item_note = label("", "muted", wrap=True)
+        # 상대 조합 때문에 앞으로 당긴 아이템이면 그 이유(경기 자료 수치)
+        self.item_why = label("", "warn", wrap=True)
+        self.item_why.hide()
+        # 그다음에 살 것 1~2개(작은 아이콘+이름). 산 것은 빠지고 다음 것이 올라온다
+        self.then_box = hbox(6)
         name_row = hbox(8)
         name_row.addWidget(self.item_name, 1)
         name_row.addWidget(self.item_cost)
@@ -64,6 +70,8 @@ class IngamePanel(Panel):
         row.addLayout(text, 1)
         self.item_card.add(row)
         self.item_card.add(self.item_note)
+        self.item_card.add(self.item_why)
+        self.item_card.add(self.then_box)
 
         # 오브젝트
         self.objective_card = Card("오브젝트", kind="overlay", margins=(12, 10, 12, 12),
@@ -171,6 +179,8 @@ class IngamePanel(Panel):
             self.item_progress.hide()
             self.item_note.setText("남는 돈은 제어 와드랑 물약에 쓸 것")
             self.item_note.show()
+            self.item_why.hide()
+            self._render_then([])
             return
         if item["id"] != self._item_id:
             self._item_id = item["id"]
@@ -189,6 +199,24 @@ class IngamePanel(Panel):
         self.item_progress.show()
         self.item_note.setText(item["note"])
         self.item_note.setVisible(bool(item["note"]))
+        self.item_why.setText(item.get("why") or "")
+        self.item_why.setVisible(bool(item.get("why")))
+        self._render_then(data.get("then_items") or [])
+
+    def _render_then(self, items):
+        key = tuple(i["id"] for i in items)
+        if key == self._then_key:
+            return
+        self._then_key = key
+        clear_layout(self.then_box)
+        if not items:
+            return
+        self.then_box.addWidget(label("그다음", "muted"))
+        for it in items:
+            tip = it["name"] + (" — " + it["why"] if it.get("why") else "")
+            self.then_box.addWidget(IconLabel(self.dd.item_icon_path(it["id"]), 22, tip=tip))
+            self.then_box.addWidget(label(it["name"], "muted"))
+        self.then_box.addStretch(1)
 
     def _render_objectives(self, objectives):
         self.objective_card.setVisible(bool(objectives))

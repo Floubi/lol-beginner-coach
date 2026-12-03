@@ -146,9 +146,13 @@
   {
    "id": 3157,
    "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
+  },
+  {
+   "id": 3135,
+   "note": "상대 마법 저항을 40% 무시함. 마법 저항 올린 상대에게"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 25경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 54경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -179,7 +183,101 @@
    {
     "id": 3157,
     "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
+   },
+   {
+    "id": 3135,
+    "note": "상대 마법 저항을 40% 무시함. 마법 저항 올린 상대에게"
    }
   ]
+ },
+ "skill_order": {
+  "games": 45,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 24,
+   "share": 53.3,
+   "winrate": 58.3
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 42,
+   "share": 93.3,
+   "winrate": 45.2
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 42,
+    "share": 93.3
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 3,
+    "share": 6.7
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "바텀(원딜)": {
+   "games": 38,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 22,
+    "share": 57.9,
+    "winrate": 59.1
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 35,
+    "share": 92.1,
+    "winrate": 42.9
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 35,
+     "share": 92.1
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 3,
+     "share": 7.9
+    }
+   ]
+  }
  }
 }

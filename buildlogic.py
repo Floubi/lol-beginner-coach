@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import collections
 import json
+import math
 import os
 
 import champselect
@@ -142,11 +144,211 @@ def _contains(dd, owned_id, item_id, depth):
     return any(_contains(dd, part, item_id, depth + 1) for part in dd.item_components(owned_id))
 
 
-def next_purchase(dd, build, owned_ids):
-    for entry in build.get("items") or []:
-        if not owns(dd, owned_ids, entry["id"]):
-            return entry
+# ---- 다음에 살 것: 그때그때 고르기 (12-03) ----
+# 자료는 builds/_itemplan.json (lol-builds merge_overlay.py 가 만듦, 한국 에메랄드·다이아 솔로 랭크).
+STARTER_UNTIL = 120.0   # 2분이 지나면 시작 아이템은 안 보여 준다. 판 뒤에도 '도란 사라'고 다시 뜨지 않게
+PATH_MIN = 5            # 같은 코어 조합 경기가 이보다 적으면 조건을 줄여 다시 센다
+SIT_MAX = 2             # 상대 조합 대응 아이템은 한 번에 2개까지만 끼워 넣는다
+BASIC_BOOTS = 1001
+
+
+def _is_boots(dd, item_id):
+    """2단계 신발만. 기본 장화(1001)는 신발 고른 걸로 치지 않는다."""
+    return int(item_id) != BASIC_BOOTS and "Boots" in dd.item_tags(item_id)
+
+
+def _sigmoid(x):
+    return 1.0 / (1.0 + math.exp(-x))
+
+
+def situational_picks(dd, plan, champ_id, position, enemy_ids):
+    """상대 조합 때문에 고수들이 평소보다 확실히 더 사는 아이템.
+
+    situational.py 로 배운 계수: 이 판 확률 ≥ min_prob 이고 '보통 상대'일 때보다 min_gain 이상 높을 때만.
+    돌려주는 것: [{id, label, why, boots, group, p_now, p_avg}] 차이 큰 순.
+    """
+    sit = (plan or {}).get("situational") or {}
+    if not champ_id or not position:
+        return []
+    rule = sit.get("rule") or {}
+    t, d = rule.get("min_prob", 0.4), rule.get("min_gain", 0.15)
+    me = "%s|%s" % (champ_id.lower(), position.upper())
+    enemies = {e.lower(): e for e in enemy_ids or [] if e}
+    out = []
+    for tg in (sit.get("targets") or {}).values():
+        if me not in tg.get("me", {}):
+            continue          # 이 챔피언+자리 경기가 학습에 없으면 모른다
+        base = tg["intercept"] + tg["me"][me]
+        coef = {k: tg.get("enemy", {}).get(k, 0.0) for k in enemies}
+        p_now = _sigmoid(base + sum(coef.values()))
+        p_avg = _sigmoid(base + tg["avg_enemy"])
+        if p_now < t or p_now - p_avg < d:
+            continue
+        if tg["kind"] == "group":
+            item = (tg.get("pick") or {}).get(me)
+            group = set(tg.get("group_items") or []) | ({item} if item else set())
+        else:
+            item = tg["items"][0]
+            group = set(tg["items"])
+        if not item:
+            continue
+        top = [enemies[k] for k, v in sorted(coef.items(), key=lambda kv: -kv[1]) if v > 0.05][:2]
+        names = "·".join(dd.champion_name(c) for c in top) or "조합"
+        why = "상대에 %s 있으면 고수 %d%%가 삼 (보통 판 %d%%)" % (
+            names, round(p_now * 100), round(p_avg * 100))
+        out.append({"id": int(item), "label": tg["label"], "why": why, "boots": bool(tg.get("boots")),
+                    "group": group, "p_now": p_now, "p_avg": p_avg})
+    out.sort(key=lambda r: r["p_avg"] - r["p_now"])
+    return out
+
+
+def _next_core(paths, have, blocked):
+    """내가 가진 코어 조합(have)과 같은 고수 경기에서 다음에 가장 많이 산 코어.
+
+    1) 처음 산 코어 |have|개가 have 와 같은 경기 → 그다음 코어
+    2) 모자라면 have 를 다 가진 경기 → have 밖에서 처음 산 코어
+    경기 수가 PATH_MIN 미만이면 None.
+    """
+    k = len(have)
+    for strict in (True, False):
+        cnt = collections.Counter()
+        for path, n in paths:
+            if strict:
+                if len(path) > k and set(path[:k]) == have:
+                    cnt[path[k]] += n
+            elif have <= set(path):
+                nxt = next((i for i in path if i not in have), None)
+                if nxt is not None:
+                    cnt[nxt] += n
+        for i in list(cnt):
+            if i in blocked:
+                del cnt[i]
+        if sum(cnt.values()) >= PATH_MIN:
+            return cnt.most_common(1)[0][0], sum(cnt.values())
     return None
+
+
+def plan_items(dd, build, owned_ids, game_time=None, enemy_ids=(), champ_id=None, position=None,
+               plan=None, count=3):
+    """지금 상황에서 다음에 살 아이템 count 개. [{id, note, why, source}]
+
+    - 산 것은 빠진다. 시작 아이템은 STARTER_UNTIL 전·안 가졌을 때만.
+    - 코어 순서는 고수 경로를 따른다(내가 실제로 산 코어 조합 기준). 경로 자료가 없으면 빌드 순서.
+    - 상대 조합 대응: 확실한 것만 끼워 넣거나, 같이 안 사는 아이템과 바꿔 넣는다.
+    source: start / boots / path / base / situational
+    """
+    owned = [int(i) for i in owned_ids or []]
+    owned_set = set(owned)
+    base = build.get("items") or []
+    pos_ko = POSITION_KO.get((position or "").upper())
+    plan = plan or {}
+    paths = ((plan.get("paths") or {}).get((champ_id or "").lower()) or {}).get(pos_ko) or []
+    if build.get("provenance") != "official":
+        paths = []        # 손으로 다듬은 빌드(가렌 등 6명)는 그 순서를 지킨다. 상대 조합 대응만 더한다
+    universe = {i for p, _n in paths for i in p}
+    excl = {frozenset(p) for p in plan.get("exclusive") or []}
+    notes = plan.get("notes") or {}
+    base_note = {int(e["id"]): e for e in base}
+    has_boots = any(_is_boots(dd, i) for i in owned)
+
+    def note(i):
+        e = base_note.get(i)
+        return (e.get("note") if e else "") or notes.get(str(i), "")
+
+    def clashes(i, others):
+        return any(frozenset((i, o)) in excl for o in others)
+
+    def is_core(i):
+        # 경로 자료가 있으면 거기 나온 전설템, 없으면 비싼 것(2000골드 이상)
+        return i in universe if universe else dd.item_cost(i) >= 2000
+
+    # 빌드 목록을 시작 아이템 / 신발 / 코어로 나눈다. 첫 코어·신발 앞에 있는 싼 것이 시작 아이템
+    starters, boots, cores_base, boots_after = [], None, [], 0
+    for e in base:
+        i = int(e["id"])
+        if _is_boots(dd, i) or i == BASIC_BOOTS:
+            if boots is None:
+                boots, boots_after = i, len(cores_base)
+        elif not cores_base and boots is None and not is_core(i):
+            starters.append(i)
+        else:
+            cores_base.append(i)
+
+    out = []
+    early = game_time is None or game_time < STARTER_UNTIL
+    for i in starters:
+        if early and not owns(dd, owned, i):
+            out.append({"id": i, "note": note(i), "why": "", "source": "start"})
+
+    # 이미 산 코어(완성템 그대로 가진 것만)
+    have = {i for i in owned if i in universe or i in cores_base}
+    picks = [p for p in situational_picks(dd, plan, champ_id, position, enemy_ids)
+             if not (p["group"] & owned_set) and not clashes(p["id"], owned_set)]
+
+    # 코어 순서 정하기: 가진 조합에서 출발해 한 개씩 늘려 간다
+    cores, virtual = [], set(have)
+    while len(cores) < count + SIT_MAX:
+        blocked = {i for i in universe | set(cores_base)
+                   if i in virtual or owns(dd, owned, i) or clashes(i, virtual)}
+        got = _next_core(paths, virtual, blocked) if paths else None
+        if got:
+            i, src = got[0], "path"
+        else:
+            i = next((c for c in cores_base if c not in blocked), None)
+            src = "base"
+            if i is None:
+                break
+        cores.append({"id": i, "note": note(i), "why": "", "source": src})
+        virtual.add(i)
+
+    # 상대 조합 대응
+    inserted, boots_pick = 0, None
+    for p in picks:
+        if p["boots"]:
+            if not has_boots:
+                boots = p["id"]
+                boots_pick = p
+            continue
+        if inserted >= SIT_MAX:
+            continue
+        entry = {"id": p["id"], "note": note(p["id"]), "why": p["why"], "source": "situational"}
+        at = 0 if have else min(1, len(cores))
+        same = next((k for k, c in enumerate(cores) if c["id"] == p["id"]), None)
+        if same is not None:
+            cores.pop(same)
+        else:
+            clash = next((k for k, c in enumerate(cores) if frozenset((c["id"], p["id"])) in excl), None)
+            if clash is not None:
+                cores.pop(clash)
+        cores.insert(min(at + inserted, len(cores)), entry)
+        inserted += 1
+
+    if boots is not None and not has_boots and not owns(dd, owned, boots):
+        bp = boots_pick
+        b = {"id": boots, "note": note(boots), "why": bp["why"] if bp else "",
+             "source": "situational" if bp else "boots"}
+        cores.insert(max(0, min(boots_after - len(have), len(cores))), b)
+    out += cores
+    return out[:count]
+
+
+def all_item_ids(builds):
+    """아이콘을 미리 받아 둘 아이템 전부: 빌드 목록·자리별 목록·고수 경로·상대 대응 아이템."""
+    ids = set()
+    for b in builds.values():
+        for e in b.get("items") or []:
+            ids.add(int(e["id"]))
+        for lst in (b.get("items_by_position") or {}).values():
+            ids.update(int(e["id"]) for e in lst)
+    plan = builds.get("_itemplan") or {}
+    for per_pos in (plan.get("paths") or {}).values():
+        for paths in per_pos.values():
+            for path, _n in paths:
+                ids.update(path)
+    for t in ((plan.get("situational") or {}).get("targets") or {}).values():
+        ids.update(t.get("items") or [])
+        ids.update((t.get("pick") or {}).values())
+    return sorted(ids)
 
 
 def mmss(seconds):
@@ -279,7 +481,10 @@ def ingame_panel(dd, builds, threats, data, snap=None):
     if sk:
         lines.append("레벨업: %s 찍기" % sk)
     lines.append("다음에 살 것")
-    entry = next_purchase(dd, build, owned)
+    enemy_list = liveclient.enemies(data, player.get("team"))
+    plan = plan_items(dd, build, owned, now, [dd.champion_id_from_player(e) for e in enemy_list],
+                      my_id, player.get("position"), builds.get("_itemplan"))
+    entry = plan[0] if plan else None
     if entry is None:
         lines.append("  추천 아이템 다 샀음. 남는 돈은 제어 와드랑 물약에 쓸 것")
     else:
@@ -289,11 +494,14 @@ def ingame_panel(dd, builds, threats, data, snap=None):
         lines.append(
             "  %s %dG — 지금 %dG, %s" % (dd.item_name(entry["id"]), cost, gold, progress)
         )
-        if entry.get("note"):
+        if entry.get("why"):
+            lines.append("  (%s)" % entry["why"])
+        elif entry.get("note"):
             lines.append("  (%s)" % entry["note"])
+        if len(plan) > 1:
+            lines.append("  그다음: " + " → ".join(dd.item_name(e["id"]) for e in plan[1:]))
 
     lines.append("상대")
-    enemy_list = liveclient.enemies(data, player.get("team"))
     if not enemy_list:
         lines.append("  상대 정보 없음")
     for enemy in enemy_list:

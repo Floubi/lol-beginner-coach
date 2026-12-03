@@ -88,11 +88,11 @@
    "note": "체력 많고 단단한 상대를 뚫고 때림"
   },
   {
-   "id": 3026,
-   "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
+   "id": 3085,
+   "note": "평타가 옆에 있는 적 둘에게도 같이 날아감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 27경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 바텀(원딜) 50경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -125,9 +125,90 @@
     "note": "체력 많고 단단한 상대를 뚫고 때림"
    },
    {
-    "id": 3026,
-    "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
+    "id": 3085,
+    "note": "평타가 옆에 있는 적 둘에게도 같이 날아감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 40,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 36,
+   "share": 90.0,
+   "winrate": 36.1
+  },
+  "max": {
+   "keys": [
+    "E",
+    "Q",
+    "W"
+   ],
+   "games": 37,
+   "share": 92.5,
+   "winrate": 35.1
+  },
+  "max_options": [
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 37,
+    "share": 92.5
+   },
+   {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 3,
+    "share": 7.5
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "바텀(원딜)": {
+   "games": 29,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 26,
+    "share": 89.7,
+    "winrate": 38.5
+   },
+   "max": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 29,
+    "share": 100.0,
+    "winrate": 41.4
+   },
+   "max_options": [
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 29,
+     "share": 100.0
+    }
+   ]
+  }
  }
 }

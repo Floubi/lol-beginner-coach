@@ -75,7 +75,7 @@ class Backend:
                 self.feed = None
 
     def build_item_ids(self):
-        return sorted({e["id"] for b in self.builds.values() for e in b.get("items") or []})
+        return buildlogic.all_item_ids(self.builds)
 
     def request_apply(self):
         self._apply_once = True

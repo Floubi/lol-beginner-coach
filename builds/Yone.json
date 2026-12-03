@@ -122,7 +122,7 @@
    "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 89경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 탑 186경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -181,9 +181,147 @@
     "note": "치명타 피해가 크게 오름"
    },
    {
+    "id": 6333,
+    "note": "받은 피해를 3초에 나눠서 맞음. 상대를 잡으면 남은 피해가 사라지고 체력이 참"
+   },
+   {
     "id": 3026,
     "note": "죽을 때 한 번 되살아남. 공격력하고 방어력도 올라감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 220,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 181,
+   "share": 82.3,
+   "winrate": 51.4
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 217,
+   "share": 98.6,
+   "winrate": 49.3
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 217,
+    "share": 98.6
+   },
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 3,
+    "share": 1.4
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "탑": {
+   "games": 105,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 86,
+    "share": 81.9,
+    "winrate": 57.0
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 104,
+    "share": 99.0,
+    "winrate": 51.9
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 104,
+     "share": 99.0
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 1,
+     "share": 1.0
+    }
+   ]
+  },
+  "미드": {
+   "games": 111,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 93,
+    "share": 83.8,
+    "winrate": 47.3
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 109,
+    "share": 98.2,
+    "winrate": 47.7
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 109,
+     "share": 98.2
+    },
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 2,
+     "share": 1.8
+    }
+   ]
+  }
  }
 }

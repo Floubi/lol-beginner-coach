@@ -88,7 +88,7 @@
    "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 97경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 211경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -121,5 +121,113 @@
     "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
    }
   ]
+ },
+ "skill_order": {
+  "games": 130,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "W",
+    "Q",
+    "E"
+   ],
+   "games": 85,
+   "share": 65.4,
+   "winrate": 45.9
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 126,
+   "share": 96.9,
+   "winrate": 45.2
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 126,
+    "share": 96.9
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 3,
+    "share": 2.3
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 1,
+    "share": 0.8
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "미드": {
+   "games": 127,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 83,
+    "share": 65.4,
+    "winrate": 44.6
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 123,
+    "share": 96.9,
+    "winrate": 44.7
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 123,
+     "share": 96.9
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 3,
+     "share": 2.4
+    },
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 1,
+     "share": 0.8
+    }
+   ]
+  }
  }
 }

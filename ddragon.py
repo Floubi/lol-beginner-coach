@@ -128,6 +128,10 @@ class DataDragon:
         it = self.items.get(str(item_id))
         return it["gold"]["total"] if it else 0
 
+    def item_tags(self, item_id):
+        it = self.items.get(str(item_id))
+        return it.get("tags") or [] if it else []
+
     def item_components(self, item_id):
         it = self.items.get(str(item_id))
         return [int(x) for x in (it.get("from") or [])] if it else []

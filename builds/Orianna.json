@@ -82,13 +82,9 @@
   {
    "id": 3157,
    "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
-  },
-  {
-   "id": 3135,
-   "note": "상대 마법 저항을 40% 무시함. 마법 저항 올린 상대에게"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 65경기의 실제 구매 순서(충분)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 146경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -115,11 +111,115 @@
    {
     "id": 3157,
     "note": "죽을 것 같을 때 2.5초 멈춰서 버팀"
-   },
-   {
-    "id": 3135,
-    "note": "상대 마법 저항을 40% 무시함. 마법 저항 올린 상대에게"
    }
   ]
+ },
+ "skill_order": {
+  "games": 91,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 57,
+   "share": 62.6,
+   "winrate": 54.4
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "W",
+    "E"
+   ],
+   "games": 88,
+   "share": 96.7,
+   "winrate": 59.1
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 88,
+    "share": 96.7
+   },
+   {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 2,
+    "share": 2.2
+   },
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 1,
+    "share": 1.1
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "미드": {
+   "games": 90,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 56,
+    "share": 62.2,
+    "winrate": 53.6
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "W",
+     "E"
+    ],
+    "games": 87,
+    "share": 96.7,
+    "winrate": 58.6
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "W",
+      "E"
+     ],
+     "games": 87,
+     "share": 96.7
+    },
+    {
+     "keys": [
+      "W",
+      "Q",
+      "E"
+     ],
+     "games": 2,
+     "share": 2.2
+    },
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 1,
+     "share": 1.1
+    }
+   ]
+  }
  }
 }

@@ -118,7 +118,7 @@
    "note": "상대 마법 저항을 40% 무시함. 마법 저항 올린 상대에게"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 20경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 미드 42경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -165,13 +165,81 @@
     "note": "짧은 시간에 많이 때리면 2초 뒤에 한 번 더 터짐"
    },
    {
-    "id": 4645,
-    "note": "체력 적은 상대에게 피해가 크게 들어감. 마무리용"
-   },
-   {
     "id": 3089,
     "note": "주문력이 30% 더 올라감. 주문력 아이템 산 뒤에"
    }
   ]
+ },
+ "skill_order": {
+  "games": 44,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 21,
+   "share": 47.7,
+   "winrate": 33.3
+  },
+  "max": {
+   "keys": [
+    "Q",
+    "E",
+    "W"
+   ],
+   "games": 44,
+   "share": 100.0,
+   "winrate": 40.9
+  },
+  "max_options": [
+   {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 44,
+    "share": 100.0
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "미드": {
+   "games": 26,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 13,
+    "share": 50.0,
+    "winrate": 38.5
+   },
+   "max": {
+    "keys": [
+     "Q",
+     "E",
+     "W"
+    ],
+    "games": 26,
+    "share": 100.0,
+    "winrate": 46.2
+   },
+   "max_options": [
+    {
+     "keys": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "games": 26,
+     "share": 100.0
+    }
+   ]
+  }
  }
 }

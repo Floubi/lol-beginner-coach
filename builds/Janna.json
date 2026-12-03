@@ -79,9 +79,13 @@
   {
    "id": 3504,
    "note": "아군을 회복시키면 둘 다 공격 속도가 올라가고 평타가 더 아픔"
+  },
+  {
+   "id": 6621,
+   "note": "마나 재생이 높을수록 회복하고 보호막이 세지고 주문력도 올라감"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 서폿 12경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 서폿 44경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -105,7 +109,101 @@
    {
     "id": 3504,
     "note": "아군을 회복시키면 둘 다 공격 속도가 올라가고 평타가 더 아픔"
+   },
+   {
+    "id": 6621,
+    "note": "마나 재생이 높을수록 회복하고 보호막이 세지고 주문력도 올라감"
    }
   ]
+ },
+ "skill_order": {
+  "games": 32,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "W",
+    "Q",
+    "E"
+   ],
+   "games": 17,
+   "share": 53.1,
+   "winrate": 52.9
+  },
+  "max": {
+   "keys": [
+    "W",
+    "E",
+    "Q"
+   ],
+   "games": 23,
+   "share": 71.9,
+   "winrate": 47.8
+  },
+  "max_options": [
+   {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 23,
+    "share": 71.9
+   },
+   {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 9,
+    "share": 28.1
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "서폿": {
+   "games": 31,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "W",
+     "Q",
+     "E"
+    ],
+    "games": 17,
+    "share": 54.8,
+    "winrate": 52.9
+   },
+   "max": {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 22,
+    "share": 71.0,
+    "winrate": 45.5
+   },
+   "max_options": [
+    {
+     "keys": [
+      "W",
+      "E",
+      "Q"
+     ],
+     "games": 22,
+     "share": 71.0
+    },
+    {
+     "keys": [
+      "E",
+      "W",
+      "Q"
+     ],
+     "games": 9,
+     "share": 29.0
+    }
+   ]
+  }
  }
 }

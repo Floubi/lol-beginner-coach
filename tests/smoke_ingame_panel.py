@@ -87,7 +87,25 @@ def main():
     app.processEvents()
     assert not p.skill_hint.isVisible(), "찍을 스킬이 없으면 숨어야 함"
 
+    # 다음 아이템 이유 줄과 '그다음' 줄: 있으면 보이고, 산 뒤 목록이 바뀌면 다시 그린다
+    v["next_item"] = dict(v["next_item"], why="상대에 소라카 있으면 고수 52%가 삼 (보통 판 20%)")
+    v["then_items"] = [{"id": 3157, "name": "존야의 모래시계", "cost": 3250, "why": ""},
+                       {"id": 3089, "name": "라바돈의 죽음모자", "cost": 3600, "why": ""}]
     p.populate(v)
+    app.processEvents()
+    assert p.item_why.isVisible() and "소라카" in p.item_why.text(), p.item_why.text()
+    assert p._then_key == (3157, 3089), p._then_key
+    names = [p.then_box.itemAt(k).widget().text() for k in range(p.then_box.count())
+             if p.then_box.itemAt(k).widget() is not None and p.then_box.itemAt(k).widget().text()]
+    assert names == ["그다음", "존야의 모래시계", "라바돈의 죽음모자"], names
+    shot = dict(v)
+    v2 = dict(v, next_item=dict(v["next_item"], why=""), then_items=v["then_items"][1:])
+    p.populate(v2)
+    app.processEvents()
+    assert not p.item_why.isVisible(), "이유가 없으면 숨어야 함"
+    assert p._then_key == (3089,), p._then_key
+
+    p.populate(shot)
     app.processEvents()
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     p.grab().save(os.path.join(HERE, "out", "smoke_ingame.png"))

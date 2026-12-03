@@ -69,12 +69,12 @@
    "from_purchase_data": false
   },
   {
-   "id": 3190,
-   "note": "쓰면 주변 아군에게 보호막을 줌. 한타 시작할 때"
-  },
-  {
    "id": 3158,
    "note": "스킬 쿨이 빨리 돌아옴"
+  },
+  {
+   "id": 3190,
+   "note": "쓰면 주변 아군에게 보호막을 줌. 한타 시작할 때"
   },
   {
    "id": 3109,
@@ -85,7 +85,7 @@
    "note": "아군을 회복시키면 둘 다 공격 속도가 올라가고 평타가 더 아픔"
   }
  ],
- "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 서폿 24경기의 실제 구매 순서(적음)",
+ "items_note": "패치 16.23 한국 에메랄드·다이아 솔로 랭크 서폿 59경기의 실제 구매 순서(충분)",
  "enemy_tips": {},
  "patch": "16.23",
  "source": "Riot 공식 룬 추천 champion-rune-recommendations 2026-11-08",
@@ -99,12 +99,12 @@
     "from_purchase_data": false
    },
    {
-    "id": 3190,
-    "note": "쓰면 주변 아군에게 보호막을 줌. 한타 시작할 때"
-   },
-   {
     "id": 3158,
     "note": "스킬 쿨이 빨리 돌아옴"
+   },
+   {
+    "id": 3190,
+    "note": "쓰면 주변 아군에게 보호막을 줌. 한타 시작할 때"
    },
    {
     "id": 3109,
@@ -115,5 +115,113 @@
     "note": "아군을 회복시키면 둘 다 공격 속도가 올라가고 평타가 더 아픔"
    }
   ]
+ },
+ "skill_order": {
+  "games": 42,
+  "enough": true,
+  "first3": {
+   "keys": [
+    "E",
+    "Q",
+    "W"
+   ],
+   "games": 30,
+   "share": 71.4,
+   "winrate": 46.7
+  },
+  "max": {
+   "keys": [
+    "E",
+    "W",
+    "Q"
+   ],
+   "games": 30,
+   "share": 71.4,
+   "winrate": 46.7
+  },
+  "max_options": [
+   {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 30,
+    "share": 71.4
+   },
+   {
+    "keys": [
+     "W",
+     "E",
+     "Q"
+    ],
+    "games": 10,
+    "share": 23.8
+   },
+   {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 2,
+    "share": 4.8
+   }
+  ]
+ },
+ "skill_order_by_position": {
+  "서폿": {
+   "games": 41,
+   "enough": true,
+   "first3": {
+    "keys": [
+     "E",
+     "Q",
+     "W"
+    ],
+    "games": 29,
+    "share": 70.7,
+    "winrate": 44.8
+   },
+   "max": {
+    "keys": [
+     "E",
+     "W",
+     "Q"
+    ],
+    "games": 30,
+    "share": 73.2,
+    "winrate": 46.7
+   },
+   "max_options": [
+    {
+     "keys": [
+      "E",
+      "W",
+      "Q"
+     ],
+     "games": 30,
+     "share": 73.2
+    },
+    {
+     "keys": [
+      "W",
+      "E",
+      "Q"
+     ],
+     "games": 10,
+     "share": 24.4
+    },
+    {
+     "keys": [
+      "E",
+      "Q",
+      "W"
+     ],
+     "games": 1,
+     "share": 2.4
+    }
+   ]
+  }
  }
 }
