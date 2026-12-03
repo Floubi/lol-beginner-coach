@@ -67,10 +67,15 @@ seq6 = countdown(0.0, 10.0, 3.0) + countdown(3.0, 3.0 + 12.0, 7.0)
 out = feed(seq6, key="abilities", slot="q")
 check("다시 쓴 쿨로 바뀜", out[-1][1] is not None and abs(out[-1][0] + out[-1][1] - 15.0) <= 1.0)
 
-# 7. 남은 시간이 있어도 '됨'이 이어지면(쿨 초기화) 지운다
-seq7 = countdown(0.0, 30.0, 3.0) + [(round(3.0 + i * 0.2, 2), None, True) for i in range(4)]
+# 7. 남은 시간이 있어도 '됨'이 1.2초 넘게 이어지면(쿨 초기화) 지운다
+seq7 = countdown(0.0, 30.0, 3.0) + [(round(3.0 + i * 0.2, 2), None, True) for i in range(8)]
 out = feed(seq7)
 check("됨이 이어지면 지움", out[-1][1] is None)
+
+# 7b. 숫자가 그림과 붙어 잠깐(0.6초) '됨'으로 읽혀도 확정된 쿨은 그대로 센다(12-03 R 108초가 됨으로 바뀌던 일)
+seq7b = countdown(0.0, 30.0, 3.0) + [(round(3.0 + i * 0.2, 2), None, True) for i in range(4)] + countdown(3.8, 30.0, 5.0)
+out = feed(seq7b)
+check("짧은 됨은 무시", all(v is not None and abs(t + v - 30.0) <= 1.0 for t, v in out if 3.0 <= t < 3.8))
 
 # 8. 끝나면 사라진다
 out = feed(countdown(0.0, 3.0, 2.6) + [(round(2.6 + i * 0.2, 2), None, False) for i in range(8)])
