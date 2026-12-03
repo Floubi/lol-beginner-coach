@@ -251,6 +251,22 @@ def _soul_taken(data, dragon_kills):
     return max(count.values(), default=0) >= buildlogic.SOUL_AT or elemental >= 2 * buildlogic.SOUL_AT - 1
 
 
+def _dead_line(player, item):
+    """내가 죽어 있을 때 맨 위 한 줄. 죽은 동안은 손이 비고 상점을 쓸 수 있어서 조언이 가장 잘 들어가는 때다.
+    살아 있으면 None."""
+    if not player.get("isDead"):
+        return None
+    left = player.get("respawnTimer")
+    head = "부활까지 %d초" % round(left) if isinstance(left, (int, float)) and left > 0 else "죽음"
+    if item is None:
+        return head
+    if item["short"] <= 0:
+        return "%s · 지금 상점에서 %s 사기" % (head, item["name"])
+    if item.get("part"):
+        return "%s · 지금 상점에서 %s 사기" % (head, item["part"]["name"])
+    return head
+
+
 def _cooldowns(snap):
     """화면 읽기 쿨다운. 없으면 None (없을 때가 보통이다)."""
     if hudfuse is None or not snap or not snap.get("hud_ok"):
@@ -305,6 +321,7 @@ def ingame_view(dd, builds, threats, data, snap=None):
         }
         view["then_items"] = [{"id": e["id"], "name": dd.item_name(e["id"]), "cost": dd.item_cost(e["id"]),
                                "why": e.get("why") or ""} for e in plan[1:]]
+    view["dead_line"] = _dead_line(player, view["next_item"])
     view["enemies"] = [
         _enemy(dd, threats, dd.champion_id_from_player(e), build)
         for e in enemy_players

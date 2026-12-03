@@ -1,4 +1,4 @@
-"""상대 위치 줄: 죽음·부활은 공식 API 가 화면(미니맵) 읽기를 이긴다."""
+"""상대 위치 줄: 죽음·부활은 공식 API 가 화면(미니맵) 읽기를 이긴다. 내가 죽었을 때 맨 위 한 줄."""
 import os
 import sys
 
@@ -35,5 +35,15 @@ check("다른 사람 죽음은 무관", where(P, SEEN_90, [(550.0, "Other")]), (
 check("지금 보이면 그대로", where(P, {"visible": True, "ago": 0.0, "zone_ko": "미드"}, [(550.0, "Foe")]),
       ("미니맵에 보임 · 미드", True))
 check("화면 읽기 없고 살아 있으면 비움", where(P, None), (None, None))
+ITEM = {"name": "무한의 대검", "short": 0, "part": None}
+check("내가 살아 있으면 없음", viewmodel._dead_line({"isDead": False}, ITEM), None)
+check("죽었고 살 수 있음", viewmodel._dead_line({"isDead": True, "respawnTimer": 21.7}, ITEM),
+      "부활까지 22초 · 지금 상점에서 무한의 대검 사기")
+check("모자라면 부품", viewmodel._dead_line({"isDead": True, "respawnTimer": 9},
+                                       dict(ITEM, short=800, part={"name": "B.F. 대검", "cost": 1300})),
+      "부활까지 9초 · 지금 상점에서 B.F. 대검 사기")
+check("살 게 없으면 시간만", viewmodel._dead_line({"isDead": True, "respawnTimer": 9}, dict(ITEM, short=50)),
+      "부활까지 9초")
+check("추천 다 샀으면 시간만", viewmodel._dead_line({"isDead": True, "respawnTimer": 9}, None), "부활까지 9초")
 print("PASS" if not fails else "FAIL %d" % fails)
 sys.exit(1 if fails else 0)

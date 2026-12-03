@@ -44,6 +44,9 @@ class IngamePanel(Panel):
         self.notice = label("", "warn", wrap=True)
         self.skill_hint = label("", "ok", wrap=True)
         self.skill_hint.hide()
+        # 내가 죽어 있을 때만: 부활 시간과 지금 상점에서 살 것
+        self.dead_line = label("", "ok", wrap=True)
+        self.dead_line.hide()
 
         # 다음 아이템
         self.item_card = Card("다음에 살 것", kind="overlay", margins=(12, 10, 12, 12),
@@ -116,6 +119,7 @@ class IngamePanel(Panel):
         box = vbox(8, (12, 12, 12, 10))
         box.addLayout(head)
         box.addWidget(self.notice)
+        box.addWidget(self.dead_line)
         box.addWidget(self.skill_hint)
         box.addWidget(self.item_card)
         box.addWidget(self.objective_card)
@@ -148,7 +152,7 @@ class IngamePanel(Panel):
         if not data.get("found_me"):
             self._show_notice("내 캐릭터를 못 찾음. 관전 중이면 안 뜸")
             for card in (self.item_card, self.objective_card, self.enemy_card,
-                         self.cooldown_card, self.skill_hint):
+                         self.cooldown_card, self.skill_hint, self.dead_line):
                 card.hide()
             return
         self.me.setText(data.get("champion_name", ""))
@@ -156,6 +160,9 @@ class IngamePanel(Panel):
             self._show_notice("")
         else:
             self._show_notice("%s 빌드가 없어서 기본 조언만 보여 줌" % data["champion_name"])
+        dead = data.get("dead_line")
+        self.dead_line.setText(dead or "")
+        self.dead_line.setVisible(bool(dead))
         self._render_skill(data)
         self._render_item(data)
         self._render_objectives(data.get("objectives") or [])
