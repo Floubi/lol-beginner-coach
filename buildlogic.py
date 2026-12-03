@@ -361,6 +361,13 @@ def plan_items(dd, build, owned_ids, game_time=None, enemy_ids=(), champ_id=None
         else:
             i = next((c for c in cores_base if c not in blocked), None)
             src = "base"
+            if i is None and paths:
+                # 늦은 판: 가진 조합과 같은 경기도, 빌드 목록도 다 떨어지면 이 챔피언+자리 고수가 가장 많이 산 남은 코어
+                pop = collections.Counter()
+                for path, n in paths:
+                    pop.update({c: n for c in path if c not in blocked})
+                i = pop.most_common(1)[0][0] if pop else None
+                src = "path"
             if i is None:
                 break
         cores.append({"id": i, "note": note(i), "why": "", "source": src})
