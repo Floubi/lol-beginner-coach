@@ -10,19 +10,27 @@
 
 게임에 아무것도 보내지 않는다. 내 화면을 찍을 뿐이다(메모리 읽기·주입·입력 자동화 없음).
 """
+import os
 import threading
 import time
 
 STALE_S = 3.0          # 이보다 오래된 읽기는 안 쓴다
 RETRY_S = 5.0          # 맞춰 잡기에 실패하면 이만큼 쉬었다 다시
+MINIMAP_HZ = 4.0       # 미니맵은 이 빠르기로만 읽는다(12-03 시험이 4Hz 기준, 한 장 약 28ms@720p)
 
 
 class ScreenFeed:
     """배경에서 화면을 읽어 가장 최근 상태를 들고 있는다. 실패는 전부 조용히 삼킨다."""
 
-    def __init__(self, fps=6.0, monitor=1):
+    def __init__(self, fps=6.0, monitor=1, icon_cache=None, offline=False):
         self.fps = fps
         self.monitor = monitor
+        self.icon_cache = icon_cache or os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "cache", "minimap_icons")
+        self.offline = offline
+        self._mm = None             # hud.minimap_live.LiveMinimap, 명단이 오면 만든다
+        self._mm_t = 0.0
+        self.minimap_error = None
         self._lock = threading.Lock()
         self._state = None          # (시각, dict)
         self._thread = None
@@ -41,6 +49,17 @@ class ScreenFeed:
     def stop(self):
         self._stop.set()
 
+    def set_roster(self, roster, my_team):
+        """공식 API 명단 [(챔피언 id, 스킨 번호, 'ORDER'|'CHAOS')]과 내 팀.
+        같은 명단이면 아무 일도 안 한다. 아이콘 받기는 배경에서. 실패해도 오버레이는 그대로."""
+        try:
+            if self._mm is None:
+                from hud.minimap_live import IconSource, LiveMinimap
+                self._mm = LiveMinimap(IconSource(self.icon_cache, self.offline))
+            self._mm.set_roster(roster, my_team)
+        except Exception as exc:
+            self.minimap_error = "%s: %s" % (type(exc).__name__, exc)
+
     def snapshot(self):
         """최근 화면 상태 dict, 없거나 오래됐으면 None."""
         with self._lock:
@@ -57,32 +76,33 @@ class ScreenFeed:
     # -- 안쪽 ---------------------------------------------------------------
     def _run(self):
         src = reader = None
-        last_try = 0.0
+        last_try = -RETRY_S
         while not self._stop.is_set():
             t0 = time.monotonic()
             try:
-                if reader is None:
-                    if t0 - last_try < RETRY_S:
-                        time.sleep(0.3)
-                        continue
+                if reader is None and t0 - last_try >= RETRY_S:
                     last_try = t0
-                    src, reader = self._make()
-                if reader is not None:
-                    frame = src.grab()
-                    self._push(reader, frame, t0)
+                    src, reader = self._make(src)
+                if src is None or (reader is None and self._mm is None):
+                    # 화면을 못 잡았거나, HUD 도 못 읽고 미니맵 명단도 없으면 찍을 까닭이 없다
+                    time.sleep(0.3)
+                    continue
+                frame = src.grab()
+                self._push(reader, frame, t0)
             except Exception as exc:          # 화면 읽기가 오버레이를 죽이면 안 된다
                 self.last_error = "%s: %s" % (type(exc).__name__, exc)
                 self.available = False
                 src = reader = None
             time.sleep(max(0.0, 1.0 / self.fps - (time.monotonic() - t0)))
 
-    def _make(self):
+    def _make(self, src=None):
         from hud.calibrate import Calib, measure_frame
         from hud.layout import REF_H
         from hud.live import ScreenSource
         from hud.reader import HudReader
 
-        src = ScreenSource(self.monitor)
+        if src is None:
+            src = ScreenSource(self.monitor)
         frame = src.grab()
         m = measure_frame(frame)
         if m is None:
@@ -103,19 +123,26 @@ class ScreenFeed:
         return src, HudReader(cal, frame.shape[1], frame.shape[0])
 
     def _push(self, reader, frame, t):
-        st = reader.read(frame, t)
-        data = {
-            "clock": st.clock,
-            "hp_ratio": st.hp_ratio,
-            "mp_ratio": st.mp_ratio,
-            "level": st.level,
-            "gold": st.gold,
-            "cs": st.cs,
-            "abilities": st.abilities,
-            "spells": st.spells,
-            "items_filled": sum(1 for x in st.items if x),
-            "hud_ok": bool(st.ok),
-        }
+        data = {"hud_ok": False}
+        if reader is not None:
+            st = reader.read(frame, t)
+            data = {
+                "clock": st.clock,
+                "hp_ratio": st.hp_ratio,
+                "mp_ratio": st.mp_ratio,
+                "level": st.level,
+                "gold": st.gold,
+                "cs": st.cs,
+                "abilities": st.abilities,
+                "spells": st.spells,
+                "items_filled": sum(1 for x in st.items if x),
+                "hud_ok": bool(st.ok),
+            }
+        self._push_minimap(data, frame, t)
+        if reader is None:
+            with self._lock:
+                self._state = (t, data)
+            return
         try:
             from hud.champions import champion_bars, default_exclude
             ex = default_exclude(reader.lay, frame.shape)
@@ -127,3 +154,18 @@ class ScreenFeed:
             data["enemy_bars"] = []
         with self._lock:
             self._state = (t, data)
+
+    def _push_minimap(self, data, frame, t):
+        """미니맵 적 위치. 명단이 아직 없거나 실패하면 그냥 뺀다. 지난 결과는 다음 읽기까지 그대로 쓴다."""
+        mm = self._mm
+        if mm is None:
+            return
+        try:
+            if t - self._mm_t >= 1.0 / MINIMAP_HZ:
+                self._mm_t = t
+                mm.read(frame, t)
+            if mm.box is not None:
+                data["minimap_enemies"] = mm.enemies(t)
+            self.minimap_error = None
+        except Exception as exc:
+            self.minimap_error = "%s: %s" % (type(exc).__name__, exc)

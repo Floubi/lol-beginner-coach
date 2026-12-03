@@ -77,6 +77,50 @@ def _enemy(dd, threats, champion_id, build):
     }
 
 
+def _ago_ko(sec):
+    sec = int(round(sec))
+    if sec < 60:
+        return "%d초 전" % sec
+    return "%d분 %d초 전" % (sec // 60, sec % 60) if sec % 60 else "%d분 전" % (sec // 60)
+
+
+def where_text(m):
+    """미니맵 읽기 한 명 -> (글, 지금 보이나). 화면 읽기라 틀릴 수 있어 '마지막으로 본 곳'만 말한다."""
+    if m.get("visible"):
+        return "미니맵에 보임 · %s" % m.get("zone_ko"), True
+    if m.get("ago") is None:
+        return "미니맵에서 아직 못 봄", False
+    return "%s %s" % (_ago_ko(m["ago"]), m.get("zone_ko")), False
+
+
+def _attach_minimap(enemies, snap):
+    """상대 줄마다 미니맵에서 마지막으로 본 곳을 붙인다. 화면 읽기가 없으면 아무것도 안 붙인다."""
+    seen = {m["champ"]: m for m in ((snap or {}).get("minimap_enemies") or [])}
+    if not seen:
+        return
+    for e in enemies:
+        m = seen.get(e.get("champion_id"))
+        if m is not None:
+            e["where"], e["where_now"] = where_text(m)
+
+
+def roster_for_feed(dd, data):
+    """공식 API -> 화면 읽기에 줄 명단 [(챔피언 id, 스킨 번호, 팀)], 내 팀. 내가 안 보이면 None."""
+    player = liveclient.me(data)
+    if player is None:
+        return None
+    roster = []
+    for p in data.get("allPlayers") or []:
+        cid = dd.champion_id_from_player(p)
+        if cid and p.get("team"):
+            try:
+                skin = int(p.get("skinID") or 0)
+            except (TypeError, ValueError):
+                skin = 0
+            roster.append((cid, skin, p["team"]))
+    return roster, player.get("team")
+
+
 def apply_status(applier, session, auto_apply):
     """룬·스펠·아이템 세트 적용 상태.
 
@@ -187,6 +231,7 @@ def ingame_view(dd, builds, threats, data, snap=None):
         _enemy(dd, threats, dd.champion_id_from_player(e), build)
         for e in liveclient.enemies(data, player.get("team"))
     ]
+    _attach_minimap(view["enemies"], snap)
     view["objectives"] = _objectives(data)
     view["cooldowns"] = _cooldowns(snap)
     seen = len((snap or {}).get("enemy_bars") or [])
@@ -208,6 +253,13 @@ def resolve_view(dd, builds, threats, live, cs, feed=None, applier=None, auto_ap
         except Exception:
             snap = None
     if data:
+        if feed is not None and hasattr(feed, "set_roster"):
+            try:
+                r = roster_for_feed(dd, data)
+                if r:
+                    feed.set_roster(*r)
+            except Exception:
+                pass                  # 미니맵은 덤이다. 여기서 오버레이를 멈추면 안 된다
         return "ingame", ingame_view(dd, builds, threats, data, snap)
     phase = cs.phase()
     if phase == "ChampSelect":

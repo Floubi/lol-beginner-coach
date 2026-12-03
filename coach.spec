@@ -1,5 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 import os
+from PyInstaller.utils.hooks import collect_submodules
 
 block_cipher = None
 here = os.path.abspath(SPECPATH)
@@ -14,6 +15,7 @@ a = Analysis(
         ('fixtures', 'fixtures'),
         ('builds', 'builds'),
         ('champion_threats.json', '.'),
+        ('data', 'data'),          # hud 글자본(digits.npz) 등. hud/*.py 가 ../data 로 찾는다
     ],
     hiddenimports=[
         'widgets',
@@ -37,7 +39,7 @@ a = Analysis(
         'paddleocr_rec',
         'screenfeed',
         'wrapko',
-    ],
+    ] + collect_submodules('hud'),   # 화면 읽기(쿨다운·미니맵). 안쪽에서 늦게 불러서 꼭 적어야 한다
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

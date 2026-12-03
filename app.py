@@ -69,7 +69,8 @@ class Backend:
         if not args.mock and not args.no_screen:
             try:
                 import screenfeed
-                self.feed = screenfeed.ScreenFeed().start()
+                self.feed = screenfeed.ScreenFeed(
+                    icon_cache=os.path.join(HERE, "cache", "minimap_icons")).start()
             except Exception:
                 self.feed = None
 

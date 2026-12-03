@@ -1,0 +1,78 @@
+"""게임 중 패널을 화면 없이(offscreen) 그려 본다. CI(Windows)에서 exe 를 굽기 전에 돈다.
+
+보는 것: 상대 줄의 '미니맵에서 마지막으로 본 곳' 글이
+1) 처음 그릴 때 붙고, 2) 1초 뒤 글만 바뀔 때 줄을 다시 만들지 않고 바뀌고, 3) 화면 읽기가 없으면 숨는다.
+그림은 out/smoke_ingame.png 로 남긴다(CI 산출물).
+"""
+import os
+import sys
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+
+from PyQt5.QtWidgets import QApplication  # noqa: E402
+
+
+class StubDD:
+    """패널은 그림 경로만 묻는다. 없는 그림이면 빈 칸으로 그린다."""
+
+    def champion_icon_path(self, cid):
+        return os.path.join(HERE, "cache", "img", "champion", "%s.png" % cid)
+
+    def item_icon_path(self, iid):
+        return os.path.join(HERE, "cache", "img", "item", "%s.png" % iid)
+
+
+def view(where):
+    names = [("Sett", "세트"), ("Sylas", "사일러스"), ("Yasuo", "야스오"), ("Sivir", "시비르"), ("Yuumi", "유미")]
+    enemies = []
+    for (cid, ko), w in zip(names, where):
+        e = {"champion_id": cid, "name": ko, "tip": "스킬을 피하고 싸울 것"}
+        if w:
+            e["where"], e["where_now"] = w
+        enemies.append(e)
+    return {
+        "clock": "12:34", "found_me": True, "champion_name": "헤카림", "has_build": True,
+        "gold": 1200, "next_item": {"id": 3071, "name": "칠흑의 양날 도끼", "cost": 3000,
+                                    "short": 1800, "note": ""},
+        "objectives": [{"key": "dragon", "name": "드래곤", "state": "wait",
+                        "spawn_at": "15:00", "remaining": "2:26"}],
+        "enemies": enemies, "cooldowns": None, "enemies_on_screen": 0,
+    }
+
+
+def main():
+    app = QApplication(sys.argv)
+    from widgets.ingame_panel import IngamePanel
+    p = IngamePanel(StubDD())
+    p.resize(360, 640)
+    first = [("3초 전 탑 라인", False), ("12초 전 상대 정글", False), ("미니맵에 보임 · 미드 라인", True),
+             ("1초 전 바텀 라인", False), ("미니맵에서 아직 못 봄", False)]
+    p.populate(view(first))
+    p.show()
+    app.processEvents()
+    labels = list(p._where)
+    assert len(labels) == 5, len(labels)
+    assert labels[2].text() == "미니맵에 보임 · 미드 라인", labels[2].text()
+    assert labels[2].property("role") == "warn"
+
+    second = [(t.replace("3초", "4초"), now) for t, now in first]
+    p.populate(view(second))
+    app.processEvents()
+    assert p._where == labels, "글만 바뀌어야 하는데 줄을 다시 만들었음"
+    assert labels[0].text() == "4초 전 탑 라인", labels[0].text()
+
+    p.populate(view([None] * 5))
+    app.processEvents()
+    assert all(not w.isVisible() for w in p._where), "화면 읽기가 없으면 위치 줄은 숨어야 함"
+
+    p.populate(view(first))
+    app.processEvents()
+    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+    p.grab().save(os.path.join(HERE, "out", "smoke_ingame.png"))
+    print("PASS")
+
+
+if __name__ == "__main__":
+    main()

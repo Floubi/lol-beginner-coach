@@ -3,7 +3,7 @@ name: Build Windows exe
 on:
   workflow_dispatch:
   push:
-    branches: [bugfix-opus-review]
+    branches: [bugfix-opus-review, minimap-live]
     paths-ignore: ['**.md']
 
 jobs:
@@ -19,7 +19,22 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests PyQt5 numpy onnxruntime pyinstaller
+          pip install requests PyQt5 numpy onnxruntime opencv-python-headless mss pyinstaller
+
+      - name: Smoke test (panel offscreen, screen-reading imports)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -c "import cv2, mss, screenfeed, hud.minimap_live, hud.reader; print('hud imports ok')"
+          python tests/smoke_ingame_panel.py
+
+      - name: Upload smoke screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-ingame
+          path: out/smoke_ingame.png
+          if-no-files-found: ignore
 
       - name: Build exe
         run: |

@@ -201,7 +201,8 @@ def main():
     if not args.mock and not args.no_screen:
         try:
             import screenfeed
-            feed = screenfeed.ScreenFeed().start()
+            feed = screenfeed.ScreenFeed(
+                icon_cache=os.path.join(HERE, "cache", "minimap_icons")).start()
         except Exception as exc:
             print("화면 읽기를 못 켬(공식 API 자료만 씀): %s" % exc)
 

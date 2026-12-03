@@ -25,6 +25,7 @@ class IngamePanel(Panel):
         self.dd = dd
         self.setObjectName("ingamePanel")
         self._enemies = None
+        self._where = []
         self._cooldowns = None
         self._item_id = None
 
@@ -198,24 +199,38 @@ class IngamePanel(Panel):
 
     def _render_enemies(self, enemies):
         self.enemy_card.show()
-        if enemies == self._enemies:
-            return
-        self._enemies = enemies
-        clear_layout(self.enemy_box)
-        if not enemies:
-            self.enemy_box.addWidget(label("상대 정보 없음", "muted"))
-        for enemy in enemies:
-            row = hbox(8)
-            row.addWidget(IconLabel(self.dd.champion_icon_path(enemy["champion_id"]), 26,
-                                    shape="circle", ring=COLORS["red"], crop=0.07,
-                                    tip=enemy["name"]), 0, Qt.AlignTop)
-            # 이름은 희게, 설명은 한 단 낮춰서. 싸우는 중엔 이름부터 눈에 들어와야 한다.
-            tip = label("", "muted", wrap=True)
-            tip.setTextFormat(Qt.RichText)
-            tip.setText("<span style=\"color:%s; font-weight:600;\">%s</span>&nbsp; %s"
-                        % (COLORS["text"], escape(enemy["name"]), escape(enemy["tip"])))
-            row.addWidget(tip, 1)
-            self.enemy_box.addLayout(row)
+        # '마지막으로 본 곳'은 1초마다 바뀌므로 줄을 다시 만들지 않고 글자만 바꾼다
+        key = [{k: v for k, v in e.items() if k not in ("where", "where_now")} for e in enemies]
+        if key != self._enemies:
+            self._enemies = key
+            self._where = []
+            clear_layout(self.enemy_box)
+            if not enemies:
+                self.enemy_box.addWidget(label("상대 정보 없음", "muted"))
+            for enemy in enemies:
+                row = hbox(8)
+                row.addWidget(IconLabel(self.dd.champion_icon_path(enemy["champion_id"]), 26,
+                                        shape="circle", ring=COLORS["red"], crop=0.07,
+                                        tip=enemy["name"]), 0, Qt.AlignTop)
+                # 이름은 희게, 설명은 한 단 낮춰서. 싸우는 중엔 이름부터 눈에 들어와야 한다.
+                tip = label("", "muted", wrap=True)
+                tip.setTextFormat(Qt.RichText)
+                tip.setText("<span style=\"color:%s; font-weight:600;\">%s</span>&nbsp; %s"
+                            % (COLORS["text"], escape(enemy["name"]), escape(enemy["tip"])))
+                where = label("", "faint")
+                col = vbox(2)
+                col.addWidget(tip)
+                col.addWidget(where)
+                row.addLayout(col, 1)
+                self.enemy_box.addLayout(row)
+                self._where.append(where)
+        for enemy, where in zip(enemies, self._where):
+            text = enemy.get("where") or ""
+            where.setText(text)
+            where.setVisible(bool(text))
+            role = "warn" if enemy.get("where_now") else "faint"
+            if where.property("role") != role:
+                restyle(where, role=role)
 
     def _render_cooldowns(self, data):
         cooldowns = data.get("cooldowns")
