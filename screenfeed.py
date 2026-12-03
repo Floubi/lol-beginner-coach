@@ -37,6 +37,7 @@ class ScreenFeed:
         self._stop = threading.Event()
         self.last_error = None
         self.available = False
+        self.recorder = None        # minimaprec.MinimapRecorder, --record 일 때만
 
     # -- 바깥에서 쓰는 것 ----------------------------------------------------
     def start(self):
@@ -161,9 +162,15 @@ class ScreenFeed:
         if mm is None:
             return
         try:
-            if t - self._mm_t >= 1.0 / MINIMAP_HZ:
+            rec = self.recorder
+            k = rec.due(t) if rec is not None else None
+            if k is not None or t - self._mm_t >= 1.0 / MINIMAP_HZ:
                 self._mm_t = t
-                mm.read(frame, t)
+                res = mm.read(frame, t)
+                if k is not None and res is not None and mm.box is not None:
+                    rec.save(k, frame, t, mm.box, {
+                        str(n): (None if v is None else [round(v.x, 4), round(v.y, 4), round(v.score, 3), v.how])
+                        for n, v in res.items()})
             if mm.box is not None:
                 data["minimap_enemies"] = mm.enemies(t)
             self.minimap_error = None

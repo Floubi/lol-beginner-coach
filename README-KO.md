@@ -36,6 +36,17 @@ set LCU_LOCKFILE=D:\Riot Games\League of Legends\lockfile
 python main.py
 ```
 
+## 미니맵 정답 기록 (선택)
+
+```
+lol-coach.exe --record
+```
+
+게임 중 매 분 정각에 미니맵 조각(장당 수십 KB, 한 판 약 1~2MB)을 `lol-coach\records\<시각>\`에 남김.
+게임이 끝나면 그 폴더를 보내 주면 됨. 서버에서 라이엇 경기 타임라인(매 분 10명 위치)으로
+미니맵 읽기가 얼마나 맞는지 사람 손 없이 채점함(`mmgrade.py`). 소환사 이름은 남기지 않음.
+게임에 아무것도 보내지 않고, 기록이 실패해도 오버레이는 그대로 돎.
+
 ## 창 없이 글자만 보기
 
 ```

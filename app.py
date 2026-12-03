@@ -37,6 +37,8 @@ def parse_args():
     p.add_argument("--shot", metavar="PNG", help="화면을 한 장 그려 저장하고 끝냄")
     p.add_argument("--no-screen", action="store_true", help="화면 읽기를 끔")
     p.add_argument("--no-auto-rune", action="store_true", help="룬 자동 적용 기능을 뺌")
+    p.add_argument("--record", nargs="?", const="", metavar="DIR",
+                   help="미니맵 정답 기록(매 분 미니맵 조각). 폴더를 안 주면 앱 옆 records/")
     return p.parse_args()
 
 
@@ -73,6 +75,10 @@ class Backend:
                     icon_cache=os.path.join(HERE, "cache", "minimap_icons")).start()
             except Exception:
                 self.feed = None
+        if self.feed is not None and args.record is not None:
+            import minimaprec
+            root = args.record or os.path.join(os.path.dirname(HERE), "records")
+            self.feed.recorder = minimaprec.MinimapRecorder(root)
 
     def build_item_ids(self):
         return buildlogic.all_item_ids(self.builds)

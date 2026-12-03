@@ -6,6 +6,8 @@ Qt 를 쓰지 않으므로 `python app.py --mock --dump` 로 어디서든 찍어
 """
 from __future__ import annotations
 
+import time
+
 import buildlogic
 import champselect
 import liveclient
@@ -351,6 +353,9 @@ def resolve_view(dd, builds, threats, live, cs, feed=None, applier=None, auto_ap
         except Exception:
             snap = None
     if data:
+        rec = getattr(feed, "recorder", None)
+        if rec is not None:
+            rec.note_api(data, time.monotonic(), cs)
         if feed is not None and hasattr(feed, "set_roster"):
             try:
                 r = roster_for_feed(dd, data)
