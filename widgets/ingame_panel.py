@@ -84,6 +84,11 @@ class IngamePanel(Panel):
         self.objective_card = Card("오브젝트", kind="overlay", margins=(12, 10, 12, 12),
                                    spacing=6)
         self.objective_rows = {}
+        self.objective_swing = {}
+        # 이길 확률(실제 솔랭 타임라인으로 학습한 모델). 모델이 없으면 숨김
+        self.wp_line = label("", "muted")
+        self.wp_line.hide()
+        self.objective_card.add(self.wp_line)
         for key, (mark, color) in BADGES.items():
             badge = QLabel(mark)
             badge.setAlignment(Qt.AlignCenter)
@@ -100,6 +105,11 @@ class IngamePanel(Panel):
             line.addWidget(when)
             self.objective_card.add(line)
             self.objective_rows[key] = (name, when)
+            # 나와 있거나 곧 나올 때만: 잡으면 / 뺏기면 이길 확률이 몇 %p 바뀌나
+            swing = label("", "faint")
+            swing.hide()
+            self.objective_card.add(swing)
+            self.objective_swing[key] = swing
 
         # 상대
         self.enemy_card = Card("상대", kind="overlay", margins=(12, 10, 12, 12), spacing=8)
@@ -166,6 +176,7 @@ class IngamePanel(Panel):
         self._render_skill(data)
         self._render_item(data)
         self._render_objectives(data.get("objectives") or [])
+        self._render_winprob(data.get("winprob"))
         self._render_enemies(data.get("enemies") or [])
         self._render_cooldowns(data)
 
@@ -252,6 +263,19 @@ class IngamePanel(Panel):
             when.setText(text)
             if when.property("role") != role:
                 restyle(when, role=role)
+            swing = self.objective_swing.get(obj["key"])
+            if swing is not None:
+                swing.setText(obj.get("swing") or "")
+                swing.setVisible(bool(obj.get("swing")))
+
+    def _render_winprob(self, wp):
+        if not wp:
+            self.wp_line.hide()
+            return
+        self.wp_line.setText(wp["text"])
+        if self.wp_line.property("role") != wp["role"]:
+            restyle(self.wp_line, role=wp["role"])
+        self.wp_line.show()
 
     def _render_enemies(self, enemies):
         self.enemy_card.show()

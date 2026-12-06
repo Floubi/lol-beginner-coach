@@ -9,6 +9,7 @@
   m001.png ... 그 분의 미니맵 조각(약 170px, 장당 수십 KB)
   frames.jsonl 조각마다 추정 게임 시각·미니맵 자리·그때 판독 결과(10명)
   events.json  공식 API 사건의 이름·시각만(채점 때 시계 맞추기용, 이름 없음)
+  wp.jsonl     매 분 이길 확률 특징(winprob, 팀 합계 차이뿐·이름 없음). 같은 경기 타임라인 특징과 맞나 볼 때 쓴다
 
 게임에 아무것도 보내지 않는다. 내 화면을 찍고 공식 API(2999, LCU)를 읽을 뿐이다.
 기록이 실패해도 오버레이는 그대로 돈다(전부 조용히 삼킴).
@@ -23,8 +24,10 @@ MAX_GAP_S = 5.0      # API 시계를 본 지 이보다 오래면 시각 추정�
 
 
 class MinimapRecorder:
-    def __init__(self, root):
+    def __init__(self, root, item_cost=None):
         self.root = root
+        self.item_cost = item_cost   # 있으면 매 분 winprob 특징도 남긴다
+        self._wp_min = set()
         self.dir = None
         self._lock = threading.Lock()
         self._anchor = None          # (게임 시각, monotonic)
@@ -58,12 +61,14 @@ class MinimapRecorder:
             if self._game_id is None and lcu is not None:
                 self._fetch_game_id(lcu)
             self._write_events(data)
+            self._write_wp(data, gt)
         except Exception as exc:
             self.last_error = "%s: %s" % (type(exc).__name__, exc)
 
     def _new_game(self, roster, key, my_team):
         self._roster_key = key
         self._done = set()
+        self._wp_min = set()
         self._game_id = None
         self._last_events_n = -1
         self.dir = os.path.join(self.root, time.strftime("%Y%m%d-%H%M%S"))
@@ -99,6 +104,20 @@ class MinimapRecorder:
         slim = [{k: e.get(k) for k in ("EventName", "EventTime", "DragonType") if k in e} for e in ev]
         with open(os.path.join(self.dir, "events.json"), "w", encoding="utf-8") as f:
             json.dump(slim, f, ensure_ascii=False)
+
+    def _write_wp(self, data, gt):
+        if self.item_cost is None or self.dir is None:
+            return
+        m = int(gt // 60)
+        if m < 2 or m in self._wp_min or gt - m * 60 > WINDOW_S:
+            return
+        import winprob
+        f = winprob.features_from_live(data, self.item_cost)
+        if f is None:
+            return
+        self._wp_min.add(m)
+        with open(os.path.join(self.dir, "wp.jsonl"), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"t": round(gt, 2), "f": f}) + "\n")
 
     # -- 화면 쪽(ScreenFeed 스레드) -------------------------------------------
     def game_time(self, mono):

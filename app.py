@@ -78,7 +78,7 @@ class Backend:
         if self.feed is not None and args.record is not None:
             import minimaprec
             root = args.record or os.path.join(os.path.dirname(HERE), "records")
-            self.feed.recorder = minimaprec.MinimapRecorder(root)
+            self.feed.recorder = minimaprec.MinimapRecorder(root, item_cost=self.dd.item_cost)
 
     def build_item_ids(self):
         return buildlogic.all_item_ids(self.builds)

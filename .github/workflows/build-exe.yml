@@ -35,6 +35,7 @@ jobs:
           python tests/check_objectives.py
           python tests/check_enemy_where.py
           python tests/check_cdfilter.py
+          python tests/check_winprob.py
           python tests/smoke_window_fit.py
 
       - name: Upload smoke screenshot

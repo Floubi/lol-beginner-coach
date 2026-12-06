@@ -18,6 +18,14 @@ try:
 except ImportError:
     hudfuse = None
 
+try:
+    import winprob
+except ImportError:
+    winprob = None
+
+_WP = []   # 이길 확률 모델(처음 쓸 때 한 번 읽음). 파일이 없으면 [None] 이고 화면에서 그 줄만 빠진다.
+WP_SOON_S = 60.0   # 이만큼 안에 나오는 목표물도 '잡으면 몇 %' 를 미리 보여 준다
+
 TEAM_SIZE = 5
 
 CLASS_KO = {
@@ -226,10 +234,51 @@ def _objectives(data):
             if now >= spawn:
                 row["state"] = "up"
             else:
-                row.update(state="wait", spawn_at=buildlogic.mmss(spawn),
+                row.update(state="wait", spawn_at=buildlogic.mmss(spawn), left_s=spawn - now,
                            remaining=buildlogic.remaining_ko(spawn - now))
         out.append(row)
     return out
+
+
+def _wp_model():
+    if not _WP:
+        try:
+            _WP.append(winprob.WinProb() if winprob else None)
+        except (OSError, ValueError):
+            _WP.append(None)
+    return _WP[0]
+
+
+def _pp(x):
+    return "%+d%%p" % round(x * 100)
+
+
+def _winprob(dd, data, my_team, objectives):
+    """이길 확률과, 나와 있거나 곧 나올 목표물마다 '잡으면 / 뺏기면' 몇 %p 바뀌나(objectives 줄에 swing 을 붙임).
+    모델이 없거나 특징을 못 만들면 None."""
+    model = _wp_model()
+    if model is None or my_team not in ("ORDER", "CHAOS"):
+        return None
+    f = winprob.features_from_live(data, dd.item_cost)
+    if f is None or f["t"] < 2.0:      # 2분 전은 정보가 없어 반반이라 띄우지 않는다
+        return None
+    p = model.p(f, my_team)
+    keys = []
+    for obj in objectives:
+        soon = obj["state"] == "up" or (
+            obj["state"] == "wait" and obj.get("left_s") is not None and obj["left_s"] <= WP_SOON_S)
+        if soon:
+            keys.append("elder" if obj["name"] == "장로 드래곤" else obj["key"])
+    swing = {k: (up, down) for k, up, down in model.what_if(f, my_team, keys)}
+    for obj in objectives:
+        k = "elder" if obj["name"] == "장로 드래곤" else obj["key"]
+        if k in swing:
+            up, down = swing[k]
+            if max(abs(up), abs(down)) >= 0.01:      # 1%p 도 안 바뀌면 굳이 안 띄운다
+                obj["swing"] = "잡으면 %s · 뺏기면 %s" % (_pp(up), _pp(down))
+    pct = round(p * 100)
+    return {"p": p, "pct": pct, "text": "이길 확률 %d%%" % pct,
+            "role": "ok" if pct >= 55 else ("warn" if pct <= 40 else "muted")}
 
 
 def _soul_taken(data, dragon_kills):
@@ -333,6 +382,7 @@ def ingame_view(dd, builds, threats, data, snap=None):
         snap = dict(snap, game_time=now)
     _attach_minimap(view["enemies"], snap, enemy_players, event_list)
     view["objectives"] = _objectives(data)
+    view["winprob"] = _winprob(dd, data, player.get("team"), view["objectives"])
     view["cooldowns"] = _cooldowns(snap)
     seen = len((snap or {}).get("enemy_bars") or [])
     view["enemies_on_screen"] = seen
