@@ -26,6 +26,8 @@ a = Analysis(
         'widgets.ingame_panel',
         'widgets.settings_panel',
         'widgets.common',
+        'widgets.hud_overlay',     # 게임 화면 곳곳 표시 층(app.py 가 함수 안에서 늦게 부름)
+        'hudlayer',
         'viewmodel',
         'buildlogic',
         'champselect',

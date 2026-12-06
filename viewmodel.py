@@ -23,6 +23,11 @@ try:
 except ImportError:
     winprob = None
 
+try:
+    import hudlayer
+except ImportError:
+    hudlayer = None
+
 _WP = []   # 이길 확률 모델(처음 쓸 때 한 번 읽음). 파일이 없으면 [None] 이고 화면에서 그 줄만 빠진다.
 WP_SOON_S = 60.0   # 이만큼 안에 나오는 목표물도 '잡으면 몇 %' 를 미리 보여 준다
 
@@ -276,6 +281,7 @@ def _winprob(dd, data, my_team, objectives):
             up, down = swing[k]
             if max(abs(up), abs(down)) >= 0.01:      # 1%p 도 안 바뀌면 굳이 안 띄운다
                 obj["swing"] = "잡으면 %s · 뺏기면 %s" % (_pp(up), _pp(down))
+                obj["swing_up"], obj["swing_down"] = up, down     # 곳곳 표시 층이 미니맵에 숫자만 짧게 쓴다
     pct = round(p * 100)
     return {"p": p, "pct": pct, "text": "이길 확률 %d%%" % pct,
             "role": "ok" if pct >= 55 else ("warn" if pct <= 40 else "muted")}
@@ -386,7 +392,18 @@ def ingame_view(dd, builds, threats, data, snap=None):
     view["cooldowns"] = _cooldowns(snap)
     seen = len((snap or {}).get("enemy_bars") or [])
     view["enemies_on_screen"] = seen
+    view["hud"] = _hud_layer(dd, data, view, snap)
     return view
+
+
+def _hud_layer(dd, data, view, snap):
+    """곳곳 표시 층 자료. 덤이라 여기서 무엇이 터져도 큰 창 자료는 그대로 나가야 한다."""
+    if hudlayer is None:
+        return None
+    try:
+        return hudlayer.build(dd, data, view, snap)
+    except Exception:
+        return None
 
 
 def resolve_view(dd, builds, threats, live, cs, feed=None, applier=None, auto_apply=True,

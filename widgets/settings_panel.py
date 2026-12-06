@@ -76,6 +76,15 @@ class SettingsPanel(Panel):
         opacity_row.addWidget(slider, 1)
         opacity_row.addWidget(self.opacity_text)
         card.add(opacity_row)
+
+        # 게임 중엔 정보를 HUD 옆에 뿌리는 층이 따로 뜬다. 예전 큰 창이 필요한 사람을 위해 남겨 둔 스위치.
+        classic_row = hbox(10)
+        classic_row.addWidget(label("게임 중 큰 창도 띄우기"), 1)
+        classic = Toggle(bool(settings.get("classic_panel")))
+        classic.setAccessibleName("게임 중 큰 창도 띄우기")
+        classic.toggled.connect(lambda on: self.changed.emit("classic_panel", on))
+        classic_row.addWidget(classic)
+        card.add(classic_row)
         return card
 
     def _on_opacity(self, value):
@@ -89,6 +98,12 @@ class SettingsPanel(Panel):
         row.addWidget(pill("F8", "gray"))
         card.add(row)
         card.add(label("평소엔 클릭이 오버레이를 그냥 지나감. 켜면 끌어서 옮길 수 있음",
+                       "muted", wrap=True))
+        focus_row = hbox(10)
+        focus_row.addWidget(label("게임 화면 표시 줄이기"), 1)
+        focus_row.addWidget(pill("Shift+Tab", "gray"))
+        card.add(focus_row)
+        card.add(label("미니맵 타이머와 이길 확률만 남김. 한 번 더 누르면 다 보임",
                        "muted", wrap=True))
         return card
 

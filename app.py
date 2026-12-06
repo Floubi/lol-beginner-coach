@@ -22,7 +22,8 @@ import viewmodel
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "overlay_config.json")
 STATES = ("offline", "champselect", "ingame")
-DEFAULT_SETTINGS = {"auto_apply": True, "font_size": "normal", "opacity": 90}
+# classic_panel: 게임 중에도 예전 큰 창을 띄울까. 기본은 곳곳 표시 층(widgets/hud_overlay.py)만 띄운다.
+DEFAULT_SETTINGS = {"auto_apply": True, "font_size": "normal", "opacity": 90, "classic_panel": False}
 
 FONT_FAMILIES = ("Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Pretendard",
                  "NanumGothic")
@@ -199,6 +200,9 @@ def run_gui(backend, args):
 
     window = MainWindow(backend, load_settings(), save_settings, limit_height=not args.shot)
     window.tray = tray
+    if not args.shot:          # --shot 은 큰 창 한 장만 찍는다(시험이 그 그림을 본다)
+        from widgets.hud_overlay import HudOverlay
+        window.hud_layer = HudOverlay(backend.dd)
 
     if args.shot:
         state, view = backend.poll()

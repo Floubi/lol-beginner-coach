@@ -143,6 +143,7 @@ class ScreenFeed:
                 "hud_ok": bool(st.ok),
             }
             self._cdf.apply(data, t)
+            self._add_anchors(data, reader, frame)
         self._push_minimap(data, frame, t)
         if reader is None:
             with self._lock:
@@ -159,6 +160,16 @@ class ScreenFeed:
             data["enemy_bars"] = []
         with self._lock:
             self._state = (t, data)
+
+    def _add_anchors(self, data, reader, frame):
+        """곳곳 표시 층이 붙을 HUD 자리(찍은 화면 픽셀). HUD 크기 설정을 따라가도록 맞춘 배치에서 잰다.
+        미니맵은 사람이 크기를 따로 바꾸므로, 테두리를 직접 찾은 상자가 있으면 그걸 쓴다."""
+        from hud.layout import anchors
+        data["frame_size"] = [int(frame.shape[1]), int(frame.shape[0])]
+        data["anchors"] = anchors(reader.lay)
+        box = getattr(self._mm, "box", None)
+        if box is not None:
+            data["anchors"]["minimap"] = [int(v) for v in box]
 
     def _push_minimap(self, data, frame, t):
         """미니맵 적 위치. 명단이 아직 없거나 실패하면 그냥 뺀다. 지난 결과는 다음 읽기까지 그대로 쓴다."""

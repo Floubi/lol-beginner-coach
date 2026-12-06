@@ -67,6 +67,8 @@ class MainWindow(QWidget):
         self.save_settings = save_settings
         self.limit_height = limit_height
         self.tray = None                  # app.py 가 트레이를 만들면 넣어 준다
+        self.hud_layer = None             # app.py 가 곳곳 표시 층(widgets/hud_overlay.py)을 만들면 넣어 준다
+        self._hud_hide = False            # 곳곳 표시 층 때문에 이 창을 숨겨 둔 상태인가
         self.state = "offline"            # 백엔드가 알려 준 상태
         self.settings_open = False
         self.click_through = True         # 게임 중에만 뜻이 있다
@@ -128,13 +130,31 @@ class MainWindow(QWidget):
         return "settings" if self.settings_open else self.state
 
     def set_state(self, state, data):
+        if self.hud_layer is not None:    # 먼저 알려야 아래에서 '층이 떠 있나'를 바로 안다
+            self.hud_layer.set_state(state, data)
         self.panels[state].show_data(data)
         if state != self.state:
             self.state = state
             self._show_page()
-            if state != "offline" and not self.settings_open and not self.isVisible():
+            if (state != "offline" and not self.settings_open and not self.isVisible()
+                    and not self._hud_hide):
                 self.show()       # 트레이에 숨어 있어도 방에 들어가면 다시 나온다
+        self._sync_hud_hide()
         self._update_status(state, data)
+
+    def _sync_hud_hide(self):
+        """게임 중 곳곳 표시 층이 떠 있으면 큰 창은 기본으로 숨긴다(같은 정보를 두 번 띄우지 않으려고).
+        설정 '게임 중 큰 창도 띄우기'를 켜거나 F8 로 클릭을 켜면 다시 나온다. 조건이 바뀔 때만 움직여서
+        트레이 '열기'로 손수 띄운 창을 다음 갱신이 곧바로 다시 숨기지 않는다."""
+        want = bool(self.page == "ingame" and self.hud_layer is not None and self.hud_layer.active
+                    and not self.settings.get("classic_panel") and self.click_through)
+        if want == self._hud_hide:
+            return
+        self._hud_hide = want
+        if want:
+            self.hide()
+        else:
+            self.show()
 
     def open_settings(self, on):
         self.settings_open = on
@@ -166,6 +186,7 @@ class MainWindow(QWidget):
         self._apply_window_mode()
         self._fit()
         self.update()
+        self._sync_hud_hide()
 
     def _apply_window_mode(self):
         """게임 중에는 작업 표시줄에서 빠지고 클릭이 지나가는 오버레이가 된다."""
@@ -205,6 +226,8 @@ class MainWindow(QWidget):
             self.panels["ingame"].set_font_size(value)
         elif name == "opacity":
             self.update()
+        elif name == "classic_panel":
+            self._sync_hud_hide()
         self._save_position()
 
     def load_icons(self):
@@ -252,6 +275,7 @@ class MainWindow(QWidget):
         if pressed and not self._hotkey_down and self.page == "ingame":
             self.click_through = not self.click_through
             self._apply_window_mode()
+            self._sync_hud_hide()
         self._hotkey_down = pressed
 
     def _restore_position(self):

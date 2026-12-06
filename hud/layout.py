@@ -52,6 +52,15 @@ ITEM_COLS = 4
 ABILITIES = ("ability_q", "ability_w", "ability_e", "ability_r")
 SPELLS = ("spell_d", "spell_f")
 
+# 곳곳 표시 층(widgets/hud_overlay.py)이 옆에 붙을 HUD 조각. 화면 읽기가 재서 넘기고, 못 재면 기본 배치로 셈한다.
+ANCHORS = ("minimap", "ability_q", "ability_w", "ability_e", "ability_r", "items", "gold_hud",
+           "clock", "topbar", "portraits", "spell_d", "spell_f", "kda", "level")
+
+
+def anchors(lay):
+    """{이름: [x, y, w, h]} 찍은 화면 픽셀. JSON 으로 그대로 넘길 수 있게 목록으로 준다."""
+    return {n: list(lay.box(n)) for n in ANCHORS}
+
 
 @dataclass
 class Layout:
