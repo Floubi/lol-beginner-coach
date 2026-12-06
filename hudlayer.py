@@ -18,14 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 INHIB_RESPAWN = 300.0          # 억제기는 부서지고 5분 뒤 다시 선다
 ROLES = ("TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY")
 
-# 소환사의 협곡 맵 단위 좌표(라이엇 match-v5 타임라인과 같은 단위, y 가 위로).
-# 둥지는 몬스터가 서는 자리, 억제기는 건물 자리. 미니맵 위 글자를 놓을 때만 쓴다.
-PITS = {
-    "dragon": (9866, 4414),
-    "baron": (5007, 10471),
-    "herald": (5007, 10471),   # 전령·공허 유충은 바론 둥지에서 나온다
-    "grubs": (5007, 10471),
-}
+# 소환사의 협곡 맵 단위 좌표(라이엇 match-v5 타임라인과 같은 단위, y 가 위로). 미니맵 위 글자를 놓을 때만 쓴다.
 INHIBS = {     # (주인 팀, 라인) -> 억제기 자리
     ("ORDER", "top"): (1171, 3571), ("ORDER", "mid"): (3203, 3208), ("ORDER", "bot"): (3452, 1236),
     ("CHAOS", "top"): (11261, 13676), ("CHAOS", "mid"): (11598, 11667), ("CHAOS", "bot"): (13604, 11316),
@@ -168,25 +161,6 @@ def skill_point(data):
 
 
 # ── 미니맵 타이머 ─────────────────────────────────────────────────────────
-def _pp(x):
-    return "%+d%%p" % round(x * 100)
-
-
-def objective_marks(objectives):
-    """viewmodel 이 계산한 목표물(용·바론 …) -> 미니맵에 놓을 '잡으면 +N%p' 글자.
-    남은 시간은 쓰지 않는다: 롤이 25.17 부터 미니맵에 큰 목표물 타이머를 직접 띄운다(겹치면 군더더기)."""
-    out = []
-    for obj in objectives or []:
-        where = PITS.get(obj.get("key"))
-        if where is None or obj.get("swing_up") is None:
-            continue
-        if obj.get("state") not in ("up", "wait"):
-            continue
-        out.append({"key": obj["key"], "pos": world_to_minimap(*where), "state": obj.get("state"),
-                    "text": None, "swing": _pp(obj["swing_up"])})
-    return out
-
-
 def inhib_key(name):
     """억제기 이름 -> (주인 팀, 'top'|'mid'|'bot'), 모르면 None.
 
@@ -246,7 +220,6 @@ def build(dd, data, view, snap=None):
         "skill_point": skill_point(data),
         "next_skill": view.get("next_skill"),
         "next_items": [i["id"] for i in nxt[:3]],
-        "objectives": objective_marks(view.get("objectives")),
         "inhibs": inhib_marks(data),
         "anchors": snap.get("anchors"),
         "frame_size": snap.get("frame_size"),

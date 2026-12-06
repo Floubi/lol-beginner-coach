@@ -136,13 +136,9 @@ def main():
     data2["activePlayer"]["level"] = 0
     check("레벨 모름 -> 없음", hudlayer.skill_point(data2) is False)
 
-    # 롤이 이미 보여 주는 것은 안 씀: 큰 목표물은 남은 시간 없이 확률 변화만, 제어 와드 조각 없음
-    om = hudlayer.objective_marks([{"key": "dragon", "state": "up", "swing_up": 0.05},
-                                   {"key": "baron", "state": "wait", "left_s": 90.0},
-                                   {"key": "baron", "state": "wait", "left_s": 30.0, "swing_up": -0.12}])
-    check("목표물 표시엔 남은 시간 없음", all(m["text"] is None for m in om), om)
-    check("확률 변화 있는 것만 표시", [(m["key"], m["swing"]) for m in om] == [("dragon", "+5%p"), ("baron", "-12%p")], om)
-    check("제어 와드 조각 뺌", "wards" not in hudlayer.build(dd, data, {}, None))
+    # 롤이 이미 보여 주는 것·이길 확률은 안 씀
+    built = hudlayer.build(dd, data, {}, None)
+    check("제어 와드·목표물 확률 조각 없음", "wards" not in built and "objectives" not in built, sorted(built))
     inh = hudlayer.inhib_marks(data)
     check("부서진 억제기 2:50 남음", [m["text"] for m in inh] == ["2:50"], inh)
     check("협곡 실제 이름 꼴도 읽음", hudlayer.inhib_key("Inhib_TChaos_L0_P1_9") == ("CHAOS", "bot"))
@@ -161,7 +157,7 @@ def main():
     focus = set(hp.paint(p, (1920, 1080), 1.0, view, focus=True))
     p.end()
     check("평소엔 조각 다 그림", full == set(PIECES), sorted(set(PIECES) - full))
-    check("집중 모드는 미니맵·이길 확률만", focus == {"minimap", "winprob"}, sorted(focus))
+    check("집중 모드는 미니맵만", focus == {"minimap"}, sorted(focus))
 
     # 배율 1.25 화면: 같은 픽셀 자리에 놓이는가(논리 좌표 × 1.25 = 픽셀)
     hp2 = HudPainter(dd)
@@ -184,7 +180,7 @@ def main():
     check("게임 중 자료가 있으면 뜸", win.isVisible() and win.active)
     win.toggle_focus()
     win.grab()
-    check("창도 집중 모드면 둘만 그림", set(win.visible_pieces()) == {"minimap", "winprob"}, win.visible_pieces())
+    check("창도 집중 모드면 미니맵만", set(win.visible_pieces()) == {"minimap"}, win.visible_pieces())
     win.set_state("offline", {})
     check("게임이 끝나면 숨음", not win.isVisible() and not win.active)
 

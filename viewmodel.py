@@ -281,7 +281,7 @@ def _winprob(dd, data, my_team, objectives):
             up, down = swing[k]
             if max(abs(up), abs(down)) >= 0.01:      # 1%p 도 안 바뀌면 굳이 안 띄운다
                 obj["swing"] = "잡으면 %s · 뺏기면 %s" % (_pp(up), _pp(down))
-                obj["swing_up"], obj["swing_down"] = up, down     # 곳곳 표시 층이 미니맵에 숫자만 짧게 쓴다
+                obj["swing_up"], obj["swing_down"] = up, down     # 화면엔 안 띄움(12-06 사용자). 할 일 고르기 재료로 남김
     pct = round(p * 100)
     return {"p": p, "pct": pct, "text": "이길 확률 %d%%" % pct,
             "role": "ok" if pct >= 55 else ("warn" if pct <= 40 else "muted")}

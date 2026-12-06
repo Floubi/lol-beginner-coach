@@ -28,8 +28,8 @@ HOTKEY_MS = 80
 VK_SHIFT, VK_TAB = 0x10, 0x09
 
 # 롤이 이미 보여 주는 것(제어 와드·적 부활 시간은 TAB 점수판, 큰 목표물 타이머는 미니맵)은 띄우지 않는다.
-PIECES = ("gold", "heal", "stats", "winprob", "skill", "items", "minimap", "badge")
-FOCUS_PIECES = ("minimap", "winprob")      # 집중 모드에서도 남기는 것
+PIECES = ("gold", "heal", "stats", "skill", "items", "minimap", "badge")
+FOCUS_PIECES = ("minimap",)      # 집중 모드에서도 남기는 것
 
 C = {
     "panel": QColor(14, 16, 22, 178),      # 약 70% 불투명. 영상에서 눈으로 본 OP.GG 바탕(60~80%)
@@ -41,7 +41,6 @@ C = {
     "green": QColor("#2fd27a"), "gold": QColor("#e5b454"),
     "ward": QColor("#e24a5b"),
 }
-WP_ROLE = {"ok": "green", "warn": "red", "muted": "text"}
 
 
 # ── 좌표 ─────────────────────────────────────────────────────────────────
@@ -227,17 +226,6 @@ class HudPainter:
             y += 22 * s
         return rect
 
-    def _draw_winprob(self, p, W, H, s, hud, view, anchor):
-        wp = (view or {}).get("winprob")
-        if not wp:
-            return None
-        st = self._stats_rect(W, H, s)
-        rect = QRectF(st.right() + 6 * s, st.y(), 96 * s, st.height())
-        y = self._panel(p, rect, "이길 확률", C["purple"], s)
-        self._text(p, QRectF(rect.x(), y, rect.width(), rect.bottom() - y - 4 * s), "%d%%" % wp["pct"],
-                   28 * s, C[WP_ROLE.get(wp.get("role"), "text")], Qt.AlignCenter, True)
-        return rect
-
     def _draw_skill(self, p, W, H, s, hud, view, anchor):
         k = hud.get("next_skill")
         icon = anchor("ability_" + (k or "").lower()) if k in ("Q", "W", "E", "R") else None
@@ -286,7 +274,7 @@ class HudPainter:
 
     def _draw_minimap(self, p, W, H, s, hud, view, anchor):
         mm = anchor("minimap")
-        marks = (hud.get("objectives") or []) + (hud.get("inhibs") or [])
+        marks = hud.get("inhibs") or []
         if mm is None or not marks:
             return None
         px = max(10.0, mm.width() * 0.07)
@@ -296,12 +284,6 @@ class HudPainter:
             parts = []
             if m.get("text"):
                 parts.append(self._outlined(p, c, m["text"], px, C["text"]))
-            if m.get("swing"):
-                # 그 자리 한가운데엔 롤이 남은 시간을 직접 쓰므로 한 줄 아래에 둔다
-                sy = c.y() + px * 0.95
-                good = m["swing"].startswith("+")
-                parts.append(self._outlined(p, QPointF(c.x(), sy), m["swing"], px * 0.78,
-                                            C["green"] if good else C["red"]))
             for r in parts:
                 out = r if out is None else out.united(r)
         return out
