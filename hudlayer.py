@@ -15,7 +15,6 @@ import liveclient
 from mmgrade import MAP, PRIOR   # 미니맵 정답 채점이 쓰는 맵 단위 -> 미니맵(0~1) 변환과 같은 것을 쓴다
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CONTROL_WARD = 2055
 INHIB_RESPAWN = 300.0          # 억제기는 부서지고 5분 뒤 다시 선다
 ROLES = ("TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY")
 
@@ -161,20 +160,6 @@ def live_stats(dd, data, player, bench=None):
     return out
 
 
-# ── 제어 와드 ────────────────────────────────────────────────────────────
-def control_wards(dd, data, my_team):
-    """상대마다 가진 제어 와드 수와, 죽어 있으면 부활까지 초(게임 점수판에도 나오는 값)."""
-    rows = []
-    for p in liveclient.enemies(data, my_team):
-        n = sum(max(1, int(it.get("count") or 1)) for it in p.get("items") or []
-                if int(it.get("itemID") or 0) == CONTROL_WARD)
-        left = p.get("respawnTimer")
-        dead = bool(p.get("isDead")) and isinstance(left, (int, float)) and left > 0
-        rows.append({"champ": dd.champion_id_from_player(p), "wards": n,
-                     "dead_s": int(round(left)) if dead else None})
-    return rows
-
-
 # ── 스킬 점수 ────────────────────────────────────────────────────────────
 def skill_point(data):
     """찍을 스킬 점수가 남았나: 챔피언 레벨 > 찍은 랭크 합."""
@@ -188,22 +173,17 @@ def _pp(x):
 
 
 def objective_marks(objectives):
-    """viewmodel 이 계산한 목표물(용·바론 …) -> 미니맵에 놓을 글자.
-    기다리는 중이면 m:ss, 나와 있으면 시간 없이 이길 확률 변화만."""
+    """viewmodel 이 계산한 목표물(용·바론 …) -> 미니맵에 놓을 '잡으면 +N%p' 글자.
+    남은 시간은 쓰지 않는다: 롤이 25.17 부터 미니맵에 큰 목표물 타이머를 직접 띄운다(겹치면 군더더기)."""
     out = []
     for obj in objectives or []:
         where = PITS.get(obj.get("key"))
-        if where is None:
+        if where is None or obj.get("swing_up") is None:
             continue
-        mark = {"key": obj["key"], "pos": world_to_minimap(*where), "state": obj.get("state"),
-                "text": None, "swing": None}
-        if obj.get("state") == "wait" and obj.get("left_s") is not None:
-            mark["text"] = buildlogic.mmss(obj["left_s"])
-        elif obj.get("state") != "up":
+        if obj.get("state") not in ("up", "wait"):
             continue
-        if obj.get("swing_up") is not None:
-            mark["swing"] = _pp(obj["swing_up"])
-        out.append(mark)
+        out.append({"key": obj["key"], "pos": world_to_minimap(*where), "state": obj.get("state"),
+                    "text": None, "swing": _pp(obj["swing_up"])})
     return out
 
 
@@ -263,7 +243,6 @@ def build(dd, data, view, snap=None):
         "gold": gold_compare(dd, data, team),
         "heal": heal_info(dd, data, team),
         "stats": live_stats(dd, data, player),
-        "wards": control_wards(dd, data, team),
         "skill_point": skill_point(data),
         "next_skill": view.get("next_skill"),
         "next_items": [i["id"] for i in nxt[:3]],

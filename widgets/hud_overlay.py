@@ -27,7 +27,8 @@ from .common import icon_pixmap
 HOTKEY_MS = 80
 VK_SHIFT, VK_TAB = 0x10, 0x09
 
-PIECES = ("gold", "heal", "stats", "winprob", "wards", "skill", "items", "minimap", "badge")
+# 롤이 이미 보여 주는 것(제어 와드·적 부활 시간은 TAB 점수판, 큰 목표물 타이머는 미니맵)은 띄우지 않는다.
+PIECES = ("gold", "heal", "stats", "winprob", "skill", "items", "minimap", "badge")
 FOCUS_PIECES = ("minimap", "winprob")      # 집중 모드에서도 남기는 것
 
 C = {
@@ -237,38 +238,6 @@ class HudPainter:
                    28 * s, C[WP_ROLE.get(wp.get("role"), "text")], Qt.AlignCenter, True)
         return rect
 
-    def _draw_wards(self, p, W, H, s, hud, view, anchor):
-        rows = hud.get("wards") or []
-        tb = anchor("topbar")
-        if not rows or tb is None:
-            return None
-        # 점수줄 바로 아래에 FPS 줄이 하나 더 있다(점수줄과 높이가 같다). 그 밑에서 시작.
-        top = tb.bottom() + tb.height() * 1.4 + 4 * s
-        rect = QRectF(W - round(W * 0.004) - 118 * s, top, 118 * s, (26 + 28 * len(rows) + 6) * s)
-        y = self._panel(p, rect, "제어 와드 수", C["ward"], s) + 3 * s
-        ic = 22 * s
-        for r in rows:
-            face = QRectF(rect.x() + 9 * s, y + 3 * s, ic, ic)
-            self._icon(p, "champ", r["champ"], face)
-            if r["dead_s"] is not None:          # 죽은 상대는 얼굴을 어둡게(게임 점수판과 같은 뜻)
-                p.setPen(Qt.NoPen)
-                p.setBrush(QColor(0, 0, 0, 140))
-                p.drawRoundedRect(face, 3 * s, 3 * s)
-            slot = QRectF(rect.x() + 37 * s, y + 3 * s, ic, ic)
-            if r["wards"]:
-                self._icon(p, "item", 2055, slot)
-                self._outlined(p, QPointF(slot.right() - 4 * s, slot.bottom() - 5 * s), str(r["wards"]),
-                               10 * s, C["text"])
-            else:
-                p.setPen(QPen(C["edge"], 1))
-                p.setBrush(QColor(30, 33, 40, 200))
-                p.drawRoundedRect(slot, 3 * s, 3 * s)
-            if r["dead_s"] is not None:
-                self._text(p, QRectF(slot.right() + 4 * s, y, rect.right() - slot.right() - 10 * s, 28 * s),
-                           "%d초" % r["dead_s"], 11 * s, C["red"], Qt.AlignRight | Qt.AlignVCenter, True)
-            y += 28 * s
-        return rect
-
     def _draw_skill(self, p, W, H, s, hud, view, anchor):
         k = hud.get("next_skill")
         icon = anchor("ability_" + (k or "").lower()) if k in ("Q", "W", "E", "R") else None
@@ -328,7 +297,8 @@ class HudPainter:
             if m.get("text"):
                 parts.append(self._outlined(p, c, m["text"], px, C["text"]))
             if m.get("swing"):
-                sy = c.y() + (px * 0.95 if m.get("text") else 0)
+                # 그 자리 한가운데엔 롤이 남은 시간을 직접 쓰므로 한 줄 아래에 둔다
+                sy = c.y() + px * 0.95
                 good = m["swing"].startswith("+")
                 parts.append(self._outlined(p, QPointF(c.x(), sy), m["swing"], px * 0.78,
                                             C["green"] if good else C["red"]))

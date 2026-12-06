@@ -136,12 +136,13 @@ def main():
     data2["activePlayer"]["level"] = 0
     check("레벨 모름 -> 없음", hudlayer.skill_point(data2) is False)
 
-    # 제어 와드·억제기(덤)
-    w = hudlayer.control_wards(dd, data, "ORDER")
-    got = {r["champ"]: r["wards"] for r in w}
-    check("제어 와드 수", got == {"B0": 0, "B1": 1, "B2": 2, "B3": 0, "B4": 1}, got)
-    dead = [r for r in w if r["dead_s"] is not None]
-    check("죽은 상대 한 명, 부활 23초", [(r["champ"], r["dead_s"]) for r in dead] == [("B3", 23)], dead)
+    # 롤이 이미 보여 주는 것은 안 씀: 큰 목표물은 남은 시간 없이 확률 변화만, 제어 와드 조각 없음
+    om = hudlayer.objective_marks([{"key": "dragon", "state": "up", "swing_up": 0.05},
+                                   {"key": "baron", "state": "wait", "left_s": 90.0},
+                                   {"key": "baron", "state": "wait", "left_s": 30.0, "swing_up": -0.12}])
+    check("목표물 표시엔 남은 시간 없음", all(m["text"] is None for m in om), om)
+    check("확률 변화 있는 것만 표시", [(m["key"], m["swing"]) for m in om] == [("dragon", "+5%p"), ("baron", "-12%p")], om)
+    check("제어 와드 조각 뺌", "wards" not in hudlayer.build(dd, data, {}, None))
     inh = hudlayer.inhib_marks(data)
     check("부서진 억제기 2:50 남음", [m["text"] for m in inh] == ["2:50"], inh)
     check("협곡 실제 이름 꼴도 읽음", hudlayer.inhib_key("Inhib_TChaos_L0_P1_9") == ("CHAOS", "bot"))
@@ -159,7 +160,7 @@ def main():
     full = set(hp.paint(p, (1920, 1080), 1.0, view, focus=False))
     focus = set(hp.paint(p, (1920, 1080), 1.0, view, focus=True))
     p.end()
-    check("평소엔 9 조각 다 그림", full == set(PIECES), sorted(set(PIECES) - full))
+    check("평소엔 조각 다 그림", full == set(PIECES), sorted(set(PIECES) - full))
     check("집중 모드는 미니맵·이길 확률만", focus == {"minimap", "winprob"}, sorted(focus))
 
     # 배율 1.25 화면: 같은 픽셀 자리에 놓이는가(논리 좌표 × 1.25 = 픽셀)
