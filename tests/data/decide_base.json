@@ -1,0 +1,518 @@
+{
+ "activePlayer": {
+  "riotId": "초보아리#KR1",
+  "summonerName": "초보아리#KR1",
+  "level": 12,
+  "currentGold": 850.0,
+  "abilities": {
+   "Q": {
+    "abilityLevel": 5
+   },
+   "W": {
+    "abilityLevel": 1
+   },
+   "E": {
+    "abilityLevel": 3
+   },
+   "R": {
+    "abilityLevel": 2
+   }
+  }
+ },
+ "allPlayers": [
+  {
+   "riotId": "아군탑#KR1",
+   "riotIdGameName": "아군탑",
+   "summonerName": "아군탑#KR1",
+   "rawChampionName": "game_character_displayname_Garen",
+   "championName": "Garen",
+   "team": "ORDER",
+   "position": "TOP",
+   "level": 12,
+   "isDead": false,
+   "respawnTimer": 0.0,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3047,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 6631,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 3076,
+     "count": 1,
+     "slot": 2
+    },
+    {
+     "itemID": 3340,
+     "count": 1,
+     "slot": 3
+    }
+   ],
+   "scores": {
+    "kills": 3,
+    "deaths": 2,
+    "assists": 4,
+    "creepScore": 160,
+    "wardScore": 12.0
+   }
+  },
+  {
+   "riotId": "아군정글#KR1",
+   "riotIdGameName": "아군정글",
+   "summonerName": "아군정글#KR1",
+   "rawChampionName": "game_character_displayname_LeeSin",
+   "championName": "LeeSin",
+   "team": "ORDER",
+   "position": "JUNGLE",
+   "level": 12,
+   "isDead": false,
+   "respawnTimer": 0.0,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3047,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 6692,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 3133,
+     "count": 1,
+     "slot": 2
+    },
+    {
+     "itemID": 2055,
+     "count": 1,
+     "slot": 3
+    },
+    {
+     "itemID": 3364,
+     "count": 1,
+     "slot": 4
+    }
+   ],
+   "scores": {
+    "kills": 4,
+    "deaths": 3,
+    "assists": 7,
+    "creepScore": 130,
+    "wardScore": 12.0
+   }
+  },
+  {
+   "riotId": "초보아리#KR1",
+   "riotIdGameName": "초보아리",
+   "summonerName": "초보아리#KR1",
+   "rawChampionName": "game_character_displayname_Ahri",
+   "championName": "Ahri",
+   "team": "ORDER",
+   "position": "MIDDLE",
+   "level": 12,
+   "isDead": false,
+   "respawnTimer": 0.0,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3020,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 4645,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 3118,
+     "count": 1,
+     "slot": 2
+    },
+    {
+     "itemID": 2055,
+     "count": 1,
+     "slot": 3
+    },
+    {
+     "itemID": 3340,
+     "count": 1,
+     "slot": 4
+    }
+   ],
+   "scores": {
+    "kills": 5,
+    "deaths": 2,
+    "assists": 5,
+    "creepScore": 170,
+    "wardScore": 12.0
+   }
+  },
+  {
+   "riotId": "아군원딜#KR1",
+   "riotIdGameName": "아군원딜",
+   "summonerName": "아군원딜#KR1",
+   "rawChampionName": "game_character_displayname_Jinx",
+   "championName": "Jinx",
+   "team": "ORDER",
+   "position": "BOTTOM",
+   "level": 11,
+   "isDead": false,
+   "respawnTimer": 0.0,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3006,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 3031,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 3123,
+     "count": 1,
+     "slot": 2
+    },
+    {
+     "itemID": 3363,
+     "count": 1,
+     "slot": 3
+    }
+   ],
+   "scores": {
+    "kills": 3,
+    "deaths": 3,
+    "assists": 4,
+    "creepScore": 180,
+    "wardScore": 12.0
+   }
+  },
+  {
+   "riotId": "아군서폿#KR1",
+   "riotIdGameName": "아군서폿",
+   "summonerName": "아군서폿#KR1",
+   "rawChampionName": "game_character_displayname_Thresh",
+   "championName": "Thresh",
+   "team": "ORDER",
+   "position": "UTILITY",
+   "level": 10,
+   "isDead": false,
+   "respawnTimer": 0.0,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3009,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 3190,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 2055,
+     "count": 2,
+     "slot": 2
+    },
+    {
+     "itemID": 3364,
+     "count": 1,
+     "slot": 3
+    }
+   ],
+   "scores": {
+    "kills": 0,
+    "deaths": 4,
+    "assists": 11,
+    "creepScore": 30,
+    "wardScore": 12.0
+   }
+  },
+  {
+   "riotId": "상대탑#KR1",
+   "riotIdGameName": "상대탑",
+   "summonerName": "상대탑#KR1",
+   "rawChampionName": "game_character_displayname_Darius",
+   "championName": "Darius",
+   "team": "CHAOS",
+   "position": "TOP",
+   "level": 13,
+   "isDead": false,
+   "respawnTimer": 0.0,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3047,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 6631,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 6333,
+     "count": 1,
+     "slot": 2
+    },
+    {
+     "itemID": 3340,
+     "count": 1,
+     "slot": 3
+    }
+   ],
+   "scores": {
+    "kills": 5,
+    "deaths": 3,
+    "assists": 2,
+    "creepScore": 170,
+    "wardScore": 12.0
+   }
+  },
+  {
+   "riotId": "상대정글#KR1",
+   "riotIdGameName": "상대정글",
+   "summonerName": "상대정글#KR1",
+   "rawChampionName": "game_character_displayname_Graves",
+   "championName": "Graves",
+   "team": "CHAOS",
+   "position": "JUNGLE",
+   "level": 12,
+   "isDead": false,
+   "respawnTimer": 0.0,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3006,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 6692,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 3072,
+     "count": 1,
+     "slot": 2
+    },
+    {
+     "itemID": 2055,
+     "count": 1,
+     "slot": 3
+    },
+    {
+     "itemID": 3364,
+     "count": 1,
+     "slot": 4
+    }
+   ],
+   "scores": {
+    "kills": 4,
+    "deaths": 4,
+    "assists": 5,
+    "creepScore": 150,
+    "wardScore": 12.0
+   }
+  },
+  {
+   "riotId": "상대미드#KR1",
+   "riotIdGameName": "상대미드",
+   "summonerName": "상대미드#KR1",
+   "rawChampionName": "game_character_displayname_Orianna",
+   "championName": "Orianna",
+   "team": "CHAOS",
+   "position": "MIDDLE",
+   "level": 12,
+   "isDead": false,
+   "respawnTimer": 0.0,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3020,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 3089,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 2055,
+     "count": 1,
+     "slot": 2
+    },
+    {
+     "itemID": 3340,
+     "count": 1,
+     "slot": 3
+    }
+   ],
+   "scores": {
+    "kills": 2,
+    "deaths": 3,
+    "assists": 6,
+    "creepScore": 175,
+    "wardScore": 12.0
+   }
+  },
+  {
+   "riotId": "상대원딜#KR1",
+   "riotIdGameName": "상대원딜",
+   "summonerName": "상대원딜#KR1",
+   "rawChampionName": "game_character_displayname_Caitlyn",
+   "championName": "Caitlyn",
+   "team": "CHAOS",
+   "position": "BOTTOM",
+   "level": 12,
+   "isDead": true,
+   "respawnTimer": 23.4,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3006,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 3031,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 3072,
+     "count": 1,
+     "slot": 2
+    },
+    {
+     "itemID": 3363,
+     "count": 1,
+     "slot": 3
+    }
+   ],
+   "scores": {
+    "kills": 5,
+    "deaths": 2,
+    "assists": 3,
+    "creepScore": 190,
+    "wardScore": 12.0
+   }
+  },
+  {
+   "riotId": "상대서폿#KR1",
+   "riotIdGameName": "상대서폿",
+   "summonerName": "상대서폿#KR1",
+   "rawChampionName": "game_character_displayname_Lux",
+   "championName": "Lux",
+   "team": "CHAOS",
+   "position": "UTILITY",
+   "level": 10,
+   "isDead": false,
+   "respawnTimer": 0.0,
+   "skinID": 0,
+   "isBot": false,
+   "items": [
+    {
+     "itemID": 3020,
+     "count": 1,
+     "slot": 0
+    },
+    {
+     "itemID": 2065,
+     "count": 1,
+     "slot": 1
+    },
+    {
+     "itemID": 2055,
+     "count": 2,
+     "slot": 2
+    },
+    {
+     "itemID": 3364,
+     "count": 1,
+     "slot": 3
+    }
+   ],
+   "scores": {
+    "kills": 1,
+    "deaths": 3,
+    "assists": 9,
+    "creepScore": 25,
+    "wardScore": 12.0
+   }
+  }
+ ],
+ "events": {
+  "Events": [
+   {
+    "EventID": 0,
+    "EventName": "GameStart",
+    "EventTime": 0.03
+   },
+   {
+    "EventID": 1,
+    "EventName": "DragonKill",
+    "DragonType": "Fire",
+    "EventTime": 610.0,
+    "KillerName": "아군정글#KR1",
+    "Assisters": [],
+    "Stolen": "False"
+   },
+   {
+    "EventID": 2,
+    "EventName": "DragonKill",
+    "DragonType": "Ocean",
+    "EventTime": 840.0,
+    "KillerName": "상대정글#KR1",
+    "Assisters": [],
+    "Stolen": "False"
+   },
+   {
+    "EventID": 3,
+    "EventName": "BaronKill",
+    "EventTime": 940.0,
+    "KillerName": "아군정글#KR1",
+    "Assisters": [],
+    "Stolen": "False"
+   },
+   {
+    "EventID": 4,
+    "EventName": "InhibKilled",
+    "InhibKilled": "Barracks_T2_R1",
+    "EventTime": 1080.0,
+    "KillerName": "아군원딜#KR1",
+    "Assisters": []
+   }
+  ]
+ },
+ "gameData": {
+  "gameMode": "CLASSIC",
+  "gameTime": 1210.0,
+  "mapName": "Map11",
+  "mapNumber": 11
+ }
+}

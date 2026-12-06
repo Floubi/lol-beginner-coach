@@ -28,6 +28,11 @@ try:
 except ImportError:
     hudlayer = None
 
+try:
+    import decide
+except ImportError:
+    decide = None
+
 _WP = []   # 이길 확률 모델(처음 쓸 때 한 번 읽음). 파일이 없으면 [None] 이고 화면에서 그 줄만 빠진다.
 WP_SOON_S = 60.0   # 이만큼 안에 나오는 목표물도 '잡으면 몇 %' 를 미리 보여 준다
 
@@ -393,6 +398,7 @@ def ingame_view(dd, builds, threats, data, snap=None):
     seen = len((snap or {}).get("enemy_bars") or [])
     view["enemies_on_screen"] = seen
     view["hud"] = _hud_layer(dd, data, view, snap)
+    view["decide"] = _decide(dd, data, view, snap)
     return view
 
 
@@ -402,6 +408,16 @@ def _hud_layer(dd, data, view, snap):
         return None
     try:
         return hudlayer.build(dd, data, view, snap)
+    except Exception:
+        return None
+
+
+def _decide(dd, data, view, snap):
+    """'지금 할 일' 카드(decide.py). 덤이라 여기서 무엇이 터져도 나머지 자료는 그대로 나가야 한다."""
+    if decide is None:
+        return None
+    try:
+        return decide.tick(dd, data, view, snap)
     except Exception:
         return None
 
