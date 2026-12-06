@@ -18,6 +18,7 @@ import cdfilter
 
 STALE_S = 3.0          # 이보다 오래된 읽기는 안 쓴다
 RETRY_S = 5.0          # 맞춰 잡기에 실패하면 이만큼 쉬었다 다시
+RECHECK_S = 10.0       # 게임 중 HUD 크기·해상도를 바꿀 수 있어 이만큼마다 다시 잰다
 MINIMAP_HZ = 4.0       # 미니맵은 이 빠르기로만 읽는다(12-03 시험이 4Hz 기준, 한 장 약 28ms@720p)
 
 
@@ -39,6 +40,9 @@ class ScreenFeed:
         self._stop = threading.Event()
         self.last_error = None
         self.available = False
+        self.calib = None          # 맞춘 결과(곳곳 표시 층이 "맞춤 완료"를 잠깐 띄우는 데 씀)
+        self._checked = 0.0
+        self._raw = None           # 처음 잰 (배율, 세로 치우침) — 다시 잴 때 이것과 비교
         self.recorder = None        # minimaprec.MinimapRecorder, --record 일 때만
         self._cdf = cdfilter.CooldownFilter()   # 쿨다운 숫자를 시간으로 거름(확정 전 숨김·확정 뒤 매끄럽게)
 
@@ -92,6 +96,12 @@ class ScreenFeed:
                     time.sleep(0.3)
                     continue
                 frame = src.grab()
+                if reader is not None and t0 - self._checked >= RECHECK_S:
+                    self._checked = t0
+                    if self._moved(reader, frame):
+                        reader = None              # 다음 바퀴에 처음부터 다시 맞춤
+                        last_try = -RETRY_S
+                        continue
                 self._push(reader, frame, t0)
             except Exception as exc:          # 화면 읽기가 오버레이를 죽이면 안 된다
                 self.last_error = "%s: %s" % (type(exc).__name__, exc)
@@ -114,6 +124,7 @@ class ScreenFeed:
             self.available = False
             return src, None
         scale, dy = m
+        self._raw = (scale, dy)
         cal = Calib(scale=scale, dy=int(round(dy)),
                     hud_scale=scale / (frame.shape[0] / REF_H), frames_used=1)
         try:
@@ -124,7 +135,21 @@ class ScreenFeed:
             pass
         self.available = True
         self.last_error = None
+        self._checked = time.monotonic()
+        self.calib = {"hud_pct": int(round(cal.hud_scale * 100)), "w": int(frame.shape[1]),
+                      "h": int(frame.shape[0]), "at": time.monotonic()}
         return src, HudReader(cal, frame.shape[1], frame.shape[0])
+
+    def _moved(self, reader, frame):
+        """처음 맞춘 뒤 해상도나 HUD 크기가 바뀌었나. 체력바를 못 찾는 순간(상점·죽음 화면)은 바뀐 걸로 안 본다."""
+        from hud.calibrate import measure_frame
+        if (frame.shape[1], frame.shape[0]) != (reader.lay.w, reader.lay.h):
+            return True
+        m = measure_frame(frame)
+        if m is None:
+            return False
+        scale, dy = self._raw
+        return abs(m[0] - scale) / scale > 0.03 or abs(m[1] - dy) > 4
 
     def _push(self, reader, frame, t):
         data = {"hud_ok": False}
@@ -167,6 +192,7 @@ class ScreenFeed:
         from hud.layout import anchors
         data["frame_size"] = [int(frame.shape[1]), int(frame.shape[0])]
         data["anchors"] = anchors(reader.lay)
+        data["calib"] = dict(self.calib) if self.calib else None
         box = getattr(self._mm, "box", None)
         if box is not None:
             data["anchors"]["minimap"] = [int(v) for v in box]

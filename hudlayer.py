@@ -223,4 +223,5 @@ def build(dd, data, view, snap=None):
         "inhibs": inhib_marks(data),
         "anchors": snap.get("anchors"),
         "frame_size": snap.get("frame_size"),
+        "calib": snap.get("calib"),
     }

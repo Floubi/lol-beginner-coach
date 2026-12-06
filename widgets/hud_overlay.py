@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import ctypes
 import sys
+import time
 
 from PyQt5.QtCore import QPointF, QRectF, Qt, QTimer
 from PyQt5.QtGui import QColor, QFont, QPainter, QPainterPath, QPen, QPolygonF
@@ -30,6 +31,10 @@ VK_SHIFT, VK_TAB = 0x10, 0x09
 # 롤이 이미 보여 주는 것(제어 와드·적 부활 시간은 TAB 점수판, 큰 목표물 타이머는 미니맵)은 띄우지 않는다.
 PIECES = ("gold", "heal", "stats", "skill", "items", "minimap", "badge")
 FOCUS_PIECES = ("minimap",)      # 집중 모드에서도 남기는 것
+# 게임 HUD 칸에 붙는 조각. 실제 창에서는 화면 읽기가 HUD 크기를 재기 전엔 안 그린다
+# (100% 기본 배치로 짐작해 그리면 HUD 크기를 바꾼 사람에겐 칸과 어긋난다, 12-07 사용자).
+HUD_BOUND = ("skill", "items", "minimap", "decide")
+CALIB_NOTE_S = 6.0               # 맞춤 끝난 뒤 배지 옆에 결과를 띄워 두는 시간
 
 C = {
     "panel": QColor(14, 16, 22, 178),      # 약 70% 불투명. 영상에서 눈으로 본 OP.GG 바탕(60~80%)
@@ -72,6 +77,7 @@ class HudPainter:
         self.dd = dd
         self.family = family or QApplication.font().family()
         self.drawn = {}        # 이번에 그린 조각 -> QRectF (시험·겹침 확인용)
+        self.strict = False    # 실제 창: HUD 를 재기 전엔 HUD 칸에 붙는 조각을 안 그림. 미리보기·시험은 기본 배치로 그림
 
     # 작은 도구 ---------------------------------------------------------
     def _font(self, px, bold=False):
@@ -140,6 +146,9 @@ class HudPainter:
         # 글자 크기 기준: 1080p 에서 1. 너무 작아지지 않게 0.8 아래로는 안 줄인다(720p 에서도 읽히게)
         s = max(0.8, H / 1080.0)
         wanted = FOCUS_PIECES if focus else PIECES
+        self.measured = bool(hud.get("anchors") and hud.get("frame_size"))
+        if self.strict and not self.measured:
+            wanted = [n for n in wanted if n not in HUD_BOUND]
         for name in wanted:
             rect = getattr(self, "_draw_" + name)(p, W, H, s, hud, view, anchor)
             if rect is not None:
@@ -231,16 +240,17 @@ class HudPainter:
         icon = anchor("ability_" + (k or "").lower()) if k in ("Q", "W", "E", "R") else None
         if not hud.get("skill_point") or icon is None:
             return None
-        # 레벨업 버튼은 스킬 아이콘 바로 위, 폭이 아이콘과 거의 같은 네모(OP.GG 장면 crop_5lf_t58 에서 잼)
-        bw = icon.width() * 0.92
-        btn = QRectF(icon.center().x() - bw / 2, icon.y() - icon.height() * 0.08 - bw, bw, bw)
+        # 스킬 아이콘 자체를 감싼다. 레벨업 + 버튼은 HUD 크기·패치마다 크기가 달라 그 자리를 짐작하면
+        # 아이콘과 어긋나 보인다(12-07 사용자). 아이콘 상자는 화면 읽기가 잰 HUD 배율을 따르므로 늘 맞는다.
+        pad = 2 * s
+        btn = icon.adjusted(-pad, -pad, pad, pad)
         for width, alpha in ((7, 40), (4.5, 80)):          # 바깥 번짐 두 겹 + 선
             p.setPen(QPen(QColor(141, 108, 240, alpha), width * s))
             p.setBrush(Qt.NoBrush)
             p.drawRoundedRect(btn, 3 * s, 3 * s)
         p.setPen(QPen(C["purple_hi"], 2 * s))
         p.drawRoundedRect(btn, 3 * s, 3 * s)
-        tri_w = max(8.0, bw * 0.42)
+        tri_w = max(8.0, btn.width() * 0.36)
         tip_y = btn.y() - 3 * s
         tri = QPolygonF([QPointF(btn.center().x() - tri_w / 2, tip_y - tri_w * 0.75),
                          QPointF(btn.center().x() + tri_w / 2, tip_y - tri_w * 0.75),
@@ -255,21 +265,44 @@ class HudPainter:
         box = anchor("items")
         if not ids or box is None:
             return None
-        # 아이템 칸 한 칸 크기(layout.ITEM_SLOT 19 / 칸 묶음 너비 82)에 맞춘다. 아이콘만, 판 없이(OP.GG 기본)
-        ic = max(16.0, box.width() * 19 / 82 * 1.1)
-        gap = ic * 0.55
-        x, y = box.x(), box.y() - 4 * s - ic
-        rect = QRectF(x, y, len(ids) * ic + (len(ids) - 1) * gap, ic)
-        for i, item_id in enumerate(ids):
-            r = QRectF(x, y, ic, ic)
-            self._icon(p, "item", item_id, r)
-            p.setPen(QPen(QColor(0, 0, 0, 160), 1))
-            p.setBrush(Qt.NoBrush)
-            p.drawRoundedRect(r, ic * 0.19, ic * 0.19)
-            if i < len(ids) - 1:
-                self._outlined(p, QPointF(r.right() + gap / 2, r.center().y()), ">", ic * 0.55,
-                               QColor(200, 204, 212), bold=False)
-            x += ic + gap
+        # 아이템 칸 바로 위 작은 판 하나: [다음 아이콘 | 다음 / 남은 골드] · 그 뒤 두 개는 작고 흐리게.
+        # 아이콘을 ">" 로 늘어놓던 첫 판은 어색하다는 말(12-07 사용자)에 바꿈.
+        nxt = (view or {}).get("next_item") or {}
+        short = nxt.get("short") if nxt.get("id") == ids[0] else None
+        if short is None:
+            status, col = "", C["muted"]
+        elif short > 0:
+            status, col = "{:,}G 부족".format(int(short)), C["gold"]
+        else:
+            status, col = "살 수 있음", C["green"]
+        ic = max(18.0, box.width() * 0.25)
+        sm = ic * 0.62
+        pad = 4 * s
+        tx = 10.5 * s
+        p.setFont(self._font(tx, True))
+        tw = max(p.fontMetrics().horizontalAdvance(status or "다음"),
+                 p.fontMetrics().horizontalAdvance("다음")) + 2 * s
+        rest = ids[1:3]
+        w = pad + ic + 6 * s + tw + (pad + len(rest) * (sm + 3 * s) if rest else 0) + pad
+        h = ic + 2 * pad
+        rect = QRectF(box.x(), box.y() - 4 * s - h, w, h)
+        p.setPen(QPen(C["edge"], 1))
+        p.setBrush(C["panel"])
+        p.drawRoundedRect(rect, 5 * s, 5 * s)
+        r = QRectF(rect.x() + pad, rect.y() + pad, ic, ic)
+        self._icon(p, "item", ids[0], r)
+        x = r.right() + 6 * s
+        self._text(p, QRectF(x, rect.y() + pad, tw, ic / 2), "다음", 9 * s, C["muted"])
+        self._text(p, QRectF(x, rect.y() + pad + ic / 2, tw, ic / 2), status, tx, col, bold=True)
+        x += tw + pad
+        if rest:
+            p.setPen(QPen(C["edge"], 1))
+            p.drawLine(QPointF(x - pad / 2, rect.y() + pad + 2 * s), QPointF(x - pad / 2, rect.bottom() - pad - 2 * s))
+            p.setOpacity(0.6)
+            for item_id in rest:
+                self._icon(p, "item", item_id, QRectF(x, rect.center().y() - sm / 2, sm, sm))
+                x += sm + 3 * s
+            p.setOpacity(1.0)
         return rect
 
     def _draw_minimap(self, p, W, H, s, hud, view, anchor):
@@ -295,6 +328,16 @@ class HudPainter:
         p.setBrush(QColor(93, 54, 214, 150))
         p.drawRoundedRect(rect, 6 * s, 6 * s)
         self._text(p, rect, "코치", 9 * s, C["text"], Qt.AlignCenter, True)
+        note = None
+        cal = hud.get("calib") or {}
+        if self.strict and not self.measured:
+            note, col = "화면 맞추는 중", C["muted"]
+        elif cal.get("at") is not None and time.monotonic() - cal["at"] < CALIB_NOTE_S:
+            note, col = "화면 맞춤 {}×{} · HUD {}%".format(cal["w"], cal["h"], cal["hud_pct"]), C["green"]
+        if note:
+            r = QRectF(rect.right() + 6 * s, rect.y(), 220 * s, side)
+            self._text(p, r, note, 10 * s, col, bold=True)
+            rect = rect.united(QRectF(r.x(), r.y(), p.fontMetrics().horizontalAdvance(note), side))
         return rect
 
 
@@ -311,6 +354,7 @@ class HudOverlay(QWidget):
         self.setAttribute(Qt.WA_ShowWithoutActivating, True)
         self.setWindowTitle("롤 코치 화면 표시")
         self.painter = HudPainter(dd)
+        self.painter.strict = True
         self.screen_ = screen
         self.view = None
         self.focus = False

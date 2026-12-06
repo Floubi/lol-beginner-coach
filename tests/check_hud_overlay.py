@@ -90,7 +90,7 @@ def game(positions=True):
 
 def main():
     app = QApplication(sys.argv[:1])
-    from widgets.hud_overlay import PIECES, HudOverlay, HudPainter, frame_to_qt, resolve_anchors
+    from widgets.hud_overlay import HUD_BOUND, PIECES, HudOverlay, HudPainter, frame_to_qt, resolve_anchors
     dd = FakeDD()
 
     # 1) 좌표 ---------------------------------------------------------
@@ -174,7 +174,57 @@ def main():
     check("배율 1.25 에서 스킬 테두리가 같은 픽셀", abs(mm2.x() * 1.25 - mm1.x()) < 0.5 and abs(mm2.y() * 1.25 - mm1.y()) < 0.5,
           (mm1.getRect(), mm2.getRect()))
 
+    # 실제 창(strict): HUD 를 재기 전엔 HUD 칸에 붙는 조각을 안 그림, 잰 뒤엔 그림 + 맞춤 결과 잠깐
+    hs = HudPainter(dd)
+    hs.strict = True
+    p = QPainter(img)
+    got = set(hs.paint(p, (1920, 1080), 1.0, view))
+    p.end()
+    check("재기 전엔 스킬·아이템·미니맵 안 그림", not (got & set(HUD_BOUND)) and "badge" in got, sorted(got))
+    import time as _t
+    from hud.layout import Layout, anchors as _anchors
+    measured = dict(view, hud=dict(view["hud"], anchors=_anchors(Layout.for_frame(1920, 1080, player=0.87)),
+                                   frame_size=[1920, 1080],
+                                   calib={"hud_pct": 87, "w": 1920, "h": 1080, "at": _t.monotonic()}))
+    p = QPainter(img)
+    got = set(hs.paint(p, (1920, 1080), 1.0, measured))
+    badge_w = hs.drawn["badge"].width()
+    p.end()
+    check("잰 뒤엔 스킬·아이템·미니맵 그림", {"skill", "items", "minimap"} <= got, sorted(got))
+    check("맞춤 직후 배지 옆에 결과 글", badge_w > 60, badge_w)
+    old_cal = dict(measured["hud"], calib=dict(measured["hud"]["calib"], at=_t.monotonic() - 60))
+    p = QPainter(img)
+    hs.paint(p, (1920, 1080), 1.0, dict(measured, hud=old_cal))
+    p.end()
+    check("시간 지나면 결과 글 사라짐", hs.drawn["badge"].width() < 40, hs.drawn["badge"].width())
+
+    # 화면 읽기: 10초마다 다시 재서 HUD 크기·해상도가 바뀌면 다시 맞춤
+    import screenfeed
+    sf = screenfeed.ScreenFeed(offline=True)
+    sf._raw = (1.0, 0.0)
+    fake = type("R", (), {"lay": type("L", (), {"w": 1920, "h": 1080})()})()
+    try:
+        import hud.calibrate as hc
+    except ImportError:                       # cv2 없는 시험 환경: 재는 함수만 바꿔 끼우므로 빈 모듈로 충분
+        import types
+        hc = sys.modules["hud.calibrate"] = types.ModuleType("hud.calibrate")
+        hc.measure_frame = None
+    keep = hc.measure_frame
+    try:
+        shaped = lambda h, w: type("F", (), {"shape": (h, w, 3)})()      # noqa: E731  _moved 은 shape 만 본다
+        frm = shaped(1080, 1920)
+        hc.measure_frame = lambda f: (1.0, 1.0)
+        check("그대로면 다시 맞추지 않음", sf._moved(fake, frm) is False)
+        hc.measure_frame = lambda f: (0.9, 0.0)
+        check("HUD 크기 바뀌면 다시 맞춤", sf._moved(fake, frm) is True)
+        hc.measure_frame = lambda f: None
+        check("체력바 안 보이는 순간은 그대로", sf._moved(fake, frm) is False)
+        check("해상도 바뀌면 다시 맞춤", sf._moved(fake, shaped(720, 1280)) is True)
+    finally:
+        hc.measure_frame = keep
+
     # 창: 게임 중일 때만 뜨고, 집중 모드 전환이 다음 그리기에 반영
+    view = measured
     win = HudOverlay(dd)
     win.set_state("ingame", view)
     check("게임 중 자료가 있으면 뜸", win.isVisible() and win.active)
