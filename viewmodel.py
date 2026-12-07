@@ -33,6 +33,11 @@ try:
 except ImportError:
     decide = None
 
+try:
+    import plan
+except ImportError:
+    plan = None
+
 _WP = []   # 이길 확률 모델(처음 쓸 때 한 번 읽음). 파일이 없으면 [None] 이고 화면에서 그 줄만 빠진다.
 WP_SOON_S = 60.0   # 이만큼 안에 나오는 목표물도 '잡으면 몇 %' 를 미리 보여 준다
 
@@ -399,6 +404,7 @@ def ingame_view(dd, builds, threats, data, snap=None):
     view["enemies_on_screen"] = seen
     view["hud"] = _hud_layer(dd, data, view, snap)
     view["decide"] = _decide(dd, data, view, snap)
+    view["plan"] = _plan(dd, data, view, snap)
     return view
 
 
@@ -418,6 +424,17 @@ def _decide(dd, data, view, snap):
         return None
     try:
         return decide.tick(dd, data, view, snap)
+    except Exception:
+        return None
+
+
+def _plan(dd, data, view, snap):
+    """'이번 판 구도' 카드(plan.py). 덤이라 여기서 무엇이 터져도 나머지 자료는 그대로 나가야 한다.
+    view['decide'] 를 본 뒤에 부른다(지금 할 일 카드가 떠 있으면 숨는다)."""
+    if plan is None:
+        return None
+    try:
+        return plan.build(dd, data, view, snap)
     except Exception:
         return None
 

@@ -24,6 +24,10 @@ a = Analysis(
         'widgets.offline_panel',
         'widgets.champselect_panel',
         'widgets.ingame_panel',
+        'widgets.decide_paint',
+        'widgets.plan_paint',
+        'decide',
+        'plan',
         'widgets.settings_panel',
         'widgets.common',
         'widgets.hud_overlay',     # 게임 화면 곳곳 표시 층(app.py 가 함수 안에서 늦게 부름)

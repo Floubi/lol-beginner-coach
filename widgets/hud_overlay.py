@@ -23,13 +23,15 @@ from PyQt5.QtGui import QColor, QFont, QPainter, QPainterPath, QPen, QPolygonF
 from PyQt5.QtWidgets import QApplication, QWidget
 
 from hud.layout import Layout, anchors as layout_anchors
+from . import decide_paint, plan_paint
 from .common import icon_pixmap
 
 HOTKEY_MS = 80
 VK_SHIFT, VK_TAB = 0x10, 0x09
 
 # 롤이 이미 보여 주는 것(제어 와드·적 부활 시간은 TAB 점수판, 큰 목표물 타이머는 미니맵)은 띄우지 않는다.
-PIECES = ("gold", "heal", "stats", "skill", "items", "minimap", "badge")
+# plan 은 heal 판 바로 밑에 붙으므로 heal 다음. decide 는 미니맵 고리가 억제기 글자 밑에 깔리게 minimap 앞.
+PIECES = ("gold", "heal", "plan", "stats", "skill", "items", "decide", "minimap", "badge")
 FOCUS_PIECES = ("minimap",)      # 집중 모드에서도 남기는 것
 # 게임 HUD 칸에 붙는 조각. 실제 창에서는 화면 읽기가 HUD 크기를 재기 전엔 안 그린다
 # (100% 기본 배치로 짐작해 그리면 HUD 크기를 바꾼 사람에겐 칸과 어긋난다, 12-07 사용자).
@@ -298,6 +300,17 @@ class HudPainter:
                 x += sm + 3 * s
             p.setOpacity(1.0)
         return rect
+
+    def _draw_decide(self, p, W, H, s, hud, view, anchor):
+        """지금 할 일 카드(갈래 2~3개 + ★ 하나 + 까닭). 오른쪽 아군 초상화 위."""
+        r = decide_paint.draw(p, W, H, s, (view or {}).get("decide"), anchor, self.family)
+        return r and r["card"]
+
+    def _draw_plan(self, p, W, H, s, hud, view, anchor):
+        """이번 판 구도 카드(시작 90초·죽은 동안·첫 포탑). 왼쪽 회복 아이템 판 밑."""
+        r = plan_paint.draw(p, W, H, s, (view or {}).get("plan"),
+                            self.drawn.get("heal") or self.drawn.get("gold"), self.family)
+        return r and r["card"]
 
     def _draw_minimap(self, p, W, H, s, hud, view, anchor):
         mm = anchor("minimap")

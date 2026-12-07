@@ -163,7 +163,26 @@ def main():
     full = set(hp.paint(p, (1920, 1080), 1.0, view, focus=False))
     focus = set(hp.paint(p, (1920, 1080), 1.0, view, focus=True))
     p.end()
-    check("평소엔 조각 다 그림", full == set(PIECES), sorted(set(PIECES) - full))
+    cards = {"decide", "plan"}          # 카드는 그때그때 생길 때만
+    check("평소엔 조각 다 그림(카드 빼고)", full == set(PIECES) - cards, sorted(set(PIECES) - full))
+    # 카드가 있으면 그림: 할 일은 진짜 그리기, 구도는 heal 판 아래에 붙도록 넘기는지만 본다(그리기 자체는 check_plan)
+    import widgets.plan_paint as pp
+    from PyQt5.QtCore import QRectF
+    seen = {}
+    keep_draw = pp.draw
+    pp.draw = lambda p_, W_, H_, s_, card, under, fam: (seen.update(card=card, under=under) or
+                                                         {"card": QRectF(0, under.bottom(), 10, 10)})
+    try:
+        vc = dict(view, decide={"moment": "M1", "title": "귀환 타이밍", "star": "A", "reason": "골드가 쌓였어",
+                                "options": [{"key": "A", "label": "지금 귀환"}, {"key": "B", "label": "한 웨이브 더"}]},
+                  plan={"title": "이번 판 구도", "rows": [{"tag": "라인"}]})
+        p = QPainter(img)
+        got = set(hp.paint(p, (1920, 1080), 1.0, vc))
+        p.end()
+    finally:
+        pp.draw = keep_draw
+    check("카드 있으면 할 일·구도도 그림", cards <= got, sorted(got))
+    check("구도 카드는 회복 아이템 판 밑", seen.get("under") == hp.drawn.get("heal"), seen.get("under"))
     check("집중 모드는 미니맵만", focus == {"minimap"}, sorted(focus))
 
     # 배율 1.25 화면: 같은 픽셀 자리에 놓이는가(논리 좌표 × 1.25 = 픽셀)
