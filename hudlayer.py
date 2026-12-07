@@ -37,6 +37,13 @@ def _load_json(name):
     return _CACHE[name]
 
 
+def item_short(dd, item_id):
+    """화면에 쓸 짧은 아이템 이름: 나무위키 약칭(블클·닌탑 등), 없으면 원래 이름."""
+    t = (_load_json("item_short.json") or {}).get("items") or {}
+    e = t.get(str(item_id))
+    return e["short"] if e else dd.item_name(item_id)
+
+
 def world_to_minimap(x, y):
     """맵 단위 -> 미니맵 상자 안 비율(0~1, 왼쪽 위 0,0). mmgrade.PRIOR 와 같은 직선 변환."""
     ax, bx, ay, by = PRIOR
@@ -220,6 +227,8 @@ def build(dd, data, view, snap=None):
         "skill_point": skill_point(data),
         "next_skill": view.get("next_skill"),
         "next_items": [i["id"] for i in nxt[:3]],
+        "next_label": ({"name": item_short(dd, nxt[0]["id"]), "cost": dd.item_cost(nxt[0]["id"])}
+                       if nxt else None),
         "inhibs": inhib_marks(data),
         "anchors": snap.get("anchors"),
         "frame_size": snap.get("frame_size"),

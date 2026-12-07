@@ -265,23 +265,17 @@ class HudPainter:
         box = anchor("items")
         if not ids or box is None:
             return None
-        # 아이템 칸 바로 위 작은 판 하나: [다음 아이콘 | 다음 / 남은 골드] · 그 뒤 두 개는 작고 흐리게.
-        # 아이콘을 ">" 로 늘어놓던 첫 판은 어색하다는 말(12-07 사용자)에 바꿈.
-        nxt = (view or {}).get("next_item") or {}
-        short = nxt.get("short") if nxt.get("id") == ids[0] else None
-        if short is None:
-            status, col = "", C["muted"]
-        elif short > 0:
-            status, col = "{:,}G 부족".format(int(short)), C["gold"]
-        else:
-            status, col = "살 수 있음", C["green"]
+        # 아이템 칸 바로 위 작은 판 하나: [다음 아이콘 | 줄임말 이름 / 원래 가격] · 그 뒤 두 개는 작고 흐리게.
+        # 모자란 골드 대신 원래 가격, "다음" 대신 나무위키 약칭(블클·닌탑) — 12-07 사용자.
+        lab = hud.get("next_label") or {}
+        title = lab.get("name") or ""
+        price = "{:,}G".format(int(lab["cost"])) if lab.get("cost") else ""
         ic = max(18.0, box.width() * 0.25)
         sm = ic * 0.62
         pad = 4 * s
         tx = 10.5 * s
         p.setFont(self._font(tx, True))
-        tw = max(p.fontMetrics().horizontalAdvance(status or "다음"),
-                 p.fontMetrics().horizontalAdvance("다음")) + 2 * s
+        tw = max(p.fontMetrics().horizontalAdvance(title), p.fontMetrics().horizontalAdvance(price)) + 2 * s
         rest = ids[1:3]
         w = pad + ic + 6 * s + tw + (pad + len(rest) * (sm + 3 * s) if rest else 0) + pad
         h = ic + 2 * pad
@@ -292,8 +286,8 @@ class HudPainter:
         r = QRectF(rect.x() + pad, rect.y() + pad, ic, ic)
         self._icon(p, "item", ids[0], r)
         x = r.right() + 6 * s
-        self._text(p, QRectF(x, rect.y() + pad, tw, ic / 2), "다음", 9 * s, C["muted"])
-        self._text(p, QRectF(x, rect.y() + pad + ic / 2, tw, ic / 2), status, tx, col, bold=True)
+        self._text(p, QRectF(x, rect.y() + pad, tw, ic / 2), title, tx, C["text"], bold=True)
+        self._text(p, QRectF(x, rect.y() + pad + ic / 2, tw, ic / 2), price, 9.5 * s, C["gold"])
         x += tw + pad
         if rest:
             p.setPen(QPen(C["edge"], 1))

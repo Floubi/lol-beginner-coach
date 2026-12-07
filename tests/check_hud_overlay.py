@@ -52,6 +52,9 @@ class FakeDD:
         it = self.items.get(str(item_id))
         return it["gold"]["total"] if it else 0
 
+    def item_name(self, item_id):
+        return {"3004": "마나무네"}.get(str(item_id), "아이템 %s" % item_id)
+
     def champion_id_from_player(self, p):
         return p.get("championName")
 
@@ -150,6 +153,10 @@ def main():
             "winprob": {"pct": 54, "role": "muted"}}
     view["hud"] = hudlayer.build(dd, data, view, {"anchors": None})
     check("층 자료 만들어짐", view["hud"] is not None and view["hud"]["next_items"] == [3031, 3072, 3065])
+    check("다음 아이템은 약칭 + 원래 가격", view["hud"]["next_label"] == {"name": "인피", "cost": dd.item_cost(3031)},
+          view["hud"]["next_label"])
+    check("약칭 없는 아이템은 원래 이름", hudlayer.item_short(dd, 3004) == "마나무네", hudlayer.item_short(dd, 3004))
+    check("블클·닌탑", (hudlayer.item_short(dd, 3071), hudlayer.item_short(dd, 3047)) == ("블클", "닌탑"))
     hp = HudPainter(dd)
     img = QImage(1920, 1080, QImage.Format_ARGB32)
     p = QPainter(img)
