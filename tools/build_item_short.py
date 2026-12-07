@@ -18,13 +18,35 @@ NEAR = 40     # 약칭 줄은 제목 바로 밑 설명 첫머리에 있다. 멀�
 NICK = re.compile(r"^(?:약칭|통칭)(?:은|도)?\s+(.+?)(?:\.|$)")
 
 
-def names():
-    """아이템 한국어 이름 목록(Data Dragon ko_KR)."""
+def items_ko():
+    """Data Dragon ko_KR 아이템: 이름 -> (id, 상점 검색어 목록). 검색어(colloq)는 게임 상점 검색창이 받는 별명."""
     import urllib.request
     v = json.load(urllib.request.urlopen("https://ddragon.leagueoflegends.com/api/versions.json"))[0]
     d = json.load(urllib.request.urlopen(
         "https://ddragon.leagueoflegends.com/cdn/%s/data/ko_KR/item.json" % v))["data"]
-    return {it["name"]: k for k, it in sorted(d.items(), key=lambda kv: -int(kv[0])) if it["name"].strip()}
+    return {it["name"]: (k, [t for t in (it.get("colloq") or "").split(";") if re.search("[가-힣]", t)])
+            for k, it in sorted(d.items(), key=lambda kv: -int(kv[0])) if it["name"].strip()}
+
+
+def searchable(tok, name, colloq):
+    """게임 상점 검색에 걸리는가: 라이엇 검색어 목록에 있거나, 이름의 한 낱말 앞부분(존야 -> 존야의 모래시계)."""
+    return tok in colloq or any(w.startswith(tok) for w in name.split())
+
+
+def pick(name, colloq, toks, used):
+    """롤 상점에서 검색되는 이름만 쓴다(12-07 사용자: "롤 내에서 검색되는 이름이어야 해").
+    순서: 나무위키 약칭 중 라이엇 검색어에도 있는 것 > 이름 낱말 앞부분이라 검색되는 나무위키 약칭 > 원래 이름.
+    라이엇 검색어만 있는 것은 안 쓴다(물리관통력·정글 같은 능력치 낱말이 섞여 있다).
+    다른 아이템이 이미 쓴 약칭은 피한다(라위: 최후의 속삭임 / 도미닉 경의 인사 → 도미닉)."""
+    if PREFER.get(name) in toks and searchable(PREFER[name], name, colloq):
+        return PREFER[name]
+    for t in toks:
+        if t in colloq and t not in used:
+            return t
+    for t in toks:
+        if searchable(t, name, colloq) and t not in used:
+            return t
+    return name
 
 
 def clean(tok):
@@ -33,7 +55,7 @@ def clean(tok):
 
 
 def main():
-    known = names()
+    known = items_ko()
     found = {}
     for fn in sorted(os.listdir(SRC)):
         if fn.startswith("01_"):          # 총론: 아이템 이름이 목록으로만 나와 제목과 헷갈린다
@@ -50,9 +72,13 @@ def main():
             if cur and m and cur not in found and i - at <= NEAR:
                 toks = [t for t in (clean(x) for x in m.group(1).split(",")) if t]
                 if toks:
-                    pick = PREFER[cur] if PREFER.get(cur) in toks else toks[0]
-                    found[cur] = pick
-    out = {known[n]: {"name": n, "short": s} for n, s in sorted(found.items())}
+                    found[cur] = toks
+    out, used = {}, set(PREFER.values())
+    for n, (k, colloq) in sorted(known.items(), key=lambda kv: (kv[0] not in PREFER, kv[0])):
+        short = pick(n, colloq, found.get(n, []), used - {PREFER.get(n)})
+        used.add(short)
+        if short != n:
+            out[k] = {"name": n, "short": short}
     path = os.path.join(HERE, "data", "item_short.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"_출처": "나무위키 2026-12-02 수집, CC BY-NC-SA 2.0 KR", "items": out}, f,
