@@ -71,8 +71,8 @@ def load(name, meta):
 
 
 def main():
-    meta = json.load(open(os.path.join(D, "cases_pipeline.json")))
-    labels = json.load(open(os.path.join(D, "labels.json")))
+    meta = json.load(open(os.path.join(D, "cases_pipeline.json"), encoding="utf-8"))
+    labels = json.load(open(os.path.join(D, "labels.json"), encoding="utf-8"))
     rows = []
     n_edges = 0
     for name in labels:
