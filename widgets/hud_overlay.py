@@ -37,6 +37,7 @@ FOCUS_PIECES = ("minimap",)      # 집중 모드에서도 남기는 것
 # (100% 기본 배치로 짐작해 그리면 HUD 크기를 바꾼 사람에겐 칸과 어긋난다, 12-07 사용자).
 HUD_BOUND = ("skill", "items", "minimap", "decide")
 CALIB_NOTE_S = 6.0               # 맞춤 끝난 뒤 배지 옆에 결과를 띄워 두는 시간
+CAMP_TEXT = 0.047                # 정글 캠프 타이머 글자 높이(미니맵 한 변 비율). 블루·두꺼비가 가로 0.10 간격이라 억제기(0.07)보다 작게
 
 C = {
     "panel": QColor(14, 16, 22, 178),      # 약 70% 불투명. 영상에서 눈으로 본 OP.GG 바탕(60~80%)
@@ -314,18 +315,18 @@ class HudPainter:
 
     def _draw_minimap(self, p, W, H, s, hud, view, anchor):
         mm = anchor("minimap")
-        marks = hud.get("inhibs") or []
+        # 억제기(본진 모서리)와 정글 캠프(정글 안)는 자리가 겹치지 않는다. 캠프는 촘촘해서 글자를 조금 작게 쓴다.
+        marks = ([(m, 0.07, 10.0) for m in hud.get("inhibs") or []]
+                 + [(m, CAMP_TEXT, 9.0) for m in hud.get("camps") or []])
         if mm is None or not marks:
             return None
-        px = max(10.0, mm.width() * 0.07)
         out = None
-        for m in marks:
+        for m, rel, least in marks:
+            if not m.get("text"):
+                continue
             c = QPointF(mm.x() + m["pos"][0] * mm.width(), mm.y() + m["pos"][1] * mm.height())
-            parts = []
-            if m.get("text"):
-                parts.append(self._outlined(p, c, m["text"], px, C["text"]))
-            for r in parts:
-                out = r if out is None else out.united(r)
+            r = self._outlined(p, c, m["text"], max(least, mm.width() * rel), C["text"])
+            out = r if out is None else out.united(r)
         return out
 
     def _draw_badge(self, p, W, H, s, hud, view, anchor):

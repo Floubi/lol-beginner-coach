@@ -43,8 +43,13 @@ class ScreenFeed:
         self.calib = None          # 맞춘 결과(곳곳 표시 층이 "맞춤 완료"를 잠깐 띄우는 데 씀)
         self._checked = 0.0
         self._raw = None           # 처음 잰 (배율, 세로 치우침) — 다시 잴 때 이것과 비교
+        self._snap = {}            # hud.snap 이 실제 아이콘 테두리에 맞춘 앵커 {이름: [x,y,w,h]}, 맞춤마다 새로
         self.recorder = None        # minimaprec.MinimapRecorder, --record 일 때만
         self._cdf = cdfilter.CooldownFilter()   # 쿨다운 숫자를 시간으로 거름(확정 전 숨김·확정 뒤 매끄럽게)
+        self._clock = None          # (게임 시각, 그때 monotonic) — 공식 API 에서 viewmodel 이 넣어 준다
+        self._camps = None          # hud.camps.CampTracker, 게임 시각이 오면 만든다
+        self._camps_gt = None
+        self._camps_box = None
 
     # -- 바깥에서 쓰는 것 ----------------------------------------------------
     def start(self):
@@ -67,6 +72,18 @@ class ScreenFeed:
             self._mm.set_roster(roster, my_team)
         except Exception as exc:
             self.minimap_error = "%s: %s" % (type(exc).__name__, exc)
+
+    def set_clock(self, game_time):
+        """공식 API 의 게임 시각(초). 캠프 처치 시각·리젠은 게임 시각으로 세야 해서 받는다(화면 시계 읽기보다 정확)."""
+        if game_time is not None:
+            self._clock = (float(game_time), time.monotonic())
+
+    def _game_time(self, t):
+        """monotonic t 를 게임 시각으로. API 가 끊긴 지 오래면(로딩·게임 끝) None."""
+        c = self._clock
+        if c is None or t - c[1] > STALE_S:
+            return None
+        return c[0] + (t - c[1])
 
     def snapshot(self):
         """최근 화면 상태 dict, 없거나 오래됐으면 None."""
@@ -102,6 +119,7 @@ class ScreenFeed:
                         reader = None              # 다음 바퀴에 처음부터 다시 맞춤
                         last_try = -RETRY_S
                         continue
+                    self._resnap(reader, frame)
                 self._push(reader, frame, t0)
             except Exception as exc:          # 화면 읽기가 오버레이를 죽이면 안 된다
                 self.last_error = "%s: %s" % (type(exc).__name__, exc)
@@ -138,7 +156,22 @@ class ScreenFeed:
         self._checked = time.monotonic()
         self.calib = {"hud_pct": int(round(cal.hud_scale * 100)), "w": int(frame.shape[1]),
                       "h": int(frame.shape[0]), "at": time.monotonic()}
-        return src, HudReader(cal, frame.shape[1], frame.shape[0])
+        reader = HudReader(cal, frame.shape[1], frame.shape[0])
+        self._snap = {}
+        self._resnap(reader, frame)
+        return src, reader
+
+    def _resnap(self, reader, frame):
+        """배치표 칸(스킬·주문·아이템)을 실제 아이콘 테두리에 맞춘다(hud.snap). 이번에 못 찾은 조각은
+        지난번 맞춘 값(없으면 배치표)을 그대로 둔다. 실패해도 배치표로 돌아갈 뿐이다."""
+        try:
+            from hud.layout import anchors
+            from hud.snap import snap
+            base = anchors(reader.lay)
+            got, _, _ = snap(frame, base)
+            self._snap.update({k: v for k, v in got.items() if v != base[k]})
+        except Exception:
+            pass
 
     def _moved(self, reader, frame):
         """처음 맞춘 뒤 해상도나 HUD 크기가 바뀌었나. 체력바를 못 찾는 순간(상점·죽음 화면)은 바뀐 걸로 안 본다."""
@@ -192,6 +225,7 @@ class ScreenFeed:
         from hud.layout import anchors
         data["frame_size"] = [int(frame.shape[1]), int(frame.shape[0])]
         data["anchors"] = anchors(reader.lay)
+        data["anchors"].update({k: list(v) for k, v in self._snap.items()})
         data["calib"] = dict(self.calib) if self.calib else None
         box = getattr(self._mm, "box", None)
         if box is not None:
@@ -205,15 +239,35 @@ class ScreenFeed:
         try:
             rec = self.recorder
             k = rec.due(t) if rec is not None else None
+            fresh = False
             if k is not None or t - self._mm_t >= 1.0 / MINIMAP_HZ:
                 self._mm_t = t
                 res = mm.read(frame, t)
+                fresh = res is not None
                 if k is not None and res is not None and mm.box is not None:
                     rec.save(k, frame, t, mm.box, {
                         str(n): (None if v is None else [round(v.x, 4), round(v.y, 4), round(v.score, 3), v.how])
                         for n, v in res.items()})
             if mm.box is not None:
                 data["minimap_enemies"] = mm.enemies(t)
+                self._push_camps(data, mm, t, fresh)
             self.minimap_error = None
         except Exception as exc:
             self.minimap_error = "%s: %s" % (type(exc).__name__, exc)
+
+    def _push_camps(self, data, mm, t, fresh):
+        """정글 캠프 리젠 타이머(hud.camps). 미니맵 읽기와 같은 줄인 그림을 쓴다. 게임 시각이 없으면 뺀다."""
+        gt = self._game_time(t)
+        if gt is None:
+            return
+        if self._camps is None or gt < self._camps_gt - 5:
+            from hud.camps import CampTracker     # 게임 시각이 거꾸로 가면 새 판: 지난 판 타이머를 버린다
+            self._camps = CampTracker()
+            self._camps_box = None
+        self._camps_gt = gt
+        if mm.box is not None:
+            self._camps.rebox(self._camps_box, mm.box)   # 미니맵 상자를 다시 잡아 몇 px 바뀌어도 캠프 자리는 그대로
+            self._camps_box = tuple(mm.box)
+        if fresh:
+            self._camps.update(mm.last_mm, gt)
+        data["camps"] = self._camps.marks(gt)

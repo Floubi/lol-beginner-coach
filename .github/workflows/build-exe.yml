@@ -35,6 +35,8 @@ jobs:
           python tests/check_objectives.py
           python tests/check_enemy_where.py
           python tests/check_cdfilter.py
+          python tests/check_hud_snap.py
+          python tests/check_camps.py
           python tests/check_winprob.py
           python tests/check_hud_overlay.py
           python tests/check_decide.py

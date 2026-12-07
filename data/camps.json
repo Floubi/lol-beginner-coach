@@ -1,0 +1,25 @@
+{
+  "_source": {
+    "first_spawn": "Patch 26.1 notes (read by the coordinator): wolves, blue, red, raptors 0:55; krugs, gromp 1:07; scuttlers 2:55.",
+    "respawn": "Riot prints regular Summoner's Rift respawns nowhere in 26.x notes. 26.1 gives Swiftplay buffs 270 s / other camps 120 s, said to be 30/15 s faster than regular -> buffs 300, small camps 135 (inferred). Footage check 12-07 (3 games, 26.23): small camps 135 and buffs 300 both match the game's own minimap timers (buffs: 4 cases). Scuttle 150 is older knowledge and NOT checked (scuttle respawn is not tracked).",
+    "pos": "Fractions of the minimap box that hud.minimap.find_minimap returns on the normal player HUD (x right, y down). Measured 12-07 from the alive camp dots right after first spawn: 2 spectator replays (720p, map 1.0565x larger in the box) fitted to 1 player-POV game (1080p, box 354 px); max residual 0.5 px of 167. CampTracker refits scale+offset per game from the dots, so a different HUD only needs to be close."
+  },
+  "respawn": {"buff": 300, "small": 135, "scuttle": 150},
+  "camps": {
+    "b_blue":    {"kind": "buff",  "first": 55, "pos": [0.2696, 0.4634]},
+    "b_gromp":   {"kind": "small", "first": 67, "pos": [0.1596, 0.4300]},
+    "b_wolves":  {"kind": "small", "first": 55, "pos": [0.2673, 0.5546]},
+    "b_raptors": {"kind": "small", "first": 55, "pos": [0.4759, 0.6283]},
+    "b_red":     {"kind": "buff",  "first": 55, "pos": [0.5315, 0.7201]},
+    "b_krugs":   {"kind": "small", "first": 67, "pos": [0.5660, 0.8046]},
+    "r_blue":    {"kind": "buff",  "first": 55, "pos": [0.7400, 0.5291]},
+    "r_gromp":   {"kind": "small", "first": 67, "pos": [0.8426, 0.5597]},
+    "r_wolves":  {"kind": "small", "first": 55, "pos": [0.7361, 0.4351]},
+    "r_raptors": {"kind": "small", "first": 55, "pos": [0.5275, 0.3563]},
+    "r_red":     {"kind": "buff",  "first": 55, "pos": [0.4804, 0.2667]},
+    "r_krugs":   {"kind": "small", "first": 67, "pos": [0.4419, 0.1823]},
+    "s_top":     {"kind": "scuttle", "first": 175, "pos": [0.3020, 0.3500], "track": false},
+    "s_bot":     {"kind": "scuttle", "first": 175, "pos": [0.7050, 0.6360], "track": false}
+  },
+  "_scuttle": "Scuttlers walk the river, so there is no fixed icon spot to watch; pos is where the game puts their pre-spawn countdown. Only the first spawn is counted down."
+}

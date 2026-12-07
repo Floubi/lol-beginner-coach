@@ -461,6 +461,8 @@ def resolve_view(dd, builds, threats, live, cs, feed=None, applier=None, auto_ap
                 r = roster_for_feed(dd, data)
                 if r:
                     feed.set_roster(*r)
+                if hasattr(feed, "set_clock"):
+                    feed.set_clock(liveclient.game_time(data))   # 캠프 타이머는 게임 시각으로 센다
             except Exception:
                 pass                  # 미니맵은 덤이다. 여기서 오버레이를 멈추면 안 된다
         return "ingame", ingame_view(dd, builds, threats, data, snap)

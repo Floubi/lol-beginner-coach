@@ -149,6 +149,7 @@ class LiveMinimap:
         self.my_team = None
         self.box = None
         self._box_t = 0.0
+        self.last_mm = None       # 마지막으로 읽은 미니맵(REF_SIDE 로 줄인 BGR). 캠프 타이머(hud.camps)가 같은 그림을 다시 쓴다
         self.last = {}            # 챔피언 -> (게임 시각, x, y)
         self.visible = {}         # 챔피언 -> bool (마지막 장)
         self._key = None
@@ -198,6 +199,7 @@ class LiveMinimap:
         if w != REF_SIDE:
             # 값을 고른 720p 미니맵 크기로 맞춘다. 1080p 도 같은 조건이 되고 한 장 60ms -> 25ms(12-03 실측).
             mm = cv2.resize(mm, (REF_SIDE, REF_SIDE), interpolation=cv2.INTER_AREA)
+        self.last_mm = mm
         res = rd.read(mm, game_time)
         for n, s in res.items():
             self.visible[n] = s is not None

@@ -211,6 +211,13 @@ def inhib_marks(data):
     return out
 
 
+def camp_marks(snap):
+    """정글 캠프 타이머: 화면 읽기(screenfeed -> hud.camps)가 만든 [{key, pos, text}] 를 그대로 넘긴다.
+    여기서 cv2 를 부르지 않는다(이 파일은 화면 읽기 없이도 돌아야 한다)."""
+    return [{"key": m["key"], "pos": tuple(m["pos"]), "text": m["text"]}
+            for m in (snap or {}).get("camps") or [] if m.get("text")]
+
+
 def build(dd, data, view, snap=None):
     """곳곳 표시 층 자료 한 묶음. 내가 안 보이면 None."""
     player = liveclient.me(data)
@@ -230,6 +237,7 @@ def build(dd, data, view, snap=None):
         "next_label": ({"name": item_short(dd, nxt[0]["id"]), "cost": dd.item_cost(nxt[0]["id"])}
                        if nxt else None),
         "inhibs": inhib_marks(data),
+        "camps": camp_marks(snap),
         "anchors": snap.get("anchors"),
         "frame_size": snap.get("frame_size"),
         "calib": snap.get("calib"),
