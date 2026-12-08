@@ -11,6 +11,11 @@
   turret  첫 포탑이 깨진 뒤 15초. 라인전이 끝나고 조합 싸움으로 넘어가는 때라 '이기는 길'만 다시 보여 준다.
   지금 할 일 카드가 떠 있으면 언제든 숨는다. 자리는 왼쪽(회복 아이템 정보 판 아래), 지금 할 일은 오른쪽.
 
+채널 팁(data/channel_tips.json, tools/build_channel_tips.py 가 도파·씨맥·롤 사관학교 강의 기록에서 만든다): 위 카드의 맨 아래에
+짧은 한 줄(꼬리표 = 출처 도파·씨맥·강의·공략·상대법)을 optional 로 붙인다. 한 번에 한 줄, TIP_ROTATE_S 마다 돌려 보여 준다.
+  start   상대 팀에 대한 내 챔피언의 조합 팁(맞라이너 먼저) > 맞라이너 상대법 > 내 챔피언 공략
+  dead    나를 잡은 챔피언 상대법 > 판 읽기 팁(죽어서 읽을 시간이 있을 때)
+  turret  첫 포탑·타워 팁
 자료: data/plan_champs.json·data/plan_matchups.json (tools/build_plan_data.py 가 나무위키 2026-12-02 수집본
 champ_brief.json·matchup_index.json 과 데이터 드래곤 태그에서 만든다), 상대 스킬 한 줄은 viewmodel 의
 view['enemies'][i]['tip'](빌드 enemy_tips 또는 champion_threats.json). 게임 중에 LLM 을 안 쓴다.
@@ -20,6 +25,7 @@ from __future__ import annotations
 
 import json
 import os
+import zlib
 
 import liveclient
 
@@ -49,6 +55,13 @@ def champs():
 
 def matchups():
     return _load("plan_matchups.json")
+
+
+TIP_ROTATE_S = 12.0        # 채널 팁은 이 시간마다 다음 줄로 바뀐다
+
+
+def channel_tips():
+    return _load("channel_tips.json")
 
 
 # ── 작은 도구 ─────────────────────────────────────────────────────────────
@@ -358,6 +371,34 @@ def _plan_rows(f):
             {"kind": "note", "text": p["reason"], "max_lines": 2}]
 
 
+def _macro_pool(ctx, pos):
+    """판 읽기 팁 중 이 때(ctx)·이 포지션에 맞는 것."""
+    return [t for t in channel_tips().get("macro") or []
+            if ctx in (t.get("ctx") or []) and (not t.get("pos") or pos in t["pos"])]
+
+
+def _tip_row(pool, now, offset=0):
+    """pool 에서 지금 보여 줄 한 줄(optional 줄). 같은 시각엔 같은 줄, TIP_ROTATE_S 마다 다음 줄."""
+    if not pool:
+        return None
+    t = pool[(offset + int(max(now, 0.0) // TIP_ROTATE_S)) % len(pool)]
+    return {"kind": "text", "tag": t["s"], "tone": "purple", "optional": True, "text": t["t"], "max_lines": 2}
+
+
+def _start_pool(f):
+    """시작 카드 팁 후보: 내 챔피언 대 (맞라이너 먼저, 그다음 다른 상대) 조합 팁 > 맞라이너 상대법 > 내 공략."""
+    ct = channel_tips()
+    pairs = ct.get("pair") or {}
+    order = ([f["opp"]] if f["opp"] else []) + [e for e in f["enemy_ids"] if e != f["opp"]]
+    pool = []
+    for e in order:
+        pool += pairs.get("%s|%s" % (f["me"], e)) or []
+    if f["opp"]:
+        pool += (ct.get("vs") or {}).get(f["opp"]) or []
+    pool += (ct.get("mine") or {}).get(f["me"]) or []
+    return pool
+
+
 def build(dd, data, view=None, snap=None):
     """화면에 띄울 카드(dict) 또는 None."""
     view = view or {}
@@ -398,6 +439,12 @@ def build(dd, data, view=None, snap=None):
             rows.append({"kind": "text", "tag": "조심", "tone": "red", "max_lines": 2,
                          "text": "미니언에 죽음. 상대 미니언이 많은 쪽에서 오래 싸우지 마"})
         rows += _plan_rows(f)
+        pool = list((channel_tips().get("vs") or {}).get(k[1]) or []) if k and k[0] == "champ" else []
+        pool += _macro_pool("dead", f["pos"])
+        offset = zlib.crc32((f["me"] or "").encode("utf-8"))
+        tip_row = _tip_row(pool, now, offset)
+        if tip_row:
+            rows.append(tip_row)
         if not rows:
             return None
         return {"mode": "dead", "title": "죽은 동안 볼 것", "sub": title_sub, "rows": rows}
@@ -412,6 +459,9 @@ def build(dd, data, view=None, snap=None):
         if tip:
             rows.append({"kind": "text", "tag": "조심", "tone": "red", "optional": True,
                          "text": "%s: %s" % (ko(f["opp"]), tip), "max_lines": 2})
+        tip_row = _tip_row(_start_pool(f), now)
+        if tip_row:
+            rows.append(tip_row)
         if not rows:
             return None
         return {"mode": "start", "title": "이번 판 구도", "sub": sub, "rows": rows}
@@ -421,6 +471,9 @@ def build(dd, data, view=None, snap=None):
     if turrets and 0 <= now - min(turrets) <= TURRET_SHOW_S and f.get("plan"):
         if snap and snap.get("enemy_bars") and (snap.get("age_s") or 0) <= 3.0:
             return None                   # 싸우는 중
-        return {"mode": "turret", "title": "첫 포탑이 깨졌어", "sub": "이제 조합 싸움",
-                "rows": _plan_rows(f)}
+        rows = _plan_rows(f)
+        tip_row = _tip_row(_macro_pool("turret", f["pos"]), now)
+        if tip_row:
+            rows.append(tip_row)
+        return {"mode": "turret", "title": "첫 포탑이 깨졌어", "sub": "이제 조합 싸움", "rows": rows}
     return None

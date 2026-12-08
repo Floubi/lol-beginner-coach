@@ -3,7 +3,8 @@
 1) 뜨는 때: 0:00~1:30, 죽은 동안(부활 10초 넘게 남음), 첫 포탑 뒤 15초. 지금 할 일 카드가 있으면 숨음. 그 밖엔 없음
 2) 내용: 맞라이너·잡은 챔피언·포탑/미니언 죽음, 정글·서폿 말투, 조합별 ★, 갈래 3개 중 ★ 하나, 이길 확률 같은 말 없음
 3) 자료 파일(data/plan_*.json) 모양, viewmodel 고리가 예외를 삼키는지
-4) (PyQt5 가 있으면) 그리기: 1080p·720p·1440p·배율 1.25 에서 화면 안, 왼쪽 판(골드·회복) 아래, 채팅창 위,
+4) 채널 팁 줄(data/channel_tips.json, tools/build_channel_tips.py): 고르는 규칙·돌려 보이기·자료 모양·다시 만들면 같은 파일
+5) (PyQt5 가 있으면) 그리기: 1080p·720p·1440p·배율 1.25 에서 화면 안, 왼쪽 판(골드·회복) 아래, 채팅창 위,
    지금 할 일 카드와 안 겹침, 글자 잘림 없음
 데이터 드래곤(cache/)은 안 쓴다(CI 엔 없다). 챔피언 이름은 data/plan_champs.json 에서 온다.
 쓰기: python tests/check_plan.py
@@ -18,6 +19,11 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 
 import plan  # noqa: E402
+
+# 앞의 시험은 채널 팁 줄이 없는 카드를 본다(줄 개수·순서를 정확히 재므로). 팁은 channel() 이 따로 시험한다.
+REAL_TIPS = plan.channel_tips()
+REAL_TIPS_ALL = [t for k in ("mine", "vs", "pair") for v in REAL_TIPS.get(k, {}).values() for t in v] + list(REAL_TIPS.get("macro", []))
+plan._DATA["channel_tips.json"] = {}
 
 fails = []
 count = {"pass": 0}
@@ -280,6 +286,152 @@ def content():
 
 
 # ── 3) 자료·고리 ─────────────────────────────────────────────────────────
+# ── 3b) 채널 팁 줄 ───────────────────────────────────────────────────────
+def tip_fixture(d):
+    """시험용 팁 자료. 아리 대 오리아나(미드)·오리아나·아리·그레이브즈를 쓴다."""
+    def t(text, s, **kw):
+        return dict({"t": text, "s": s, "id": text}, **kw)
+    return {"pair": {"Ahri|Orianna": [t("조합 팁 하나", "씨맥"), t("조합 팁 둘", "씨맥")]},
+            "vs": {"Orianna": [t("오리아나 상대법", "상대법")], "Graves": [t("그레이브즈 상대법", "상대법")]},
+            "mine": {"Ahri": [t("아리 공략 하나", "공략"), t("아리 공략 둘", "공략")]},
+            "macro": [t("죽었을 때 팁 A", "도파", ctx=["dead"]), t("미드만 팁 B", "도파", ctx=["dead"], pos=["MIDDLE"]),
+                      t("탑만 팁 C", "씨맥", ctx=["dead"], pos=["TOP"]), t("포탑 팁 D", "도파", ctx=["dead", "turret"])]}
+
+
+def tip_of(c):
+    rows = [r for r in (c or {}).get("rows") or [] if r.get("tone") == "purple"]
+    return rows[0] if rows else None
+
+
+def channel():
+    d0 = game(0)
+    plan._DATA["channel_tips.json"] = tip_fixture(d0)
+    try:
+        c = card(game(0))
+        r = tip_of(c)
+        check("팁: 시작 0초 = 조합 팁 첫 줄, 꼬리표 = 출처, 맨 아래, 빼도 되는 줄",
+              r and r["text"] == "조합 팁 하나" and r["tag"] == "씨맥" and c["rows"][-1] is r and r.get("optional"), r)
+        check("팁: 한 번에 한 줄만", sum(1 for x in c["rows"] if x.get("tone") == "purple") == 1)
+        order = [tip_of(card(game(t)))["text"] for t in (0, 11.9, 12, 24, 36, 48, 60, 72, 84)]
+        check("팁: 12초마다 다음 줄(조합 > 상대법 > 내 공략), 끝에서 처음으로",
+              order == ["조합 팁 하나", "조합 팁 하나", "조합 팁 둘", "오리아나 상대법", "아리 공략 하나", "아리 공략 둘",
+                        "조합 팁 하나", "조합 팁 둘", "오리아나 상대법"], order)
+        check("팁: 같은 시각엔 같은 줄", tip_of(card(game(30)))["text"] == tip_of(card(game(30)))["text"])
+        d = game(40)
+        check("팁: 지금 할 일 카드가 있으면 카드째 숨음", card(d, view_for(d, decide={"moment": "M1"})) is None)
+        check("팁: 1:30 부터 안 뜸", card(game(90)) is None)
+
+        # 맞라이너가 아닌 상대(정글 그레이브즈)와의 조합 자료도 쓰되 맞라이너 조합이 먼저
+        plan._DATA["channel_tips.json"]["pair"]["Ahri|Graves"] = [{"t": "그레이브즈 조합 팁", "s": "씨맥", "id": "g"}]
+        pool = [tip_of(card(game(t)))["text"] for t in range(0, 12 * 8, 12)]
+        check("팁: 맞라이너 아닌 상대와의 조합 팁도 뜨되 맞라이너 조합 뒤", pool[:3] == ["조합 팁 하나", "조합 팁 둘", "그레이브즈 조합 팁"], pool)
+        del plan._DATA["channel_tips.json"]["pair"]["Ahri|Graves"]
+
+        # 맞라이너 자료가 없으면 상대법 > 공략
+        d = game(0, ours=["Garen", "Sejuani", "Ahri", "Kaisa", "Leona"], theirs=["Darius", "Graves", "Lux", "Caitlyn", "Thresh"])
+        check("팁: 조합 자료 없으면 내 공략부터(상대 미드 Lux 는 상대법 없음)", tip_of(card(d))["text"] == "아리 공략 하나", tip_of(card(d)))
+
+        # 죽은 동안
+        d = game(400)
+        dead(d, "초보아리", 25)
+        event(d, "ChampionKill", 395, KillerName="상대미드", VictimName="초보아리", Assisters=["상대정글"])
+        c = card(d)
+        pool = ["오리아나 상대법", "죽었을 때 팁 A", "미드만 팁 B", "포탑 팁 D"]
+        seen = []
+        for t in range(400, 400 + 12 * 8, 12):
+            d["gameData"]["gameTime"] = float(t)
+            dead(d, "초보아리", 25)
+            seen.append(tip_of(card(d))["text"])
+        check("팁: 죽음 = 나를 잡은 챔피언 상대법 + 판 읽기 팁을 돌림, 탑 전용 팁은 안 나옴",
+              set(seen) == set(pool) and "탑만 팁 C" not in seen, seen)
+        check("팁: 죽음 카드에도 맨 아래 optional 한 줄", c["rows"][-1].get("tone") == "purple" and c["rows"][-1].get("optional"))
+        d = game(400)
+        dead(d, "초보아리", 25)
+        event(d, "ChampionKill", 395, KillerName="Turret_T200_L_03_A", VictimName="초보아리")
+        seen = {tip_of(card(dict(d, gameData=dict(d["gameData"], gameTime=float(t)))))["text"] for t in range(400, 520, 12)}
+        check("팁: 포탑에 죽으면 상대법 없이 판 읽기 팁만(포지션에 맞는 것)", seen == {"죽었을 때 팁 A", "미드만 팁 B", "포탑 팁 D"}, seen)
+        d["activePlayer"]["riotId"] = P(d, "초보아리")["riotId"]
+        # 포지션이 탑이면 탑 팁
+        d2 = game(400, me="아군탑")
+        dead(d2, "아군탑", 25)
+        seen = {tip_of(card(dict(d2, gameData=dict(d2["gameData"], gameTime=float(t)))))["text"] for t in range(400, 520, 12)}
+        check("팁: 탑 플레이어는 탑 팁만(미드 팁 안 나옴)", "탑만 팁 C" in seen and "미드만 팁 B" not in seen, seen)
+
+        # 첫 포탑
+        d = game(700)
+        event(d, "TurretKilled", 690, TurretKilled="Turret_T2_R_03_A", KillerName="아군탑")
+        c = card(d)
+        check("팁: 첫 포탑 카드 = 포탑 팁만", tip_of(c) and tip_of(c)["text"] == "포탑 팁 D" and c["rows"][-1] is tip_of(c), c)
+
+        # 자료가 비었거나 망가져도 카드는 그대로
+        for bad in ({}, {"pair": None, "vs": None, "mine": None, "macro": None}):
+            plan._DATA["channel_tips.json"] = bad
+            c = card(game(0))
+            check("팁: 자료 %r 면 팁 줄만 빠진 원래 카드" % (list(bad)[:1],), c and tip_of(c) is None and tags(c) == ["라인", "이기는 길", None, "조심"], tags(c))
+    finally:
+        plan._DATA["channel_tips.json"] = {}
+
+    # 진짜 자료 파일
+    ct = REAL_TIPS
+    ch = plan.champs()
+    sec = {k: ct.get(k) for k in ("mine", "vs", "pair", "macro")}
+    check("channel_tips.json: mine·vs·pair·macro 가 다 있음", all(v for v in sec.values()), {k: bool(v) for k, v in sec.items()})
+    bad_keys = [k for k in list(ct["mine"]) + list(ct["vs"]) if k not in ch]
+    bad_keys += [x for k in ct["pair"] for x in k.split("|") if x not in ch or k.count("|") != 1]
+    check("channel_tips.json: 챔피언 키가 전부 plan_champs.json id(오버레이가 쓰는 이름)", not bad_keys, bad_keys)
+    tips = [t for k in ("mine", "vs", "pair") for v in ct[k].values() for t in v] + list(ct["macro"])
+    check("channel_tips.json: 팁 100개 이상", len(tips) >= 100, len(tips))
+    covered = set(ct["mine"]) | set(ct["vs"]) | {x for k in ct["pair"] for x in k.split("|")}
+    check("channel_tips.json: 팁이 하나라도 있는 챔피언 40명 이상", len(covered) >= 40, len(covered))
+    check("channel_tips.json: 글 10~40자, 출처 꼬리표는 정해진 것만",
+          all(10 <= len(t["t"]) <= 40 and t["s"] in ("도파", "씨맥", "강의", "공략", "상대법") for t in tips),
+          [t for t in tips if not (10 <= len(t["t"]) <= 40 and t["s"] in ("도파", "씨맥", "강의", "공략", "상대법"))][:3])
+    formal = [t["t"] for t in tips if t["t"].endswith(("니다", "세요"))]
+    check("channel_tips.json: ~합니다·~하세요 투가 안 남음(카드 말투 ~해/~야)", not formal, formal[:3])
+    vacuous = [t["t"] for t in tips if any(w in t["t"] for w in ("방심하지", "자기 할 일", "믿지 말"))]
+    check("channel_tips.json: 빈말 없음", not vacuous, vacuous)
+    odds = [t["t"] for t in tips if any(w in t["t"] for w in ("승률", "이길 확률", "승리 확률"))]
+    check("channel_tips.json: 이길 확률 같은 말 없음", not odds, odds)
+    check("channel_tips.json: macro 는 ctx(start·dead·turret)·pos(포지션)가 올바름",
+          all(set(t.get("ctx") or []) <= {"start", "dead", "turret"} and t.get("ctx")
+              and set(t.get("pos") or []) <= set(plan.ROLES) for t in ct["macro"]))
+    check("channel_tips.json: macro 중 죽은 동안 보일 것 10개 이상", sum(1 for t in ct["macro"] if "dead" in t["ctx"]) >= 10)
+    dup = []
+    sys.path.insert(0, os.path.join(HERE, "tools"))
+    import build_channel_tips as bct
+    buckets = [v for k in ("mine", "vs", "pair") for v in ct[k].values()] + [ct["macro"]]
+    for b in buckets:
+        for i, a in enumerate(b):
+            for c2 in b[i + 1:]:
+                if bct.similar(a["t"], c2["t"]):
+                    dup.append((a["t"], c2["t"]))
+    check("channel_tips.json: 같은 묶음 안에 같은 말 없음", not dup, dup[:2])
+    # 진짜 자료로 카드를 만들어 본다(아리 대 오리아나는 자료가 없으니 자료 있는 조합으로)
+    plan._DATA["channel_tips.json"] = ct
+    try:
+        d = game(0, me="아군탑", ours=["Jayce", "Sejuani", "Ahri", "Kaisa", "Leona"],
+                 theirs=["Mordekaiser", "Graves", "Lux", "Caitlyn", "Thresh"])
+        r = tip_of(card(d))
+        check("진짜 자료: 제이스(탑) 대 모데카이저 시작 카드에 팁 한 줄(조합 자료 없으니 상대법·공략 중)",
+              r and r["text"] in [x["t"] for k in ("vs", "mine") for v in ct[k].values() for x in v if v is not None], r)
+        d = game(0, me="아군탑", ours=["Jayce", "Sejuani", "Ahri", "Kaisa", "Leona"],
+                 theirs=["Renekton", "LeeSin", "Lux", "Caitlyn", "Thresh"])
+        r = tip_of(card(d))
+        check("진짜 자료: 맞라이너가 아닌 상대 정글(리 신)과의 조합 팁이 맞라이너 상대법보다 먼저",
+              r and r["text"] in [x["t"] for x in ct["pair"]["Jayce|LeeSin"]] and r["tag"] == "씨맥", r)
+    finally:
+        plan._DATA["channel_tips.json"] = {}
+
+    # 만드는 스크립트: 다시 돌리면 같은 파일(지식 베이스가 있는 서버에서만)
+    kb_dir, kinds = bct.DEFAULT_KB, bct.DEFAULT_KINDS
+    if os.path.isdir(kb_dir) and os.path.exists(kinds):
+        out, _ = bct.build(kb_dir, kinds, ch)
+        want = json.load(open(os.path.join(HERE, "data", "channel_tips.json"), encoding="utf-8"))
+        check("build_channel_tips: 다시 만들면 data/channel_tips.json 과 같음", out == want)
+    else:
+        print("SKIP build_channel_tips 재현(지식 베이스 없음)")
+
+
 def data_and_hook():
     ch = plan.champs()
     check("plan_champs.json: 챔피언 160개 넘음, 모두 한국어 이름", len(ch) > 160 and all(v.get("ko") for v in ch.values()),
@@ -368,6 +520,39 @@ def paint():
         lay = plan_paint.layout(c1, W, H, s, QApplication.font().family())
         px = [row["px"] for row in lay[1] if row.get("kind") == "chips"]
         check("그리기 %dx%d@%.2f: 알약 글자 %.1fpx 이상" % (w, h, ratio, 10 * s), px and min(px) >= 10 * s - 0.01, px)
+    # 채널 팁 줄: 가장 긴 두 카드(시작·죽음) 맨 아래에 팁이 붙어도 1080p 이상은 줄을 안 빼고, 어느 크기에서도 화면 안·채팅창 위·안 잘림
+    longest = max(REAL_TIPS_ALL, key=lambda t: len(t["t"]))
+    tip_row = {"kind": "text", "tag": "상대법", "tone": "purple", "optional": True, "text": longest["t"], "max_lines": 2}
+    c1t, c2t = dict(c1, rows=c1["rows"] + [tip_row]), dict(c2, rows=c2["rows"] + [tip_row])
+    for (w, h, ratio) in ((1920, 1080, 1.0), (1280, 720, 1.0), (1920, 1080, 1.25), (2560, 1440, 1.0)):
+        W, H = w / ratio, h / ratio
+        s = max(0.8, H / 1080.0)
+        gold = QRectF(round(W * 0.008), round(H * 0.018), 196 * s, 196 * s)
+        heal = QRectF(round(W * 0.008), gold.bottom() + 6 * s, 196 * s, 78 * s)
+        for tag_c, c in (("시작+팁", c1t), ("죽음+팁", c2t)):
+            img = QImage(w, h, QImage.Format_ARGB32)
+            img.fill(0)
+            p = QPainter(img)
+            res = plan_paint.paint_plan(p, (W, H), ratio, {"plan": c}, None, heal)
+            p.end()
+            tag = "%s %dx%d@%.2f" % (tag_c, w, h, ratio)
+            r = res and res["card"]
+            check("그리기 %s: 화면 안, 채팅창 위, 글자 잘림 없음" % tag,
+                  r and r.right() <= W and r.bottom() <= H * plan_paint.CHAT_TOP_FRAC + 0.5 and not res["clipped"],
+                  res and (r.getRect(), res["clipped"]))
+            if h >= 1080:
+                check("그리기 %s: 1080p 이상은 팁 줄까지 다 그림" % tag, res["rows"] == len(c["rows"]), res["rows"])
+            else:
+                check("그리기 %s: 720p 는 팁 줄부터 뺌(이기는 길은 남음)" % tag,
+                      res["rows"] >= len([x for x in c["rows"] if not x.get("optional")]), res["rows"])
+    fam = QApplication.font().family()
+    too_long = []
+    for sc in (1.0, 0.8):
+        for t in REAL_TIPS_ALL:
+            lay = plan_paint.layout({"rows": [dict(tip_row, text=t["t"])]}, 1920 * sc, 1080 * sc, sc, fam)
+            if lay[4]:
+                too_long.append((sc, t["t"]))
+    check("채널 팁 %d개 전부 카드 두 줄에 안 잘리고 들어감(1080p·720p)" % len(REAL_TIPS_ALL), not too_long, too_long[:3])
     img = QImage(400, 300, QImage.Format_ARGB32)
     p = QPainter(img)
     check("카드 없으면 안 그림", plan_paint.paint_plan(p, (1920, 1080), 1.0, {"plan": None}) is None)
@@ -379,6 +564,7 @@ if __name__ == "__main__":
     timing()
     content()
     data_and_hook()
+    channel()
     paint()
     print("%d passed, %d failed" % (count["pass"], len(fails)))
     if fails:
